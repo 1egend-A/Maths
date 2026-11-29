@@ -95,3 +95,12 @@
 - **代价/边界**：颜色不是语义——同一对象跨图不保证同色（当前按位置取色）；若要求"同族同色"，必须建实体→色号映射，不能靠位置。换色板是全局行为：只改一张图，重渲后它的基础色也会变。
 
 相关：`projects/apmcm-2026-d.md`、`skills/figure-beautify/`。
+
+## 14. LaTeX 表格"不居中"的元凶是 tablenotes
+
+- **背景**：英文论文 22 张表都写了 `\centering`，PDF 里整表仍贴左；列内容还是 `l/r` 混排，视觉上更像没居中。
+- **决定**：在每个 `\end{tabular}` / `\end{tabularx}` 后补 `\par`，让 `\centering` 在 `tablenotes` 重置段落参数之前完成断行；列格式统一改 `c` / `C`（tabularx 的 `X` 改 `Y`＝居中 X）；表题设 `format=plain, justification=centering, singlelinecheck=false`。
+- **依据**：最小复现——同一张表去掉 `tablenotes` 时 `\centering` 正常，加上后整表左贴；补 `\par` 后 `toprule` 中心 297.6pt 与版心中心 297.6pt 完全一致。`tablenotes` 在环境末尾才 `\par`，此时已改掉 `\leftskip/\rightskip`，表格行就按左对齐断行。
+- **代价/边界**：表题从悬挂缩进改成普通居中；长文本列全居中后行尾参差，若可读性优先，可只居中短列/数值列，长文本保留 `L`。所有改动都要重编并核对正文页数（本题必须 ≤25 页）。
+
+相关：`projects/apmcm-2026-d.md`。

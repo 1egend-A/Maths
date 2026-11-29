@@ -29,6 +29,7 @@
 │  ├─ sf-2026-c.md
 │  ├─ mathorcup-2026-a.md
 │  ├─ gvmarker.md
+│  ├─ apmcm-2026-d.md
 │  ├─ internship-futures.md
 │  └─ coursework.md
 ├─ decisions/
@@ -45,6 +46,9 @@
 │  └─ ai-collaboration.md 与 AI 长期协作：记忆、留痕、远程、成本
 ├─ plans/
 │  └─ monetization.md     内容与技能变现的长期计划
+├─ skills/                可跨项目复用的技能包
+│  ├─ README.md           技能索引与维护规则
+│  └─ figure-beautify/    图表美化（柱状图配色 / 网格减法 / 色板 / 配方）
 └─ log/
    └─ timeline.md         2026-07 至 2026-11 重大节点
 ```
@@ -76,6 +80,8 @@
 | 要写简历、准备面试 | `resume/`（先看 `achievements.md`） |
 | 本机环境怎么配、某个报错怎么解 | `toolchain/environment.md` |
 | 要自己拼 PDF、公式渲染、压页数 | `toolchain/md-to-pdf.md` |
+| 图表怎么美化、柱状图怎么配色 | `skills/figure-beautify/SKILL.md` |
+| 有哪些可复用技能包 | `skills/README.md` |
 | AI 怎么记我的事、会话怎么开 | `toolchain/ai-collaboration.md` |
 | 长期在盘算什么生意 | `plans/monetization.md` |
 | 某个月发生了什么 | `log/timeline.md` |

@@ -1,0 +1,31 @@
+# 版本记录
+
+## v1.0.0 — 2026-11-29
+
+首个版本，来源：2026 APMCM 论文图表美化第一轮。
+
+**新增**
+
+- `SKILL.md`：三条硬规则（柱状图配色 / 网格减法 / 色板同族）、工作流、验收清单。
+- `references/palette.md`：12 色分类色板 + 语义色；逐柱规则与明度分级；可访问性边界。
+- `references/matlab-recipes.md`：`fig_barcat.m`、逐柱循环、L 形定位线、`fig_paths.m`、300 dpi 导出、批处理命令、7 类常见坑。
+- `references/python-recipes.md`：matplotlib 等价配方（色板、`bar(color=list)`、关次网格、L 形线、字体嵌入）。
+- `references/case-apmcm-2026-d.md`：APMCM 实例（4 张柱状图 + 图 1(c)，含"没改什么"与复现命令）。
+
+**验证**
+
+- MATLAB R2025b 重渲 4 张图，像素尺寸与旧图一致。
+- `n=34` 时相邻两色最小 RGB 距离 0.249，相邻同色 0 对。
+- 图 1(c) 由满幅十字线改为 L 形定位线，文字不再被穿过。
+
+## Unreleased
+
+- 待补：柱数 >60 时的分段/小多图策略；Excel/Origin 配方；"实体→色号"映射表模板。
+- 待验证：截断纵轴柱状图改点图/棒棒糖图的统一写法（APMCM 图 8(a) 仍是截断轴）。
+
+## 升级协议
+
+1. 新经验先写进本文件 `Unreleased`，标明来源项目与日期。
+2. 稳定后合并到对应 `references/*.md`；`SKILL.md` 只保留跨项目通用的规则。
+3. 每次发版递增版本号（语义化：规则变更 = minor，纠错/补充 = patch），并同步 `skills/README.md` 的版本表。
+4. 旧版内容不删，用「更正：」追加，保留判断轨迹。

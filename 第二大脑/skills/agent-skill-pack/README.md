@@ -2,10 +2,11 @@
 
 # Agent Skill 包（agent-skill-pack）
 
-从 GitHub 上收的一批通用 Agent Skill，解决"每次都要重新交代一遍做法"的问题。本目录只放**装法、调用话术、踩坑**，不放第三方源码（各仓库许可不同、体积大，装法见 `install.ps1`）。
+从 GitHub 上收的一批通用 Agent Skill，解决"每次都要重新交代一遍做法"的问题。本目录是**手册**（装法、调用话术、踩坑）；skill 本体已原样入库到上一级的 `skills/<name>/`，出处与 commit 见 [`VENDORED.md`](VENDORED.md)。
 
 - 本机安装位置：`~/.claude/skills/<skill-name>/`（Claude Code 个人 skill 目录，全项目可用）
-- 重装/换机：`powershell -ExecutionPolicy Bypass -File install.ps1`
+- 仓库里的位置：`第二大脑/skills/<skill-name>/`（原样副本，可直接拷到 `~/.claude/skills/`）
+- 重装/换机：`powershell -ExecutionPolicy Bypass -File install.ps1`（从上游重拉，推荐）
 - 装完验证：Claude Code 里 `/skills`，或直接说触发语；命令行工具用 `agent-browser --version`、`agent-reach version`
 
 ## 一、八个 skill 总览
@@ -123,7 +124,7 @@
 
 ## 五、维护规则
 
-1. 升级：`agent-browser` 走 `npm i -g agent-browser@latest`；`agent-reach` 走 `agent-reach update`；纯文档类 skill 重跑 `install.ps1`。
-2. 只把**装法、调用话术、踩坑**写在这里；第三方源码不 vendor 进公开仓库（许可以 MIT / Apache-2.0 为主，但没必要复制）。
-3. 新增/删除 skill 时同步改第一张表和 `skills/README.md` 索引。
+1. 升级：`agent-browser` 走 `npm i -g agent-browser@latest`；`agent-reach` 走 `agent-reach update`；其余重跑 `install.ps1`（会连仓库里的副本一起刷新）。
+2. 仓库里的 `skills/<name>/` 是上游原样副本（许可以 MIT / Apache-2.0 为主，LICENSE 随文件夹），**不要在那儿改**；要改就改上游或在 `skills/` 下另建自己的 skill。
+3. 新增/删除 skill 时同步改：本目录第一张表、`skills/README.md` 索引、`VENDORED.md` 出处表。
 4. 本仓库公开：示例文本要脱敏，不出现真实账号、手机号、含用户名的绝对路径（统一写 `~/`）。

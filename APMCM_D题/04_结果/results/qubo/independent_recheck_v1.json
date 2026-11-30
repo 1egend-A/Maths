@@ -1,0 +1,463 @@
+{
+ "schema": "apmcm-d/independent-recheck@1",
+ "created_at": "2026-11-26T16:51:26+08:00",
+ "author": "wb (independent recomputation by the controller; the W3 solution script is not reused)",
+ "purpose": "independent recomputation of the Q2 and P3 answers of W3, with the cost accounted item by item against the SPQC constraints",
+ "ver": "v3",
+ "supersedes_note": "v2 used theta_pen = 1 (La-Zr), v3 uses theta_pen = 10 (La-Si; true value 0.0324, rank 1 on the measured track), so v3 is the caliber in force",
+ "inputs": {
+  "q2_matrix_main_v3.npz": {
+   "sha256": "d1acff32c21ffbde34e0b9a77a52755520a260e66f54986ff3b9badda427543e",
+   "shape": [
+    104,
+    104
+   ]
+  },
+  "q2_solution_v3.json": {
+   "sha256": "5aa2c7eb434ee55f63b97ae79460a7b1812916df7b41bdf57e37c4e2fd86adf0"
+  },
+  "registered_answer": {
+   "a": "La",
+   "b": "Si",
+   "g": 1.8158164293499302,
+   "V_hat": 5.146091979521767,
+   "lam": 2.804770509121667
+  },
+  "offset_used": 8.66683001970173
+ },
+ "C1_manifold_reproduction": {
+  "trials": 300,
+  "answer_point_max_abs_dev": 4.440892098500626e-16,
+  "answer_point_energy": 1.8158164293499297,
+  "answer_point_g": 1.8158164293499302,
+  "n_sampled_feasible": 388,
+  "sampled_feasible_min_energy": 1.9051367192017112,
+  "sampled_feasible_all_ge_best": true,
+  "tol": 1e-09,
+  "passed": true,
+  "note": "energy caliber E = sum Q_ii x_i + sum_{i<j} Q_ij x_i x_j + offset; the deviation at the answer point is computed directly, not from a sampled hit. This item checks only that the registered V-hat agrees with the matrix at that point and that no other feasible point is lower; it does not carry the optimality claim, which belongs to the 2,704-state enumeration of C2."
+ },
+ "C2_exhaustive_optimal_agreement": {
+  "method": "exhaustive enumeration of the 52 x 52 = 2,704 feasible states (using the A x B block of Q directly, which is mathematically equivalent to the 104-variable one-hot form)",
+  "n_feasible": 2704,
+  "argmin_i": 22,
+  "argmin_j": 40,
+  "argmin_energy": 1.8158164293499297,
+  "registered_i": 22,
+  "registered_j": 40,
+  "index_match": true,
+  "energy_match_abs_dev": 0.0,
+  "tol": 1e-09,
+  "passed": true
+ },
+ "C3_8bit_quantization": {
+  "quantization_target": "the A matrix of SPQC (not the QUBO coefficients)",
+  "full_precision_selfcheck": {
+   "A_matrix_shape": [
+    105,
+    105
+   ],
+   "argmin_i": 22,
+   "argmin_j": 40,
+   "matches_registered": true,
+   "note": "at full precision the argmin over the 2,704 feasible states must equal the registered answer; otherwise the quantisation conclusion is meaningless"
+  },
+  "caliber_sweep": {
+   "no_gauge": {
+    "A_absmax": 35.19173958538342,
+    "full_precision_argmin": [
+     22,
+     40
+    ],
+    "full_precision_matches_registered": true,
+    "rows": [
+     {
+      "bits": 2,
+      "scale": 35.19173958538342,
+      "argmin_i": 0,
+      "argmin_j": 0,
+      "answer_preserved": false,
+      "energy_abs_dev_vs_full": 3458.2192748650887
+     },
+     {
+      "bits": 3,
+      "scale": 11.730579861794473,
+      "argmin_i": 0,
+      "argmin_j": 0,
+      "answer_preserved": false,
+      "energy_abs_dev_vs_full": 3458.2192748650887
+     },
+     {
+      "bits": 4,
+      "scale": 5.027391369340488,
+      "argmin_i": 0,
+      "argmin_j": 0,
+      "answer_preserved": false,
+      "energy_abs_dev_vs_full": 3458.2192748650887
+     },
+     {
+      "bits": 5,
+      "scale": 2.3461159723588945,
+      "argmin_i": 0,
+      "argmin_j": 0,
+      "answer_preserved": false,
+      "energy_abs_dev_vs_full": 3458.2192748650887
+     },
+     {
+      "bits": 6,
+      "scale": 1.1352174059801101,
+      "argmin_i": 0,
+      "argmin_j": 0,
+      "answer_preserved": false,
+      "energy_abs_dev_vs_full": 2099.805144813713
+     },
+     {
+      "bits": 7,
+      "scale": 0.558599041037832,
+      "argmin_i": 0,
+      "argmin_j": 26,
+      "answer_preserved": false,
+      "energy_abs_dev_vs_full": 723.3183699440533
+     },
+     {
+      "bits": 8,
+      "scale": 0.2771003116959324,
+      "argmin_i": 1,
+      "argmin_j": 26,
+      "answer_preserved": false,
+      "energy_abs_dev_vs_full": 635.6607301304489
+     },
+     {
+      "bits": 9,
+      "scale": 0.1380068219034644,
+      "argmin_i": 5,
+      "argmin_j": 17,
+      "answer_preserved": false,
+      "energy_abs_dev_vs_full": 54.143005794253895
+     },
+     {
+      "bits": 10,
+      "scale": 0.06886837492247244,
+      "argmin_i": 32,
+      "argmin_j": 23,
+      "answer_preserved": false,
+      "energy_abs_dev_vs_full": 63.69707493629403
+     },
+     {
+      "bits": 11,
+      "scale": 0.03440052745394273,
+      "argmin_i": 5,
+      "argmin_j": 31,
+      "answer_preserved": false,
+      "energy_abs_dev_vs_full": 64.40083836875147
+     },
+     {
+      "bits": 12,
+      "scale": 0.01719186105783264,
+      "argmin_i": 22,
+      "argmin_j": 40,
+      "answer_preserved": true,
+      "energy_abs_dev_vs_full": 18.284484527556742
+     },
+     {
+      "bits": 13,
+      "scale": 0.00859383140058203,
+      "argmin_i": 42,
+      "argmin_j": 43,
+      "answer_preserved": false,
+      "energy_abs_dev_vs_full": 17.005829890510086
+     },
+     {
+      "bits": 14,
+      "scale": 0.004296391110411845,
+      "argmin_i": 22,
+      "argmin_j": 40,
+      "answer_preserved": true,
+      "energy_abs_dev_vs_full": 4.47076015615994
+     },
+     {
+      "bits": 15,
+      "scale": 0.002148064431751414,
+      "argmin_i": 22,
+      "argmin_j": 51,
+      "answer_preserved": false,
+      "energy_abs_dev_vs_full": 4.428101500400771
+     },
+     {
+      "bits": 16,
+      "scale": 0.0010739994380133493,
+      "argmin_i": 22,
+      "argmin_j": 40,
+      "answer_preserved": true,
+      "energy_abs_dev_vs_full": 0.6259872412174445
+     }
+    ],
+    "min_bits_preserving_answer": 16,
+    "min_bits_first_hit_answer": 12,
+    "bits_that_flip": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     13,
+     15
+    ],
+    "answer_preserved_at_8bit": false,
+    "answer_preserved_sustained_from_8bit": false
+   },
+   "gauge": {
+    "A_absmax": 0.7011926272804168,
+    "full_precision_argmin": [
+     22,
+     40
+    ],
+    "full_precision_matches_registered": true,
+    "rows": [
+     {
+      "bits": 2,
+      "scale": 0.7011926272804168,
+      "argmin_i": 0,
+      "argmin_j": 26,
+      "answer_preserved": false,
+      "energy_abs_dev_vs_full": 1.2414725721059767
+     },
+     {
+      "bits": 3,
+      "scale": 0.23373087576013893,
+      "argmin_i": 22,
+      "argmin_j": 28,
+      "answer_preserved": false,
+      "energy_abs_dev_vs_full": 0.6283744339752957
+     },
+     {
+      "bits": 4,
+      "scale": 0.10017037532577382,
+      "argmin_i": 5,
+      "argmin_j": 26,
+      "answer_preserved": false,
+      "energy_abs_dev_vs_full": 0.5615941837572791
+     },
+     {
+      "bits": 5,
+      "scale": 0.04674617515202779,
+      "argmin_i": 34,
+      "argmin_j": 26,
+      "answer_preserved": false,
+      "energy_abs_dev_vs_full": 0.026072018151808152
+     },
+     {
+      "bits": 6,
+      "scale": 0.022619117009045703,
+      "argmin_i": 22,
+      "argmin_j": 40,
+      "answer_preserved": true,
+      "energy_abs_dev_vs_full": 0.3418656185272084
+     },
+     {
+      "bits": 7,
+      "scale": 0.011130041702863759,
+      "argmin_i": 22,
+      "argmin_j": 51,
+      "answer_preserved": false,
+      "energy_abs_dev_vs_full": 0.5838542671635878
+     },
+     {
+      "bits": 8,
+      "scale": 0.005521201789609581,
+      "argmin_i": 22,
+      "argmin_j": 40,
+      "answer_preserved": true,
+      "energy_abs_dev_vs_full": 0.09465826097948593
+     },
+     {
+      "bits": 9,
+      "scale": 0.0027497750089428108,
+      "argmin_i": 22,
+      "argmin_j": 40,
+      "answer_preserved": true,
+      "energy_abs_dev_vs_full": 0.17455986864206352
+     },
+     {
+      "bits": 10,
+      "scale": 0.0013721969222708743,
+      "argmin_i": 22,
+      "argmin_j": 51,
+      "answer_preserved": false,
+      "energy_abs_dev_vs_full": 0.017472917438226432
+     },
+     {
+      "bits": 11,
+      "scale": 0.0006854277881529001,
+      "argmin_i": 22,
+      "argmin_j": 40,
+      "answer_preserved": true,
+      "energy_abs_dev_vs_full": 0.014556831315530872
+     },
+     {
+      "bits": 12,
+      "scale": 0.00034254647155858173,
+      "argmin_i": 22,
+      "argmin_j": 40,
+      "answer_preserved": true,
+      "energy_abs_dev_vs_full": 0.0040263984901685035
+     },
+     {
+      "bits": 13,
+      "scale": 0.0001712314108132886,
+      "argmin_i": 22,
+      "argmin_j": 40,
+      "answer_preserved": true,
+      "energy_abs_dev_vs_full": 0.004154397572619928
+     },
+     {
+      "bits": 14,
+      "scale": 8.560525299480122e-05,
+      "argmin_i": 22,
+      "argmin_j": 40,
+      "answer_preserved": true,
+      "energy_abs_dev_vs_full": 0.0020797192441932566
+     },
+     {
+      "bits": 15,
+      "scale": 4.2800013872942485e-05,
+      "argmin_i": 22,
+      "argmin_j": 40,
+      "answer_preserved": true,
+      "energy_abs_dev_vs_full": 0.0022958310419198824
+     },
+     {
+      "bits": 16,
+      "scale": 2.1399353840156766e-05,
+      "argmin_i": 22,
+      "argmin_j": 40,
+      "answer_preserved": true,
+      "energy_abs_dev_vs_full": 0.00013885454472983838
+     }
+    ],
+    "min_bits_preserving_answer": 11,
+    "min_bits_first_hit_answer": 6,
+    "bits_that_flip": [
+     2,
+     3,
+     4,
+     5,
+     7,
+     10
+    ],
+    "answer_preserved_at_8bit": true,
+    "answer_preserved_sustained_from_8bit": false
+   }
+  },
+  "★ caliber_note": "the bit-width requirement depends on whether the gauge shift is applied: no_gauge is the caliber of T12 robustness_v1, gauge that of the D4 pipeline. Under the one-hot constraint the in-block sum of s_i is constant, so the gauge does not change the ordering of feasible solutions but lowers |A|max, which makes quantisation more accurate at the same width. Note also that order preservation is not monotone in the width (low widths sometimes preserve it by accident), so the main conclusion uses the sustained width; the first width is listed separately and must not be quoted alone. Any citation of a bit-width result must state the caliber and how it is read.",
+  "energy_gap_top2_at_8bit_no_gauge": 0.0,
+  "primary_caliber": "gauge",
+  "min_bits_preserving_answer": 11,
+  "min_bits_first_hit_answer": 6,
+  "answer_preserved_at_8bit": true,
+  "answer_preserved_sustained_from_8bit": false,
+  "min_bits_preserving_answer_no_gauge": 16,
+  "min_bits_first_hit_answer_no_gauge": 12,
+  "answer_preserved_at_8bit_no_gauge": false,
+  "official_crosscheck": {
+   "source": "spqc_preflight_v3.json",
+   "calibers": {
+    "no_gauge": {
+     "our_A_absmax": 35.19173958538342,
+     "official_A_absmax": 35.19173958538342,
+     "A_absmax_rel_diff": 0.0,
+     "our_sustained_bits": 16,
+     "official_sustained_bits": 16,
+     "sustained_agree": true
+    },
+    "gauge": {
+     "our_A_absmax": 0.7011926272804168,
+     "official_A_absmax": 0.7011926272804168,
+     "A_absmax_rel_diff": 0.0,
+     "our_sustained_bits": 11,
+     "official_sustained_bits": 11,
+     "sustained_agree": true
+    }
+   },
+   "all_agree": true
+  },
+  "passed": true
+ },
+ "spqc_cost_items": {
+  "hard_constraints_from_official_docs": {
+   "coefficient_bits": 8,
+   "coefficient_range": [
+    -128,
+    127
+   ],
+   "max_qubits": 550,
+   "precision_reducer_signature": "PrecisionReducer(component, precision=8, target_bits=550, ...)",
+   "evidence": "code/20_qubo/kaiwu_adapter.py::KAIMU_EVIDENCE (quotes the official documentation verbatim)"
+  },
+  "our_instance": {
+   "n_variables_q2": 104,
+   "n_variables_q3": 315,
+   "qubit_budget_used_pct_q2": 19.091,
+   "qubit_budget_used_pct_q3": 57.455,
+   "nnz_upper_incl_diag": 5460,
+   "max_abs_coeff": 5.609541018243334,
+   "min_abs_nonzero": 3.814962907876573e-05,
+   "dynamic_range": 147040.51267868374
+  },
+  "cost_items": [
+   {
+    "item": "C-1 labelling budget (DFT / compute)",
+    "definition": "number of true physical labels needed to train the surrogate",
+    "value": "see the T11 budget curve: near-target recall reaches R@200 of about 0.257 at b = 200 pairs (1,400 labels)"
+   },
+   {
+    "item": "C-2 surrogate training effort",
+    "definition": "descriptor-matrix construction plus the low-rank bilinear fit",
+    "value": "rank 16: 393 parameters per family, 2,751 over the 7 families (see outputs/models/*.npz in the working tree)"
+   },
+   {
+    "item": "C-3 QUBO encoding size",
+    "definition": "number of QUBO variables (= qubits occupied)",
+    "value": "Q2: 104 variables (+1 tail spin); Q3: 315 variables (+1)"
+   },
+   {
+    "item": "C-4 coefficient bit width required",
+    "definition": "SPQC accepts 8-bit integer coefficients only",
+    "value": "sustained order preservation needs 11 bits (gauge, the main caliber) or 16 (no gauge); the first widths are 6 and 12, but order preservation is not monotone in the width, so the first width must not be quoted alone; at 8 bits the result is not robust"
+   },
+   {
+    "item": "C-5 number of samples (reads)",
+    "definition": "reads / repeated samples needed to reach the optimum",
+    "value": "solve caliber: swap annealing, 20,000 steps x 8 restarts, hitting the exact solution (q2_solution_v3.json::sa_swap and a2_actual_flat_v3.json::sa_swap_hit_exact = 1, hit_exact = true); on hardware the count is reads. Timing and stability are a separate caliber: bench_v1.json::sa 20 reps x 20,000 steps hits 19/20, bench_real_q2_v1.json::sa 20 reps x 20,000 steps hit_rate = 1.0 -- three experiments, each true for itself; '20 reps' and '8 restarts' do not contradict each other, but any citation must state the caliber [settled in review 2026-11-27]"
+   },
+   {
+    "item": "C-6 penalty margin",
+    "definition": "the one-hot penalty lambda divided by the energy gap to the neighbouring feasible state",
+    "value": "lambda / gap is about 1.9e3 (see p2_main.bitflip_barrier), so a bit flip through the intermediate state costs too much"
+   },
+   {
+    "item": "C-7 objective-slope margin",
+    "definition": "the objective difference (about 1e-3) divided by the 8-bit quantisation resolution",
+    "value": "[rewritten 2026-11-27; the earlier wording 'the answer is unchanged at 8 bits' was too strong; authorised by the user] by caliber: with gauge (the main caliber) answer_preserved is true at 8 bits (first width 6, order preservation not monotone), but sustained order preservation needs 11 bits (answer_preserved_sustained_from_8bit = false); without gauge 8 bits does not preserve (first width 12, sustained 16). The official bit-width API judges 8 bits infeasible (spqc_preflight_v3.json::official_bit_width[8].precision = Infinity). Across configurations: in optimization_report.json, 5 of the 9 bits_8_preserving_argmin cells are true and 4 false (true for NO2/O3 mse_select+task_select and FO2/task_select_d8; false for NO2/O3 task_select_d8 and FO2/mse_select+task_select); in bits_scan.json (local round-to-scale caliber) 17 of 24 cells are true and 7 false. The first width must never be quoted on its own (see C3 caliber_note)."
+   }
+  ],
+  "unavailable_and_declared": [
+   "* the SPQC machine was run (2026-11-26 15:05-15:11, 3 tasks, 2 of 14 samples completed) and returned 0 feasible one-hot samples -- a property of the sampler under 8-bit quantisation plus gauge, not a transport failure; see state/team/qubo/spqc_hw_findings_v1.json (this script does not repeat the hardware call)",
+   "* the modelling path is cross-checked against the official kw.core (max_abs_diff = 0.0); solving falls back to the local annealer or exhaustive enumeration"
+  ]
+ },
+ "verdict": {
+  "C1": "pass",
+  "C2": "pass",
+  "C3": "pass",
+  "all_passed": true,
+  "answer_reproduced": true,
+  "registered_answer": "La-Si (g=1.815816)"
+ },
+ "elapsed_s": 0.954
+}

@@ -1,0 +1,796 @@
+\section{Results}
+\label{sec:results}
+
+\subsection{P1: accuracy, upper bound and the delivered ranking}
+\label{sec:p1}
+
+Table~\ref{tab:p1} reports the out-of-fold behaviour of the accuracy arm
+$\VP$ (HGB, non-encodable) on all seven anion families, next to the encodable
+arm $\VQ$ (bilinear, $r=16$) and the zero-information mean baseline M0.
+
+\begin{table}[htbp]
+\centering\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Surrogate performance by family. All entries are out-of-fold on
+\code{02}$\cup$\code{03} with $(A,B)$-grouped folds; $n=2{,}175$ for every row.
+$R^2$, the top-10 minimum true $V$ and the oracle rank are recomputed from the
+OOF residuals (S3, S4).}
+\label{tab:p1}
+\begin{tabular}{@{}c c c c c c c c c c c@{}}
+\toprule
+\rowcolor{canonBg}
+Family & Model & $\rho$ (pooled) & $\rho$ 95\% CI & $\rho$ (02-only)
+& $\Delta\rho$ & RMSE & $R^2$ & top-10 $\min V$ & oracle rank & R@50 \\
+\midrule
+FNO            & $\VP$ & 0.9596 & [0.9530, 0.9646] & 0.9501 & $-0.0095$ & 3.3106 & 0.8932 & 0.0676  & 8   & 1.0000 \\
+\xNthree       & $\VP$ & 0.9405 & [0.9320, 0.9470] & 0.9205 & $-0.0200$ & 6.6712 & 0.7559 & 11.1366 & 113 & --- \\
+\xFO           & $\VP$ & 0.9363 & [0.9241, 0.9467] & 0.9283 & $-0.0080$ & 3.6723 & 0.8559 & 0.0004  & 5   & 0.8421 \\
+\xNtwoO        & $\VP$ & 0.9289 & [0.9200, 0.9360] & 0.9165 & $-0.0124$ & 6.0299 & 0.7522 & 0.0236  & 8   & 1.0000 \\
+\xNO           & $\VP$ & 0.9131 & [0.9027, 0.9211] & 0.8994 & $-0.0137$ & 4.1628 & 0.7869 & 0.1498  & 18  & 0.6429 \\
+\xNO           & $\VQ$ & 0.8811$^{\dagger}$ & --- & --- & --- & 4.7699 & 0.7201 & 0.0324 & 6 & 0.5000 \\
+\xNO           & M0   & $-0.0198$ & --- & --- & --- & 9.1673 & $-0.0337$ & 11.0308 & 588 & 0.0000 \\
+\xOtwoS        & $\VP$ & 0.9067 & [0.8950, 0.9160] & 0.8874 & $-0.0193$ & 3.2071 & 0.8852 & 0.0676  & 79  & 0.8846 \\
+\xO            & $\VP$ & 0.8894 & [0.8741, 0.9039] & 0.8665 & $-0.0228$ & 4.4015 & 0.7515 & 0.0485  & 12  & 0.4286 \\
+\midrule
+\rowcolor{canonBg}
+Median (7 fam.) & $\VP$ & \textbf{0.9289} & --- & \textbf{0.9165} & $\mathbf{-0.013749}$
+& \textbf{4.1628} & 0.7869 & 0.0676 & 12 & \textbf{0.8634} \\
+Median (7 fam.) & $\VQ$ & \textbf{0.8840} & --- & --- & --- & \textbf{5.1884} & --- & --- & --- & \textbf{0.5192} \\
+\bottomrule
+\end{tabular}\par
+\begin{tablenotes}[flushleft]\footnotesize
+\item $^{\dagger}$ Pooled OOF $\rho$; the fold-averaged value is $0.8806$ and is
+not comparable with Table~\ref{tab:rank}. $R^2$, top-10 $\min V$ and oracle
+rank of the $\VQ$ and M0 rows are the recorded global values of the same
+caliber. The 02-only median RMSE is $4.6134$ and the 02-only median R@50 is
+$0.8389$. The $0.9289$ of the pooled arm is an upper bound: hyper-parameters
+are selected on \code{03}, and when selection is confined to \code{02} all
+seven families move down. Median $\Delta\rho=-0.013749$ is the median of the
+seven per-family differences, whereas the difference of the two medians is
+$-0.0124$; the two are not the same statistic. Single-family intervals use a
+pair bootstrap with $B=400$; the cross-family medians of those intervals,
+$[0.9067,0.9405]$ (pooled) and $[0.8874,0.9283]$ (02-only), overlap far too
+widely to serve as a selection criterion. \xNthree\ has no $V<1$ record, so its
+R@50 is undefined. The tail subset $V<2$ is reported in
+Fig.~\ref{fig:tail}.
+\end{tablenotes}
+\end{table}
+
+Four readings follow from Table~\ref{tab:p1} and Fig.~\ref{fig:fit}.
+
+\textbf{The global ranking is robust and far above the zero-information
+baseline.} The OOF $\rho$ of $\VP$ orders the families as
+$\mathrm{FNO}\ (0.9596)>\xNthree\ (0.9405)>\xFO\ (0.9363)>\xNtwoO\ (0.9289)
+>\xNO\ (0.9131)>\xOtwoS\ (0.9067)>\xO\ (0.8894)$. Against M0
+($\rho=-0.0198$, $R^2=-0.0337$, top-10 minimum true value $11.031$, oracle rank
+$588$) the gain is qualitative. Under the same protocol the accuracy arm also
+raises the median top-24 overlap from $0.2917$ to $0.6250$ ($2.14\times$) and
+the median R@50 ($V<1$) from $0.5192$ to $0.8634$, which is what justifies
+exempting P1 from the encodability constraint.
+
+\textbf{The $0.9289$ is explicitly an upper bound of the pooled caliber.} When
+hyper-parameter selection is locked inside \code{02}, all seven families move
+in the same direction: the median difference is $\Delta\rho=-0.013749$ (deepest
+$\xO$ at $-0.022839$, shallowest $\xFO$ at $-0.008005$), the median $\rho$
+falls to $0.9165$, the median RMSE rises from $4.1628$ to $4.6134$ ($+11\%$)
+and the median R@50 falls to $0.8389$. The negative control for this arm
+reproduces the four pooled metrics family by family to a maximum absolute
+difference of $0.0$. The paper therefore states $0.9289$ as a bound carrying
+at most about $0.023$ of selection bias, and the main conclusion survives under
+the stricter caliber.
+
+\textbf{The near-zero tail is where every surrogate fails.} On the $V<5$ subset
+($\xNthree$ has no such record, the other six families are valid) the
+cross-family median $\rho$ of HGB is $0.5477$ against $0.5311$ for $\VQ$; on
+the $V<2$ subset the HGB median collapses to $0.2213$ ($\xNO$ alone: $0.0696$
+with $n=24$), below the $0.2594$ of the encodable arm. The flat-hinge
+saturation of \S\ref{sec:dual} is thus visible as data, not as an argument.
+
+\textbf{Prediction intervals and the delivered list.} Over the $15{,}225$
+measured rows the cross-conformal intervals attain an empirical coverage of
+$0.8993$ ($\xOtwoS$) to $0.9016$ ($\xNO$) at the $90\%$ level and $0.9476$ to
+$0.9508$ at the $95\%$ level, i.e.\ a deviation from nominal of at most
+$0.0024$. Shuffling the prediction--truth pairing while keeping the residual
+quantiles, a negative control, collapses the $90\%$ coverage to
+$0.310$--$0.476$ ($\xNO$: $0.4179$), which rules out a circular construction.
+The deliverable \code{p1\_holdout@v2} for the $3{,}703$ holdout rows satisfies
+$\mathrm{lo}\le\VP\le\mathrm{hi}$ without exception and is submitted as a
+ranked list; its first entry is \pair{Sn}{Ga}/\xFO\ (\code{id = 7425}) with
+$\VP=0.8415$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig05_surrogate_fit.png}
+\caption{Out-of-fold prediction against truth for the encodable bilinear
+surrogate $\VQ$ ($\xNO$ family; this is not the HGB arm), with a zoom on the
+tail $V<2$ where the five hinges saturate and the rank correlation degrades.
+The macro trend is sound, the near-zero ordering is not.}
+\figsource{Source: S13 (\code{data/processed/figdata/fig2\_*.csv}), OOF refit of
+the bilinear surrogate at $\mathrm{pen}_\theta=10$ under GroupKFold(5) by
+$(A,B)$ pair.}
+\label{fig:fit}
+\end{figure}
+
+\subsection{P2: single-family combinatorial optimisation}
+\label{sec:p2}
+
+Exact enumeration over all $2{,}704$ $\xNO$ candidates and the
+feasibility-preserving swap annealer both lock onto \pair{La}{Si}
+($i=22$, $j=40$; indices are $0$-based positions in the alphabetical element
+ordering of Appendix~A), with log energy $g=1.815816$ and
+$\VQ=\exp(g)-1=5.146092$. That value is the smallest of the $2{,}704$
+candidates, i.e.\ rank $1$ (Table~\ref{tab:sol}), but it is not a calibrated
+estimate of $V$: on the log link it is the model's prediction, and near zero
+that prediction is inflated by two orders of magnitude (see the in-sample check
+below).
+
+The low-energy region is not a connected band. Taking the $12$ lowest cells
+($\VQ<6.5$, $0.44\%$ of the pool) back onto the $52\times52$ grid, $4$-neighbour
+connectivity splits them into $10$ mutually disconnected fragments, the largest
+of which has two cells (\pair{La}{Si}--\pair{La}{Sn}); the third-ranked
+\pair{Sc}{Si} ($5.704$) is an isolated single cell. The runner-up \pair{La}{Zr}
+sits in the same row as \pair{La}{Si} with $\dg=0.012851$, but between them lie
+\pair{La}{Sr} ($17.56$) and \pair{La}{Tl} ($21.30$), i.e.\ a wall $3.4$--$4.1$
+times the value of the optimum. The surface has $329$ strict $4$-neighbour
+local minima, and a single-point greedy walk from a random start lands in the
+\pair{La}{Si} or \pair{La}{Zr} basin with probability only $0.85\%$
+($23/2{,}704$) or $0.30\%$ ($8/2{,}704$). This is precisely why P2 is solved by
+two independent global routes rather than by local descent
+(Fig.~\ref{fig:landscape}).
+
+An in-sample post-hoc check of \pair{La}{Si} (it lies inside
+\code{02}$\cup$\code{03}) gives a true $V=0.0324$, rank $1$ of $2{,}175$ within
+$\xNO$ and rank $9$ of $15{,}225$ in the measured pool (the first eight all
+belong to $\xFO$, $\xO$, $\xOtwoS$ and $\xNtwoO$). Of the top $12$ QUBO
+candidates in $\xNO$, six fall inside the HGB top-10 of the same family, against
+a random expectation of $12\times10/2{,}704\approx0.044$: the two arms agree on
+the region, not on the point. The HGB argmin of the family is in fact
+\pair{Sc}{Ti} with $V=0.149797$, $4.6$ times worse than \pair{La}{Si}. The
+usable statement is therefore a ranking one: at \pair{La}{Si},
+$\VQ=5.146092$ corresponds to $V=0.0324$ (a factor $159$) while $\VP=1.0018$
+corresponds to the same truth (a factor $31$); neither absolute value may be
+quoted as an estimate of $V$.
+
+Being rank $1$ is not robustness, however. Table~\ref{tab:lpo} shows what
+happens when all seven rows of a pair are removed and the model refitted.
+Removing $(\mathrm{La},\mathrm{Si})$ moves the argmin to \pair{La}{Zr}
+($g=1.874253$, $\VQ=5.515951$) and drops \pair{La}{Si} to rank $4$
+($g=1.990841$, $\VQ=6.321689$); in the reverse negative control, removing
+$(\mathrm{La},\mathrm{Zr})$ returns the argmin to \pair{La}{Si}
+($g=1.853833$). Deleting $7/15{,}225=0.046\%$ of the rows shifts the energy by
+$+0.0456$ or $+0.0380$, i.e.\ $3.0$--$3.5$ times the original top-two gap of
+$0.012851$: the gap is drowned by the perturbation. P2 must therefore be
+reported as unstable under pair-level leave-out, and delivered as a candidate
+set.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig06_p2_landscape.png}
+\caption{The P2 landscape, i.e.\ the surface the QUBO actually minimises.
+(a) $52\times52$ heat map of $\log_{10}\VQ$ over $\xNO$ ($2{,}704$ cells, of
+which $2{,}175$ carry a $V$ label and $529$ are extrapolated), with two
+contours of the $3\times3$ average; (b) the same surface in 3-D with the
+vertical axis exaggerated; (c) unit arrows along the downhill
+direction. The $12$ lowest cells form $10$ four-connected fragments, so the low
+region consists of isolated pockets rather than a band. Filled star: the argmin
+\pair{La}{Si} ($\VQ=5.146092$), the minimum of this surface and the pair P2
+delivers---not a prediction of $V$, whose true value there is $0.0324$. Open
+circle: runner-up \pair{La}{Zr} ($5.225583$, $+1.5\%$).}
+\figsource{Source: S13 (\code{bilinear\_surrogate@v3.parquet}); the star
+reproduces the exact branch of S6 ($i=22$, $j=40$, $\VQ=5.146092$).}
+\label{fig:landscape}
+\end{figure}
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Solutions and penalty conventions in the delivered v3 caliber.}
+\label{tab:sol}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}c c c c c c c c c c c@{}}
+\toprule
+\rowcolor{canonBg}
+Problem & $X$ & $(A,B)$ & $\VQ$ & $g$ & $\lamstar$ & $\lam=2\lamstar$
+& $\lamcoef=2\lam$ & $\lamub$ & $n$ & manifold $\max|\Delta E|$ \\
+\midrule
+P2 & $\xNO$ & \pair{La}{Si} & 5.146092 & 1.815816 & 1.402385 & 2.804771
+& 5.609541 & 242.108 ($86.3\times\lam$) & 104 & $1.8\times10^{-15}$ \\
+P3 & $\xO$  & \pair{Ca}{Te} & 4.022667 & 1.613961 & 2.244665 & 4.489330
+& 8.978660 & 358.274 ($79.8\times\lam$) & 315 & $7.1\times10^{-15}$ \\
+\bottomrule
+\end{tabular}\par
+\begin{tablenotes}[flushleft]\footnotesize
+\item $\lamcoef=2\lam$ is the within-block off-diagonal entry. $\lamub$ is shown
+only as the unquantisable counterexample of \S\ref{sec:lambda}; for P3 it is the
+bound of the $\xO$ family, which is also the family that binds $\lamstar$. The
+manifold column of P2 is the maximum over all $2{,}704$ feasible states, that
+of P3 over a $300$-state audit. Claim strength: P2 and P3 are both candidate
+sets, see Table~\ref{tab:claim}.
+\end{tablenotes}
+\end{table}
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Argmin under pair-level leave-out refit (seven rows dropped per pair;
+v3 caliber, $\alpha=1.0$, $\mathrm{pen}_\theta=10.0$).}
+\label{tab:lpo}
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}c c c c c c c c@{}}
+\toprule
+\rowcolor{canonBg}
+Prob. & Scenario & Rows dropped & Refit rows & $\mathrm{argmin}$ & $g$ / $\VQ$
+& $\dg$ (P3: $\xO/\xFO/\xNO$) & Changed \\
+\midrule
+P2 & \code{full}              & 0 & 15,225 & \pair{La}{Si} & 1.815816 / 5.146092 & --- & --- \\
+P2 & \code{drop\_main}        & 7 & 15,218 & \pair{La}{Zr} & 1.874253 / 5.515951 & --- & yes \\
+P2 & \code{drop\_alt}         & 7 & 15,218 & \pair{La}{Si} & 1.853833 / 5.384244 & --- & no \\
+P3 & \code{full}              & 0 & 15,225 & $\xO$/\pair{Ca}{Te} & 1.613961 / 4.022667 & 0 / 0.134057 / 0.201855 & --- \\
+P3 & \code{drop\_main}        & 7 & 15,218 & $\xO$/\pair{Ca}{Te} & 1.704200 / 4.496987 & 0 / 0.040812 / 0.111481 & no \\
+P3 & \code{drop\_other}       & 7 & 15,218 & $\xO$/\pair{Ca}{Te} & 1.614066 / 4.023192 & 0 / 0.133641 / 0.260187 & no \\
+\bottomrule
+\end{tabular}\par
+\begin{tablenotes}[flushleft]\footnotesize
+\item The P2 argmin is \textbf{not} stable under pair-level leave-out
+(\pair{La}{Si}$\to$\pair{La}{Zr}, the original pair falling to rank $4$ with
+$g=1.990841$). Under \code{drop\_other} the within-$\xNO$ argmin likewise moves
+to \pair{La}{Zr} ($\VQ=5.515951$), while the P3 global argmin stays
+$\xO$/\pair{Ca}{Te} only because of the inter-family energy offset. Dropping
+$7/15{,}225=0.046\%$ of the rows is a directional weak check, not evidence of
+strong generalisation. The \code{drop La--Zr} and \code{FO2} leave-outs of P3
+were not run and are listed as a gap in \S\ref{sec:limits} instead of being
+invented here.
+\end{tablenotes}
+\end{table}
+
+\subsection{P3: joint optimisation of three families and the truth reversal}
+\label{sec:p3}
+
+In the $8{,}112$ triples of P3, exact QUBO enumeration selects
+$\xO$/\pair{Ca}{Te} (index $(0,8,44)$, $g=1.613961$, $\VQ=4.022667$). The three
+within-family optima are, in the order of the block layout,
+$\xO$/\pair{Ca}{Te} ($4.022667$, $\dg=0$), $\xFO$/\pair{Ca}{In} ($4.743209$,
+$\dg=0.134057$) and $\xNO$/\pair{La}{Si} ($5.146092$, $\dg=0.201855$,
+Fig.~\ref{fig:p3}). In terms of $(1+\VQ)$ the last two are $1.143\times$ and
+$1.224\times$ the first.
+
+Stopping at that table would be a mistake. Table~\ref{tab:truth} adds the
+in-sample physical truth of the three selections.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Surrogate selections against physical truth for P3 (in-sample
+post-hoc check, $2{,}175$ measured rows per family).}
+\label{tab:truth}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}c c c c c c c c c@{}}
+\toprule
+\rowcolor{canonBg}
+Family $X$ & Selected pair & $\VQ$ & $\VP$ (same pair) & $V_{\mathrm{true}}$
+& rank in family & family best ($V$) & family mean $V$ & HGB rank \\
+\midrule
+$\xO$  & \pair{Ca}{Te} & 4.022667 & 2.322703 & 2.379766 & \textbf{52}
+& \pair{Sn}{Ti} (0.001419) & 20.7437 & 53 \\
+$\xFO$ & \pair{Ca}{In} & 4.743209 & 0.146420 & 0.115600 & \textbf{8}
+& \pair{Sr}{In} (0.000400) & 25.4101 & 4 \\
+$\xNO$ & \pair{La}{Si} & 5.146092 & 1.001777 & 0.032400 & \textbf{1}
+& \pair{La}{Si} (0.032400) & 22.2746 & 6 \\
+\bottomrule
+\end{tabular}\par
+\begin{tablenotes}[flushleft]\footnotesize
+\item (1) Across the three families $\VQ$ hits the true within-family optimum
+in \textbf{one} family only ($\xNO$). (2) $\xO$/\pair{Ca}{Te} ranks
+\textbf{52}nd of $2{,}175$ with $V_{\mathrm{true}}=2.379766$, i.e.\
+$\mathbf{1{,}677\times}$ worse than the family optimum \pair{Sn}{Ti}
+($0.001419$). (3) Energy separability ($\dg=0/0.134/0.202$) must therefore
+\textbf{not} be read as physical identifiability of the family choice. The two
+surrogates ($\VQ$: $\xO<\xFO<\xNO$; HGB in-sample: $\xFO<\xNO<\xO$) and the true
+$V$ of the three selections ($\xNO<\xFO<\xO$) disagree; HGB also over-predicts
+\pair{La}{Si} by about $31\times$ ($1.0018$ against $0.0324$). Note that the
+true family minima order as $\xFO\ (0.0004)<\xO\ (0.001419)<\xNO\ (0.0324)$,
+whereas the family means order as $\xO\ (20.7437)<\xNO\ (22.2746)<\xFO\ (25.4101)$.
+\end{tablenotes}
+\end{table}
+
+Three conclusions cannot be avoided.
+
+\textbf{One family is hit and a full reversal occurs.} $\VQ$ ranks
+$\xO$/\pair{Ca}{Te} first while the true values of the three selections order
+exactly the other way ($\xNO\ 0.0324<\xFO\ 0.1156<\xO\ 2.3798$);
+$\xO$/\pair{Ca}{Te} is only $52$nd of the $2{,}175$ measured $\xO$ materials,
+$1{,}677$ times worse than the family optimum \pair{Sn}{Ti}. The predicted
+values ($4.02$--$5.15$) and the truth ($0.032$--$2.380$) differ by $0.2$ to
+$2.2$ orders of magnitude, which refutes any claim that the family choice is
+physically identifiable.
+
+\textbf{The reversal is not the bilinear arm's fault alone.} Scoring the same
+three candidates with the non-encodable HGB (refitted on the full measured set)
+also puts $\xO$ last, in the order $\xFO\ 0.1464<\xNO\ 1.0018<\xO\ 2.3227$
+(with within-family ranks $4$, $6$ and $53$). On $\xFO$ the HGB family optimum
+is \pair{Li}{Ti} with a true $V=0.0036$, $32$ times better than
+\pair{Ca}{In} ($0.1156$). The $\xO$ reversal is therefore attributable to the
+encodable surrogate, whereas which of $\xFO$ and $\xNO$ is better is not
+resolved by either arm.
+
+\textbf{Global leave-out stability and within-family instability are different
+claims.} Table~\ref{tab:lpo} shows that removing the seven \pair{Ca}{Te} rows
+leaves the P3 global argmin unchanged ($g=1.704200$, $\VQ=4.496987$), but only
+because the $\xO$ block carries a larger overall offset: the $\xFO$ and $\xNO$
+gaps merely narrow to $0.0408$ and $0.1115$. After removing
+$(\mathrm{La},\mathrm{Si})$ the global argmin is still $\xO$/\pair{Ca}{Te}
+($\dg_{\xNO}$ even rises to $0.2602$) while the $\xNO$ top-1 changes from
+\pair{La}{Si} to \pair{La}{Zr} ($5.515951$). The \code{drop La--Zr} and
+\code{FO2} leave-outs were not run, so P3 may not be described as robust across
+all three families.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.80\textwidth]{figures/fig07_p3_per_family.png}
+\caption{Per-family QUBO optima of P3: $\xO$/\pair{Ca}{Te} ($\VQ=4.0227$,
+$g=1.6140$), $\xFO$/\pair{Ca}{In} ($4.7432$) and $\xNO$/\pair{La}{Si}
+($5.1461$). The figure shows surrogate energy separation only; the physical
+order of the same three candidates is the reverse (Table~\ref{tab:truth}).}
+\figsource{Source: S7 (\code{q3\_solution\_v3.json}).}
+\label{fig:p3}
+\end{figure}
+
+\subsection{Bit width, hardware measurement and the six cost items}
+\label{sec:hw}
+
+\subsubsection{Sustained order preservation and the top-$k$ delivery limit}
+\label{sec:bits}
+
+Every bit-width statement below is qualified by three labels: $\lam=2\lamstar$
+with the joint bound, an explicit \code{gauge} or \code{no\_gauge} setting, and
+the official Kaiwu SDK 1.4.4 Ising interface
+(\code{adjust\_ising\_matrix\_precision}, \code{calculate\_ising\_matrix\_bit\_width})~\cite{kaiwu14,gray1998}.
+The only admissible criterion is the \emph{sustained} width $\bsus$, i.e.\ the
+first $b$ from which the rounded argmin agrees with the full-precision one for
+every width up to $16$. Results are collected in Table~\ref{tab:bits} and
+Fig.~\ref{fig:bits}.
+
+\begin{table}[htbp]
+\centering\scriptsize
+\setlength{\tabcolsep}{2pt}
+\caption{Coefficient quantisation: bit width against argmin stability, in the
+official SDK $A$-matrix caliber with $\lam=2\lamstar$.}
+\label{tab:bits}
+\begin{tabular}{@{}c c c c c c c c c c c c@{}}
+\toprule
+\rowcolor{canonBg}
+Instance & Gauge & $\Amax$ & $\hmax$ & $\delta_2$ & $\bfirst$ & $\bsus$
+& argmin kept @8b & maxDelivK @8b & ties@1 / rank @8b
+& distinct $|\mathrm{coef}|$ & dyn.\ range \\
+\midrule
+P2 & \code{no\_gauge} & 35.1917 & 70.3835 & 0.012851 & 12 & \textbf{16} & no
+ & 0 & $550$ / $1$ (tie) & 4 & $1.47\times10^{5}$ \\
+P2 & \code{gauge} & 0.70119 & 0.2708 & 0.012851 & 6$^{\dagger}$ & \textbf{11}
+ & yes $(22,40)$ & \textbf{3} & $1$ / $1$ & 27 & $1.47\times10^{5}$ \\
+P3 & \code{no\_gauge} & 112.6141 & 225.2282 & 0.085141 & 12 & \textbf{15} & no
+ & 0 & $548$ / $549$ (loss) & 5 & $1.55\times10^{6}$ \\
+P3 & \code{gauge} & 1.12233 & 0.3002 & 0.085141 & 8 & \textbf{8}
+ & yes $(0,8,44)$ & \textbf{1} & $1$ / $1$ & 19 & $1.55\times10^{6}$ \\
+\bottomrule
+\end{tabular}\par
+\begin{tablenotes}[flushleft]\footnotesize
+\item $^{\dagger}$ First agreement, unusable as a criterion because widths
+$7$--$10$ flip again. The official
+\code{calculate\_ising\_matrix\_bit\_width} returns \code{precision = Infinity}
+at $8$ bits for all four calibers, i.e.\ the SDK itself declares $8$ bits
+insufficient. The last two columns replace the zero-rate that earlier drafts
+reported: after $8$-bit rounding the P2 gauge matrix keeps only $27$ distinct
+absolute coefficients out of $2{,}810$, a zeroing rate of $55.34\%$, and the
+counts for the other three calibers are $4$, $5$ and $19$.
+\end{tablenotes}
+\end{table}
+
+Four quantitative findings follow.
+
+\textbf{The positive statement.} Under the in-block gauge, P2 has
+$\Amax=0.7012$ and at $8$ bits only just preserves the argmin
+($\delta_2=0.012851$, one sixth of the P3 gap); sustained preservation needs
+$11$ bits, and $16$ bits without the gauge. P3 under the gauge has
+$\Amax=1.1223$, preserves the argmin from $8$ bits onward, and the official
+$8$-bit truncation does not change it ($15$ bits without the gauge).
+
+\textbf{The first agreement width may never be quoted alone.} Preservation is
+\emph{not} monotone in the bit width: P2 \code{no\_gauge} flips at eight widths
+between $6$ and $16$, and P2 \code{gauge} agrees at $6$ bits but flips again at
+$7$--$10$. Worse, quantisation can rank the true optimum \emph{below} where it
+started: at $11$ bits \code{no\_gauge}, the full-precision optimum falls from
+rank $1$ to rank $288$ in P2 and from $549$ to $7{,}812$ in P3. The textbook
+criterion $\varepsilon<\delta_2/2$ also fails here, because the $O(n)$
+accumulation of rounding errors lets P3 \code{gauge} flip at
+$\varepsilon/\delta_2=0.1046$ and P2 \code{gauge} at $0.0534$; only a measured
+sweep is decisive.
+
+\textbf{An $8$-bit conflict between resolution and delivery.} P2 with gauge at
+$8$ bits zeroes $55.34\%$ of the off-diagonal couplings ($2{,}810$ distinct
+absolute values reduce to $27$). Testing preservation for every $k$ gives
+$\mathrm{maxDeliverableK}=3$ for P2 (at most the first $7$ with ties counted),
+which is exactly the $3$ pairs needed for $0.5$ coverage but cannot deliver the
+$8$ pairs needed for $0.8$; P3 gives $\mathrm{maxDeliverableK}=1$, far short of
+the $5$ pairs needed for $0.5$ coverage, and even $11$ bits only covers $19$
+pairs.
+
+\textbf{Tie artefacts and true losses are different events.} Without the gauge
+$\mathrm{maxDeliverableK}=0$ in both problems, but for opposite reasons. In P2
+\code{no\_gauge} the disagreement comes from $550$ feasible states tied at the
+lowest energy, with the original answer still inside the tie ($\mathrm{best
+rank}=1$): a broken-tie artefact. In P3 \code{no\_gauge} the original optimum
+really falls to rank $549$ beyond a $548$-way tie: a genuine loss of the answer.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig08_quantization_bits.png}
+\caption{Quantisation width against argmin stability under the official SDK
+Ising scaling: $\varepsilon(b)/\delta_2$ across $b=6,\dots,16$ for the four
+calibers, with the reference line $\varepsilon=\delta_2$. Agreement is
+non-monotone, so only the sustained width is a valid criterion.}
+\figsource{Source: S8 (\code{spqc\_preflight\_v3.json}).}
+\label{fig:bits}
+\end{figure}
+
+\subsubsection{Hardware measurement and the origin of $k^{*}=26$}
+
+Order preservation in the algebra is \textbf{not} solvability on the device.
+The official interface returns \code{precision = Infinity} at $8$ bits for all
+four calibers, and the delivered v3 matrices of P2 and P3 were blocked by the
+off-manifold guard before submission (exit code $6$). What follows is therefore
+reported on the \emph{v2 instance actually submitted} ($\mathrm{pen}_\theta=1$,
+whose optimum is \pair{La}{Zr}), and nothing here is a statement about v3.
+
+Three jobs were submitted. The first (requesting $10$ samples) was rejected by
+the SDK with ``the precision of the csv data file is too high''; the other two
+($10$ and $100$ samples) executed and the platform returned $4+10=14$ samples in
+total (the request for $100$ returned $10$, and the cost is counted on what was
+actually returned). \textbf{None of the 14 samples is a feasible one-hot
+assignment.} A local control with the official annealer ($100$ samples) gives
+$14/100$ feasible solutions on the unquantised \code{no\_gauge} matrix (best
+energy $1.850$ against the global $1.751$), $0$ feasible at $8$ bits in either
+gauge setting, and, decisively, $0/100$ feasible on the \emph{floating-point}
+gauge matrix as well.
+
+That last control refutes the earlier hypothesis that $8$-bit rounding had
+flattened the landscape, and confirms the $k^{*}=26$ fixed point of
+\S\ref{sec:ising}. Table~\ref{tab:gauge} sweeps the gauge strength. At
+$\alpha_g=0$ the block minimum sits exactly at $k^{*}=1$ but the objective keeps
+only $2.53$ resolvable levels at $8$ bits, because the amplitude $\Amax=1.1223$
+is divided by a step of $0.887$. Raising $\alpha_g$ to $1.0$ gives the
+objective all $127$ levels, yet pushes the block minimum to $k^{*}=26$; for P2
+with gauge at $8$ bits the off-manifold minimum is $25{,}056$ lower than the
+feasible minimum, in $8$-bit integer energy units, and block $0$ of P3 behaves
+the same way. The samples actually returned show $24$--$28$ $+1$ spins per
+$52$-spin block with a mean of $25.8$, matching $k^{*}=26$. The infeasible
+output is therefore not device noise but a predictable half-filling fixed point.
+Of the eight gauge $\times$ width combinations, only two (\code{no\_gauge} with
+floating point) keep the global minimum on the manifold, and the hardware
+accepts $8$ bits only: under the present encoding the safe region and the
+admissible region do not intersect.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Trade-off between $8$-bit objective resolution and the off-manifold
+block minimum $k^{*}$ as a function of the gauge strength $\alpha_g$.}
+\label{tab:gauge}
+\begin{tabular}{@{}c c c c c c c@{}}
+\toprule
+\rowcolor{canonBg}
+Gauge strength $\alpha_g$ & $0$ & $0.5$ & $0.9$ & $0.95$ & $1.0$ & measured (v2) \\
+\midrule
+Block minimiser $k^{*}$ & \textbf{1} & 14 & 24 & 25 & \textbf{26}
+& \textbf{25.8} mean (24--28) \\
+Objective levels at 8 bits & 2.53 & 5.0 & 24.5 & 47.2 & 127 & 0/14 feasible \\
+\bottomrule
+\end{tabular}\par
+\end{table}
+
+\subsubsection{The six cost items, one by one}
+
+The problem requires every cost item to be explained separately.
+Table~\ref{tab:cost} therefore keeps the three heterogeneous units---the number
+of DFT evaluations, the number of surrogate forward evaluations, and the number
+of hardware samples---strictly apart, and never merges them into a single
+``speed-up''.
+
+\begin{table}[htbp]
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Item-by-item accounting of the computational cost.}
+\label{tab:cost}
+\begin{tabular}{@{}C{2.35cm}C{4.25cm}C{3.85cm}C{3.55cm}@{}}
+\toprule
+\rowcolor{canonBg}
+Cost item & P2 ($\xNO$, $104$ variables) & P3 (three families, $315$ variables)
+& Nature and caliber \\
+\midrule
+1. Variables and spins & QUBO $n=104$, Ising $n'=105$ (measured), no split
+& QUBO $n=315$, Ising $n'=316$ (inferred, not submitted)
+& $n'=105$ read from \code{raw\_spins\_shape = [10,105]}; the $+1$ auxiliary
+spin follows the SDK rule \\
+2. Non-zeros and couplings & upper nnz $5{,}460$ (density $1.000$), $5{,}356$
+off-diagonal pairs, full nnz $10{,}816$ & upper nnz $16{,}698$ (density
+$0.3313$, maximum $49{,}770$), $16{,}383$ pairs, full nnz $33{,}081$
+& P3 sparsity comes from the decoupled family blocks, not from pruning \\
+3. Coefficient scaling and precision loss & \code{no\_gauge} $\Amax=35.1917$
+($16$ bits) $\to$ \code{gauge} $0.70119$ ($11$ bits); dynamic range
+$1.47\times10^{5}$; zero rate at $8$ bits $55.34\%$ ($2{,}810\to27$ distinct
+$|\mathrm{coef}|$); off-manifold margin $-25{,}056$ & \code{no\_gauge}
+$\Amax=112.6141$ ($15$ bits) $\to$ \code{gauge} $1.12233$ ($8$ bits); dynamic
+range $1.55\times10^{6}$; distinct $|\mathrm{coef}|$ at $8$ bits $19$
+& the SDK check returns \code{Infinity} in all four cases; v3 was not submitted \\
+4. Sampling counts and wall clock & exact enumeration $0.0341\ \mathrm{s}$
+($2{,}704$); annealing benchmark $2.2057\ \mathrm{s}$ ($20$ runs $\times$
+$20$k steps); SPQC (v2) requested $10/10/100$, returned $0/4/10$ ($14$ samples,
+$0$ feasible); hardware wall clock \emph{not returned by the SDK}
+& exact enumeration $1.1833\ \mathrm{s}$ ($8{,}112$); benchmark
+$3.7268\ \mathrm{s}$ ($20\times30$k); full v3 pipeline $73.5\ \mathrm{s}$
+& a request for $100$ samples returned $10$; the swap-SA hit check uses $8$
+restarts $\times20$k steps \\
+5. Hardware quota & $3$ jobs submitted, $2$ completed, $1$ rejected by the SDK,
+$0$ quota consumed this round & not submitted (blocked by the guard)
+& remaining account quota is \emph{not determined}: it requires a portal login
+and is not readable from the SDK \\
+6. Baseline comparison & full DFT $18{,}928$ : surrogate enumeration $2{,}704$ :
+SPQC $14$ ($0$ feasible); a budget of $1{,}600$ pairs ($59\%$ of the pool)
+gives $\mathrm{R@50}=0.3857$ ($20.86\times$ the random $0.0185$)
+& full DFT $18{,}928$ : surrogate enumeration $8{,}112$; active learning reaches
+within $5\%$ of the pool minimum at $120$ labels, while the random arm has not
+reached it at $600$ & $20.86\times$ is an \emph{enrichment factor in recall},
+not a speed-up; under $1$ pair $\approx7$ labels the DFT-level factor is about
+$2.98\times$ (estimated) \\
+\bottomrule
+\end{tabular}\par
+\end{table}
+
+\subsection{Robustness, sensitivity and the limits of the protocol}
+\label{sec:robust}
+
+\subsubsection{Choice of the interaction rank}
+
+Table~\ref{tab:rank} and Fig.~\ref{fig:rank} give the five-fold average
+performance of the $\xNO$ family for $r\in\{4,8,16,52\}$. The entries are
+fold-averaged and must not be mixed with the pooled OOF values of
+Table~\ref{tab:p1}. Going from $r=4$ to the free matrix $r=52$ multiplies the
+parameter count by $18.4$ ($153\to2{,}809$; from $r=16$ it is $7.1\times$), yet
+$\rho$ stays inside $0.875$--$0.894$; a pooled sign test over the fifteen folds
+finds no significant difference between $r=16$ and $r=52$ in either $\rho$
+($p=0.607$) or $\mathrm{recall@50}$ ($p=0.754$), and the single-family
+$\xNO$ test gives $p=0.375$. The paper discloses the one metric where $r=16$
+is worse: its $\mathrm{recall@50}$ is $0.80$ against $1.00$ for both $r=4$ and
+$r=52$. Rank $16$ is chosen as the engineering compromise that keeps $393$
+parameters, $104$ variables and a non-collapsed tail at the same time, not
+because it dominates every column.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Rank--performance trade-off on the $\xNO$ family (five-fold average;
+not comparable with the pooled $\rho$ of Table~\ref{tab:p1}).}
+\label{tab:rank}
+\begin{tabular}{@{}c c c c c c@{}}
+\toprule
+\rowcolor{canonBg}
+Rank $r$ & $n_{\mathrm{params}}$ & $\rho$ (5-fold avg) &
+$\mathrm{recall@50}$ ($V<1$) & tail $\rho$ ($V<5$) & $p$ (vs $r=52$) \\
+\midrule
+4                 & 153          & 0.894 & 1.000 & see Fig.~\ref{fig:tail} & --- \\
+8                 & 201          & 0.890 & 0.933 & see Fig.~\ref{fig:tail} & --- \\
+\textbf{16 (delivered)} & \textbf{393} & \textbf{0.881} (0.8806) & \textbf{0.800}
+& see Fig.~\ref{fig:tail} & 0.607 ($\rho$, 15-fold) / 0.375 ($\xNO$) \\
+52 (free $W$)     & 2,809        & 0.875 (0.8753) & 1.000 & see Fig.~\ref{fig:tail} & --- \\
+\bottomrule
+\end{tabular}\par
+\begin{tablenotes}[flushleft]\footnotesize
+\item $n_{\mathrm{params}}=137+r^{2}$: the shared part (intercept, $16+16$
+descriptors, $52+52$ one-hot blocks) is $137$, and $\Theta$ contributes $r^{2}$.
+The parameters of $r=8$ and $r=4$ are therefore $201$ and $153$, which also
+verifies the factorisation of Eq.~\eqref{eq:theta}.
+\end{tablenotes}
+\end{table}
+
+A further sensitivity test truncates the kernel $\Theta$ by SVD to $r=4$ and
+asks whether the top-two gap widens. It does widen on $\xNO$: from $0.012851$ to
+$0.174215$, a factor $13.557$, and the sustained width drops from $10$ bits to
+$7$. That is not evidence that $r=4$ is the better model, for four reasons.
+(i) On $\xFO$ the gap shrinks instead, to $0.0032$ against $0.0047$ at $r=16$.
+(ii) The fold-standardised OOF $\rho$ of $\xNO$ falls from $0.8869$ to $0.8593$
+($-0.0276$). (iii) The SVD view has $132$ free parameters ($-48.4\%$), and a
+negative control that keeps the singular values but permutes them into a random
+orthogonal subspace still retains $81.1\%$ of the gap increment ($0.143675$),
+while a random Gaussian $r=4$ factorisation falls back to $0.012429$: the effect
+sharpens the landscape rather than improving the model. (iv) At $r=4$ the
+bootstrap inclusion frequency of \pair{La}{Si} is $0.49$ ($B=200$, $95\%$ CI
+$[0.422,0.559]$), still below $0.5$, so the conclusion ``deliver a candidate
+set'' does not change.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig09_rank_performance.png}
+\caption{Rank--performance curve for $\rho$, $\mathrm{recall@50}$ and the
+parameter count on the $\xNO$ family across $r\in\{4,8,16,52\}$. Accuracy is
+flat over an $18$-fold range of the parameter count; the delivered rank $16$ is
+the compromise, not the maximum of every metric.}
+\figsource{Source: S9 (\code{head\_to\_head\_v1.json}).}
+\label{fig:rank}
+\end{figure}
+
+\subsubsection{Multi-factor sensitivity and descriptor imputation}
+\label{sec:bootstrap}
+
+A full $2\times2\times2$ factorial sensitivity experiment (fitting set
+$2\times$ descriptor set $2\times$ kernel penalty) was run. Over all eight
+variants the P2 argmin only alternates between \pair{La}{Si} and \pair{La}{Zr}:
+\pair{La}{Si} wins six times and is always inside the top two, whereas
+\pair{La}{Zr} wins only in the two variants with $\mathrm{pen}_\theta=1$ and
+falls as low as rank $10$. The delivered caliber and the \code{train-only}
+caliber correlate at $\rho=0.9896$ over the $2{,}704$-cell response surface;
+\code{train-only} also selects \pair{La}{Si} ($g=1.476188$, $\dg=0.061409$).
+An independent recomputation reproduces the stored $W$ to a maximum absolute
+difference of $4.15\times10^{-14}$.
+
+For the five elements with missing descriptors (assumption A4) the three
+imputation strategies all converge to \pair{La}{Si} in the v3 caliber, with a
+$\VQ$ range of $0.027840$ and a $10/10/10$ top-10 agreement; the same script
+reproduces the old v2 value $0.04008$ digit for digit under its negative
+control.
+
+\subsubsection{Pre-registered criteria and the strength of every claim}
+
+The strength of a claim is decided by a criterion fixed before the experiment,
+not after it: an optimum may be called unique only if (i) its bootstrap
+inclusion frequency is at least $0.5$, and (ii) the quantised objective still
+separates it from the runner-up at the delivered width, i.e.\ $\dg\ge
+2\varepsilon(b)$. Condition (ii) is what earlier drafts stated as $\dg>\delta_2$,
+which was circular because $\delta_2$ \emph{is} that gap; the resolution floor
+$2\varepsilon(b)$ is the correct reference and it is met exactly, with no
+margin, by P2 at eight bits. Table~\ref{tab:claim} and
+Fig.~\ref{fig:boot} give the outcome for P2 ($B=500$) and P3 ($B=200$).
+
+P2 produces $34$ distinct argmins; the leading \pair{La}{Si} appears in only
+$0.242$ of the resamples, followed by \pair{La}{Zr} ($0.210$), \pair{La}{Sn}
+($0.134$) and \pair{Sc}{Si} ($0.094$), with a median rank of $4$ and a $95$th
+percentile of $36$. The top-two gap equals the resolution floor, so $8$ bits
+leave no margin. P2 therefore delivers $3$ pairs for $0.5$ coverage or $8$ pairs
+for $0.8$ coverage. P3 produces $34$ distinct argmins at a frequency of $0.155$
+and needs $5$ or $14$ pairs. Because the two bootstrap sizes differ, each
+frequency is compared with $0.5$ within its own problem and never across
+problems.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Pre-registered rule for claim strength (v3 caliber).}
+\label{tab:claim}
+\begin{tabularx}{\textwidth}{@{}c C{4.1cm} Y c c@{}}
+\toprule
+\rowcolor{canonBg}
+Instance & Pre-registered threshold & Measured value & Permitted claim
+& Coverage set ($0.5$ / $0.8$) \\
+\midrule
+P2 ($B=500$) & $\mathrm{freq}\ge0.5$ and $\dg\ge2\varepsilon(b)$
+($\delta_2=0.012851$) & $\mathrm{freq}=0.242$; $\dg=0.012851$ ($=\delta_2$, no
+8-bit margin); $34$ distinct argmins & \textbf{candidate set} & \textbf{3 / 8} pairs \\
+P3 ($B=200$) & $\mathrm{freq}\ge0.5$ and $\dg\ge2\varepsilon(b)$
+($\delta_2=0.085141$) & $\mathrm{freq}=0.155$; $34$ distinct argmins
+& \textbf{candidate set} & \textbf{5 / 14} pairs \\
+\bottomrule
+\end{tabularx}\par
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig10_bootstrap_coverage.png}
+\caption{Bootstrap coverage of the candidate set for P2 ($B=500$):
+\pair{La}{Si} appears with frequency $0.242$, and $3$ or $8$ candidate pairs are
+required for $0.5$ or $0.8$ coverage respectively.}
+\figsource{Source: S6 (\code{q2\_solution\_v3.json}).}
+\label{fig:boot}
+\end{figure}
+
+\subsubsection{Protocol-level sensitivity and the physical tail}
+
+Table~\ref{tab:protocol} and Figs.~\ref{fig:lpo}--\ref{fig:tail} quantify how
+much of the target the surrogate can actually capture under different
+protocols.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.62\textwidth]{figures/fig11_lpo.png}
+\caption{Leave-pair-out recovery: empirical CDF of the recovery rank of the
+near-target pairs for $\xNO$, $\xFO$ and $\xO$. The three families behave very
+differently, so the protocol cannot be summarised by a single number.}
+\figsource{Source: S10 (\code{leave\_pair\_out\_v1.json}).}
+\label{fig:lpo}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.62\textwidth]{figures/fig12_budget_curve.png}
+\caption{Budget curve: $\mathrm{recall@}k$ against the number of labels on
+$\xNO$, with the random baseline. The gain is an enrichment factor, not a
+computational speed-up.}
+\figsource{Source: S11 (\code{budget\_curve\_v1.json}).}
+\label{fig:budget}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.62\textwidth]{figures/fig13_active_learning.png}
+\caption{Active learning: median best $V$ against the number of labels for the
+surrogate-guided and the random arm. The guided arm reaches within $5\%$ of the
+pool minimum at $120$ labels; the random arm has not reached it at $600$.}
+\figsource{Source: S11 (\code{active\_learning\_v1.json}).}
+\label{fig:al}
+\end{figure}
+
+
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt,topsep=2pt]
+\item \textbf{Leave-pair-out recovery (Fig.~\ref{fig:lpo}).} After removing a
+target pair, the median recovery rank is $59.5$ for $\xNO$ ($14$ targets,
+$\mathrm{hit@50}=6/14$), $109.0$ for $\xFO$ ($19$ targets, $4/19$) and only
+$183.5$ for $\xO$ ($28$ targets, $2/28$, i.e.\ the top $7\%$). The families must
+be reported separately; ``leave-pair-out recovery works'' is not a statement
+that can be made globally.
+\item \textbf{Budget curve (Fig.~\ref{fig:budget}).} On $\xNO$, raising the
+sampling budget to $1{,}600$ pairs ($11{,}200$ labels, $59\%$ of the pool---not
+a small budget) moves $\mathrm{R@50}$ from $0.0286$ at $25$ pairs to $0.3857$
+and the median near-positive rank from $788$ to $77.25$, a
+\emph{$\mathbf{20.86\times}$ enrichment of recall} against the random baseline
+of $0.0185$. This is not a speed-up: under the substitution of one pair
+$\approx7$ labels, the DFT-level equivalent is about $2.98\times$.
+\item \textbf{Active learning (Fig.~\ref{fig:al}).} Starting from $100$ labels
+and adding $20$ per round, the surrogate-guided arm reaches within $5\%$ of the
+pool minimum after \textbf{$120$ labels}, while the random arm has not reached
+it at $600$. At the last round the guided arm has a median best $V=0.0324$
+against $0.2084$ for the random arm, $6.4$ times lower.
+\item \textbf{Tail degradation (Fig.~\ref{fig:tail}).} Tightening the
+evaluation threshold to $V<2$ pushes \emph{every} rank ($4/8/16/52$) and the
+HGB arm below a rank correlation of $0.43$ ($\xNO$ has only $14$ records with
+$V<1$). The cross-family medians of those same curves sit at $0.22$--$0.26$
+(\S\ref{sec:limits}). The near-zero ordering is not identifiable, and that is a
+property of the five saturating hinges.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\caption{Protocol-level sensitivity: leave-pair-out recovery, budget curve and
+active learning.}
+\label{tab:protocol}
+\begin{tabular}{@{}c c c c c c c c c c@{}}
+\toprule
+\rowcolor{canonBg}
+Protocol & Family & targets & median rank (/2,704) & $\mathrm{hit@50}$
+& budget (pairs / labels) & $\mathrm{R@50}$ & $\mathrm{R@200}$
+& $\times$ random & labels to $5\%$ \\
+\midrule
+LPO    & $\xNO$  & 14 & 59.5  & 6/14 & --- & --- & --- & --- & --- \\
+LPO    & $\xFO$  & 19 & 109.0 & 4/19 & --- & --- & --- & --- & --- \\
+LPO    & $\xO$   & 28 & 183.5 & 2/28 & --- & --- & --- & --- & --- \\
+Budget & $\xNO$  & 14 & 788.0 & --- & 25 / 175   & 0.0286 & 0.0857 & --- & --- \\
+Budget & $\xNO$  & 14 & 185.5 & --- & 400 / 2,800 & 0.2500 & 0.5143 & --- & --- \\
+Budget & $\xNO$  & 14 & 85.75 & --- & 1,200 / 8,400 & 0.3929 & 0.6857 & --- & --- \\
+Budget & $\xNO$  & 14 & 77.25 & --- & 1,600 / 11,200 (59\%) & 0.3857 & 0.7071
+& $20.86\times$ & --- \\
+Active & $\xNO$  & 14 & --- & --- & surrogate vs random (600 labels) & --- & ---
+& $0.0324$ vs $0.2084$ & \textbf{120} vs $>600$ \\
+\bottomrule
+\end{tabular}\par
+\begin{tablenotes}[flushleft]\footnotesize
+\item One pair $\approx7$ labels. The $20.86\times$ figure is an enrichment
+factor in recall@50, not a speed-up ($1{,}600$ pairs is $59\%$ of the pool). Each
+budget entry is a mean over independent repetitions, but the finest resolvable
+step is $1/14\approx0.0714$, so the difference between $0.3929$ (at $1{,}200$
+pairs) and $0.3857$ (at $1{,}600$) is smaller than one resolution unit and the
+sequence is not claimed to be monotone.
+\end{tablenotes}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig14_tail_spearman.png}
+\caption{Tail rank correlation against the $V$ threshold for every surrogate
+rank ($r=4,8,16,52$) and for the HGB arm. All curves collapse once the
+threshold drops below $V=2$, which is the empirical face of the hinge
+saturation derived in \S\ref{sec:dual}.}
+\figsource{Source: S9 and S11 (\code{head\_to\_head\_v1.json},
+\code{p1\_tail\_summary\_v1.json}).}
+\label{fig:tail}
+\end{figure}

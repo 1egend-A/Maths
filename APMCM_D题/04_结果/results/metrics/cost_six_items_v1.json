@@ -1,0 +1,235 @@
+{
+ "schema": "apmcm-d/cost@1",
+ "created_at": "2026-11-26T22:47:04+08:00",
+ "purpose": "the six measured cost items required by Note 2 item 5 of the problem statement (quoted directly in the cost section of the essay)",
+ "hardware_caliber_warning": "the hardware run used the v2 matrix with gauge at 8 bits, not the delivered v3 matrix; v3 was not submitted because it fails the off-manifold and bit-width gates. Any statement that v3 ran on hardware is wrong.",
+ "items": {
+  "1_variables_bits": {
+   "Q2": {
+    "qubo_n": 104,
+    "ising_n_measured": 105,
+    "note": "the +1 auxiliary spin on the Ising side is measured in raw_spins_shape of the run json",
+    "ising_n_source": "spqc_run_q2_hw_20261126-150548.json :: raw_spins_shape[1]"
+   },
+   "Q3": {
+    "qubo_n": 315,
+    "ising_n_measured": null
+   }
+  },
+  "2_nnz_couplings": {
+   "Q2": {
+    "n_vars": 104,
+    "nnz_upper_incl_diag": 5460,
+    "n_nnz_full": 10816,
+    "n_couplings_offdiag": 5356,
+    "density_offdiag": 1.0,
+    "max_abs": 5.609541,
+    "min_abs_nonzero": 3.814962907876573e-05,
+    "dynamic_range": 147040.5
+   },
+   "Q3": {
+    "n_vars": 315,
+    "nnz_upper_incl_diag": 16698,
+    "n_nnz_full": 33081,
+    "n_couplings_offdiag": 16383,
+    "density_offdiag": 0.331271,
+    "max_abs": 8.978661,
+    "min_abs_nonzero": 5.800838775388257e-06,
+    "dynamic_range": 1547821.1
+   },
+   "note": "nnz_upper_incl_diag is measured on the delivered v3 matrix; n_nnz_full is back-computed from the upper triangle (undirected symmetry, diagonal de-duplicated). Q3 is block-sparse: six 52x52 cross blocks plus a 3-element block, 49,770 entries if full, 16,698 measured, so the sparsity comes mainly from the absence of coupling between blocks."
+  },
+  "3_scaling_precision_loss": {
+   "Q2": {
+    "no_gauge": {
+     "A_absmax": 35.19174,
+     "h_absmax": 70.383479,
+     "official_bit_width_8": "Infinity (the official API judges 8 bits infeasible)",
+     "bits_first_hit": 12,
+     "bits_sustained": 16,
+     "bits_resolvable_gap": 14,
+     "gap_top1_top2": 0.0128506,
+     "n_flip_bits": 8
+    },
+    "gauge": {
+     "A_absmax": 0.701193,
+     "h_absmax": 0.2708,
+     "official_bit_width_8": "Infinity (the official API judges 8 bits infeasible)",
+     "bits_first_hit": 6,
+     "bits_sustained": 11,
+     "bits_resolvable_gap": 8,
+     "gap_top1_top2": 0.0128506,
+     "n_flip_bits": 2
+    }
+   },
+   "Q3": {
+    "no_gauge": {
+     "A_absmax": 112.614077,
+     "h_absmax": 225.228155,
+     "official_bit_width_8": "Infinity (the official API judges 8 bits infeasible)",
+     "bits_first_hit": 12,
+     "bits_sustained": 15,
+     "bits_resolvable_gap": 14,
+     "gap_top1_top2": 0.08514078,
+     "n_flip_bits": 8
+    },
+    "gauge": {
+     "A_absmax": 1.122333,
+     "h_absmax": 0.300214,
+     "official_bit_width_8": "Infinity (the official API judges 8 bits infeasible)",
+     "bits_first_hit": 8,
+     "bits_sustained": 8,
+     "bits_resolvable_gap": 7,
+     "gap_top1_top2": 0.08514078,
+     "n_flip_bits": 2
+    }
+   },
+   "official_8bit_verdict": "the official calculate_ising_matrix_bit_width returns precision = Infinity at 8 bits, so the official API itself judges 8 bits insufficient",
+   "gauge_tradeoff": "the gauge brings |A|max from 35.19/112.61 down to 0.70/1.12 (which fits the 8-bit range) but, as measured, moves the lowest-energy point of every block from k=1 to k=26 (see item 5, impossibility)",
+   "loss_measured": {
+    "q2_gauge_8bit_n_unique_abs": 27,
+    "q2_gauge_8bit_offdiag_zeroed_ratio": 0.5534,
+    "q2_gauge_8bit_margin": -25056.0,
+    "q2_nogauge_8bit_n_unique_abs": 4,
+    "q2_nogauge_8bit_margin": -84.0
+   },
+   "loss_note": "margin = lowest energy among infeasible states minus lowest among feasible states; a negative value means the global minimum sits outside the feasible set. A zeroing rate of 55.3% (gauge + 8 bit) means 8-bit rounding pushes more than half of the off-diagonal coefficients to zero, which is a direct measure of the structure being destroyed."
+  },
+  "4_samples_runtime": {
+   "local": {
+    "exact_enum_Q2_s": 0.034085999999661,
+    "exact_enum_Q3_s": 1.183294799993746,
+    "sa_Q2_s_20reps": 2.205700699996669,
+    "sa_Q3_s_20reps": 3.7267836999963038,
+    "sa_steps": {
+     "Q2": 20000,
+     "Q3": 30000
+    },
+    "v3_full_pipeline_s": 73.5,
+    "v3_full_source": "last line of outputs/logs/solve_v3.log (working tree)"
+   },
+   "hardware": {
+    "n_tasks_submitted": 3,
+    "samples_requested": [
+     10,
+     100
+    ],
+    "n_returned_max": 10,
+    "n_feasible_total": 0,
+    "wall_clock": "not obtained: the SDK returns no execution time, which needs the task page of the cloud platform; it must not be invented",
+    "runs": [
+     {
+      "file": "spqc_run_q2_hw_20261126-150518.json",
+      "status": "auth_or_submit_failed",
+      "error": "ValueError: Verification failed for task apmcm-d-q2-20261126-150518: precision of the CSV data file is too high.",
+      "samples_requested": 10,
+      "n_returned": null,
+      "n_feasible": null,
+      "submitted_bits": null,
+      "submitted_absmax": null,
+      "n_unique_abs": null
+     },
+     {
+      "file": "spqc_run_q2_hw_20261126-150548.json",
+      "status": "ok",
+      "error": null,
+      "samples_requested": 10,
+      "n_returned": 4,
+      "n_feasible": 0,
+      "submitted_bits": 8,
+      "submitted_absmax": 127.0,
+      "n_unique_abs": 25
+     },
+     {
+      "file": "spqc_run_q2_hw_20261126-150949.json",
+      "status": "ok",
+      "error": null,
+      "samples_requested": 100,
+      "n_returned": 10,
+      "n_feasible": 0,
+      "submitted_bits": 8,
+      "submitted_absmax": 127.0,
+      "n_unique_abs": 25
+     }
+    ]
+   },
+   "note": "sample_number is capped at 2,000 by the official API; this request asked for 100 and the platform returned 10 samples (10 being the minimum granularity)."
+  },
+  "5_hardware_quota": {
+   "tasks_committed": 3,
+   "tasks_ok": 2,
+   "tasks_rejected_before_hardware": [
+    {
+     "file": "spqc_run_q2_hw_20261126-150518.json",
+     "error": "ValueError: Verification failed for task apmcm-d-q2-20261126-150518: precision of the CSV data file is too high."
+    }
+   ],
+   "quota_spent_this_round": 0,
+   "quota_total": "not determined: the remaining quota cannot be read before an interactive login (SPQC hard requirement, section 8)",
+   "note": "two submissions were rejected on the SDK side ('precision of the CSV data file is too high') and never entered the queue, which by platform practice costs no quota; one returned successfully but with 0 feasible samples. After that the block_guard stopped the call before the licence or network step, so the round consumed no further quota (decision.quota_spent_this_round = 0)."
+  },
+  "6_baselines_comparison": {
+   "baselines": {
+    "dft_full_grid": 18928,
+    "surrogate_enum_Q2": 2704,
+    "surrogate_enum_Q3": 8112,
+    "blind_pool_Q2": 529,
+    "blind_pool_Q3": 1587,
+    "spqc_samples_actual": 14
+   },
+   "surrogate_enum_cost_s": {
+    "Q2": 0.034085999999661,
+    "Q3": 1.183294799993746
+   },
+   "budget_curve_near_positive": {
+    "family": "NO2",
+    "n_near_pairs": 14,
+    "budget_max_pairs": 1600,
+    "labels_at_max": 11200,
+    "recall_at_50_at_max": 0.3857,
+    "recall_at_200_at_max": 0.7071,
+    "median_rank_at_max": 77.25,
+    "random_recall_at_50": 0.0185,
+    "enrichment_x": 20.9
+   },
+   "active_learning_600_labels": {
+    "surrogate_median_best_V": 0.0324,
+    "random_median_best_V": 0.2084
+   },
+   "positive_count": {
+    "V0_nonstrict": 19,
+    "strict_feasible": 15,
+    "source": "Table 1 / note on page 3 of the problem statement"
+   },
+   "note": "the three units are independent and are not merged into a speed-up: the 18,928 DFT calls are physical evaluations, the 2,704 / 8,112 V-hat calls are surrogate forward passes, and the 10 SPQC samples are reads. Any speed-up claim would need a separate conversion assumption and must be labelled an estimate."
+  }
+ },
+ "measured_vs_estimated": {
+  "measured": [
+   "n_vars",
+   "nnz / number of couplings",
+   "range of A/h",
+   "bit-width sweep",
+   "zeroing rate",
+   "margin",
+   "local solve time",
+   "hardware task count and number of returned samples",
+   "time to enumerate V-hat",
+   "budget curve"
+  ],
+  "estimated": [
+   "DFT : V-hat cost ratio per evaluation",
+   "any cross-unit speed-up ratio",
+   "remaining quota"
+  ],
+  "from_problem_statement": [
+   18928,
+   19,
+   15,
+   2704,
+   8112,
+   529,
+   1587
+  ]
+ }
+}

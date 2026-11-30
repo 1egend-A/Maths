@@ -1,0 +1,107 @@
+{
+ "schema": "apmcm-d/bootstrap@1",
+ "task": "T10b",
+ "created_at": "2026-11-26T12:43:37",
+ "method": "resampling of (A,B) pairs (the 7 families of a pair move together); each draw refits the rank-16 surrogates of 3 families and enumerates 3 x 52 x 52",
+ "n_boot_requested": 200,
+ "n_boot_done": 200,
+ "seed": 2026,
+ "n_pairs": 2175,
+ "n_rows": 15225,
+ "baseline": {
+  "x": "O3",
+  "a": "Ca",
+  "b": "Te",
+  "i": 8,
+  "j": 44
+ },
+ "freq_baseline": 0.255,
+ "rank_stats_of_baseline": {
+  "median": 3.0,
+  "p05": 1.0,
+  "p95": 36.099999999999966,
+  "mean": 9.64,
+  "n": 200
+ },
+ "argmin_freq_top8": [
+  {
+   "x": "O3",
+   "a": "Ca",
+   "b": "Te",
+   "i": 8,
+   "j": 44,
+   "freq": 0.255
+  },
+  {
+   "x": "FO2",
+   "a": "Ca",
+   "b": "Al",
+   "i": 8,
+   "j": 1,
+   "freq": 0.09
+  },
+  {
+   "x": "O3",
+   "a": "Li",
+   "b": "Te",
+   "i": 23,
+   "j": 44,
+   "freq": 0.09
+  },
+  {
+   "x": "O3",
+   "a": "Ba",
+   "b": "Te",
+   "i": 5,
+   "j": 44,
+   "freq": 0.085
+  },
+  {
+   "x": "O3",
+   "a": "Sb",
+   "b": "Al",
+   "i": 38,
+   "j": 1,
+   "freq": 0.06
+  },
+  {
+   "x": "O3",
+   "a": "Sb",
+   "b": "Ga",
+   "i": 38,
+   "j": 15,
+   "freq": 0.045
+  },
+  {
+   "x": "FO2",
+   "a": "Ca",
+   "b": "In",
+   "i": 8,
+   "j": 19,
+   "freq": 0.035
+  },
+  {
+   "x": "O3",
+   "a": "Li",
+   "b": "Mn",
+   "i": 23,
+   "j": 25,
+   "freq": 0.035
+  }
+ ],
+ "coverage_cum": {
+  "1": 0.255,
+  "2": 0.345,
+  "3": 0.435,
+  "4": 0.52,
+  "5": 0.58,
+  "6": 0.625,
+  "7": 0.66,
+  "8": 0.695
+ },
+ "set_size_for_0.5": 4,
+ "set_size_for_0.8": null,
+ "n_distinct_argmin": 43,
+ "decision": "a candidate set must be reported (contract 5.3)",
+ "elapsed_s": 137.1
+}

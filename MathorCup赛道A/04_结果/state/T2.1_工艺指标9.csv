@@ -1,0 +1,10 @@
+序号,列名,化学名,单位,量纲组,量纲域,origin_paper,name_2csv,池,排除类别,排除依据,在官方6csv,在官方2csv
+1,color.EBC.,Color,EBC,A,log10,Malt,Color,工艺指标,物理/感官标量,色度是光学测量标量，不是化合物浓度；与风味的相关来自工艺共变，不构成化合物节点,是,是
+2,pH,pH,pH,A,log10,Others,pH,工艺指标,物理/感官标量,pH 是氢离子活度的负对数（标量），不是某一化合物的浓度,是,是
+3,bitterness,Iso-alpha acids,IBU,A,log10,Hops,Iso-alpha acids,工艺指标,类别/聚合量,IBU 是异α酸类物质的总苦度当量，非单一化合物浓度,是,是
+4,GFS,Sugars,g/L,A,log10,Malt,Sugars,工艺指标,类别/聚合量,GFS 是糖类总量，非单一糖,是,是
+5,protein.g.L.,Protein,g/L,A,log10,Others,Protein,工艺指标,类别/聚合量,蛋白总量，非单一化合物,是,是
+6,betaglucan.mg.L.,Betaglucan,mg/L,A,log10,Malt,Betaglucan,工艺指标,类别/聚合量,β-葡聚糖总量，非单一化合物,是,是
+7,unfermentables,Unfermentables,,A,log10,Malt,Unfermentables,工艺指标,类别/聚合量,不可发酵物总量，非单一化合物,否,是
+8,kcalperc,Caloric value,kcal%,A,log10,Others,Caloric value,工艺指标,计算/能量量,热量百分比由成分换算得到，不是实测化合物浓度,是,是
+9,iron,Iron,mg/L,A,log10,Others,Iron,工艺指标,单质元素,铁是单质元素（Fe），不是化合物；在数据里是矿物质指标,是,是

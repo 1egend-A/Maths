@@ -1,0 +1,7 @@
+id,layer,x0,x1,y0,h,title
+1,1,30,153,86,17,Full-factorial composition space
+2,2,7,77,59,18,Encodable arm
+3,2,106,176,59,18,Accuracy arm
+4,3,7,77,31,20,QUBO formulation and solve
+5,3,106,176,31,20,Out-of-fold validation
+6,4,33,150,6,18,Deliverables

@@ -1,0 +1,170 @@
+{
+ "schema": "apmcm-d/family-stats@1",
+ "created_at": "2026-11-27T10:16:44+08:00",
+ "purpose": "gives a recomputable source for the family_mean_V column of Table 9 and for the 'La-Si ranks 9th in the full pool' statement of section 7.2, which until now were quoted only in the working notes with no file behind them",
+ "inputs": {
+  "grid_v1.parquet": "60b45cdf202e4a3d"
+ },
+ "caliber": {
+  "V": "the raw V column of grid_v1.parquet, non-NaN rows only (15,225 labelled rows over 02 u 03, 2,175 per family)",
+  "mean": "arithmetic mean, in units of V, without log1p",
+  "min": "within-family min(V); the argmin coordinates come from numpy argmin and are verified by looking the value up",
+  "rank": "rank = 1 + #{V' < V}, computed within the labelled rows only; the unlabelled holdout takes no part"
+ },
+ "n_labeled": 15225,
+ "families": {
+  "FNO": {
+   "n_labeled": 2175,
+   "mean_V": 27.63191500827586,
+   "median_V": 26.397423,
+   "min_V": 0.0676,
+   "argmin": {
+    "a": "La",
+    "b": "Al",
+    "i": 22,
+    "j": 1
+   },
+   "p3_used": false
+  },
+  "FO2": {
+   "n_labeled": 2175,
+   "mean_V": 25.41005955356322,
+   "median_V": 24.797527,
+   "min_V": 0.0004,
+   "argmin": {
+    "a": "Sr",
+    "b": "In",
+    "i": 42,
+    "j": 19
+   },
+   "p3_used": true
+  },
+  "N2O": {
+   "n_labeled": 2175,
+   "mean_V": 25.693921670344828,
+   "median_V": 23.001948,
+   "min_V": 0.023624,
+   "argmin": {
+    "a": "La",
+    "b": "Ta",
+    "i": 22,
+    "j": 43
+   },
+   "p3_used": false
+  },
+  "N3": {
+   "n_labeled": 2175,
+   "mean_V": 28.73713511494253,
+   "median_V": 25.455338,
+   "min_V": 6.345675,
+   "argmin": {
+    "a": "Al",
+    "b": "Ru",
+    "i": 1,
+    "j": 37
+   },
+   "p3_used": false
+  },
+  "NO2": {
+   "n_labeled": 2175,
+   "mean_V": 22.274602229425287,
+   "median_V": 20.619225,
+   "min_V": 0.0324,
+   "argmin": {
+    "a": "La",
+    "b": "Si",
+    "i": 22,
+    "j": 40
+   },
+   "p3_used": true
+  },
+  "O2S": {
+   "n_labeled": 2175,
+   "mean_V": 19.507680380229885,
+   "median_V": 17.392747,
+   "min_V": 0.0196,
+   "argmin": {
+    "a": "Ba",
+    "b": "Ti",
+    "i": 5,
+    "j": 45
+   },
+   "p3_used": false
+  },
+  "O3": {
+   "n_labeled": 2175,
+   "mean_V": 20.74368639310345,
+   "median_V": 19.416242,
+   "min_V": 0.001419,
+   "argmin": {
+    "a": "Sn",
+    "b": "Ti",
+    "i": 41,
+    "j": 45
+   },
+   "p3_used": true
+  }
+ },
+ "joint": {
+  "a": "La",
+  "b": "Si",
+  "x": "NO2",
+  "V": 0.0324,
+  "global_rank": 9,
+  "n_below_global": 8,
+  "n_tied_global": 1,
+  "family_rank": 1,
+  "n_below_family": 0
+ },
+ "probe_pairs": [
+  {
+   "x": "O3",
+   "a": "Ca",
+   "b": "Te",
+   "V": 2.379766,
+   "family_rank": 52,
+   "n_below_family": 51,
+   "n_tied_family": 1,
+   "n_family": 2175,
+   "rank_sort_method": 52
+  },
+  {
+   "x": "FO2",
+   "a": "Ca",
+   "b": "In",
+   "V": 0.1156,
+   "family_rank": 8,
+   "n_below_family": 7,
+   "n_tied_family": 1,
+   "n_family": 2175,
+   "rank_sort_method": 8
+  },
+  {
+   "x": "NO2",
+   "a": "La",
+   "b": "Si",
+   "V": 0.0324,
+   "family_rank": 1,
+   "n_below_family": 0,
+   "n_tied_family": 1,
+   "n_family": 2175,
+   "rank_sort_method": 1
+  }
+ ],
+ "negative_control": {
+  "criterion": "A the family counts close and sum to 15,225; B min_V of each family equals the V looked up at the argmin coordinates; C the two routes for the mean (pandas and numpy) differ by < 1e-12; D the sorting route and the counting route give the same rank; E the element index maps both ways (elements[i] == a); F the within-family rank of the three candidates agrees between the two routes and lies in [1,n]; G the within-family rank of the reference solution in the probe equals joint.family_rank",
+  "n_family_sum": 15225,
+  "families_counted": [
+   "FNO",
+   "FO2",
+   "N2O",
+   "N3",
+   "NO2",
+   "O2S",
+   "O3"
+  ],
+  "rank_sort_method": 9,
+  "result": "PASS",
+  "failures": []
+ }
+}

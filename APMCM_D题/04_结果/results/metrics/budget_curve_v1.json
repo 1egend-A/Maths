@@ -1,0 +1,100 @@
+{
+ "schema": "apmcm-d/budget@1",
+ "family": "NO2",
+ "n_pool": 2704,
+ "n_near_pairs": 14,
+ "budgets_pairs": [
+  25,
+  50,
+  100,
+  200,
+  400,
+  800,
+  1200,
+  1600
+ ],
+ "reps": 10,
+ "hold_pairs": 40,
+ "rows": [
+  {
+   "budget_pairs": 25,
+   "budget_labels": 175,
+   "median_rank_of_near_pairs": 788.0,
+   "recall@10": 0.0,
+   "recall@50": 0.02857142857142857,
+   "recall@200": 0.08571428571428572,
+   "random_expected_recall@10": 0.0036982248520710057,
+   "random_expected_recall@50": 0.01849112426035503
+  },
+  {
+   "budget_pairs": 50,
+   "budget_labels": 350,
+   "median_rank_of_near_pairs": 598.5,
+   "recall@10": 0.0,
+   "recall@50": 0.014285714285714285,
+   "recall@200": 0.09285714285714286,
+   "random_expected_recall@10": 0.0036982248520710057,
+   "random_expected_recall@50": 0.01849112426035503
+  },
+  {
+   "budget_pairs": 100,
+   "budget_labels": 700,
+   "median_rank_of_near_pairs": 619.75,
+   "recall@10": 0.007142857142857143,
+   "recall@50": 0.07857142857142857,
+   "recall@200": 0.25,
+   "random_expected_recall@10": 0.0036982248520710057,
+   "random_expected_recall@50": 0.01849112426035503
+  },
+  {
+   "budget_pairs": 200,
+   "budget_labels": 1400,
+   "median_rank_of_near_pairs": 391.25,
+   "recall@10": 0.03571428571428571,
+   "recall@50": 0.12142857142857143,
+   "recall@200": 0.2571428571428571,
+   "random_expected_recall@10": 0.0036982248520710057,
+   "random_expected_recall@50": 0.01849112426035503
+  },
+  {
+   "budget_pairs": 400,
+   "budget_labels": 2800,
+   "median_rank_of_near_pairs": 185.5,
+   "recall@10": 0.12142857142857143,
+   "recall@50": 0.25,
+   "recall@200": 0.5142857142857142,
+   "random_expected_recall@10": 0.0036982248520710057,
+   "random_expected_recall@50": 0.01849112426035503
+  },
+  {
+   "budget_pairs": 800,
+   "budget_labels": 5600,
+   "median_rank_of_near_pairs": 154.75,
+   "recall@10": 0.10714285714285714,
+   "recall@50": 0.35714285714285715,
+   "recall@200": 0.6357142857142857,
+   "random_expected_recall@10": 0.0036982248520710057,
+   "random_expected_recall@50": 0.01849112426035503
+  },
+  {
+   "budget_pairs": 1200,
+   "budget_labels": 8400,
+   "median_rank_of_near_pairs": 85.75,
+   "recall@10": 0.16428571428571428,
+   "recall@50": 0.39285714285714285,
+   "recall@200": 0.6857142857142857,
+   "random_expected_recall@10": 0.0036982248520710057,
+   "random_expected_recall@50": 0.01849112426035503
+  },
+  {
+   "budget_pairs": 1600,
+   "budget_labels": 11200,
+   "median_rank_of_near_pairs": 77.25,
+   "recall@10": 0.18571428571428572,
+   "recall@50": 0.38571428571428573,
+   "recall@200": 0.7071428571428572,
+   "random_expected_recall@10": 0.0036982248520710057,
+   "random_expected_recall@50": 0.01849112426035503
+  }
+ ]
+}

@@ -1,0 +1,131 @@
+\section{Problem Restatement}
+\label{sec:problem}
+
+\subsection{Background and the need for combinatorial optimisation}
+\label{sec:bg}
+
+The exploration of photovoltaic and optoelectronic functional materials follows
+a serial paradigm---propose a composition, run first-principles (DFT)
+calculations, wait for the feedback---whose cost is prohibitive over a
+combinatorial space of this size~\cite{apmcm2026d}. In the cubic perovskite
+family $\mathrm{ABX_3}$ the $A$ and $B$ cations are drawn independently from
+$52$ metal elements of the periodic table and the $X$ anion from $7$ anion
+groups ($\xO$, $\xNO$, $\xFO$, $\xNtwoO$, $\xNthree$, $\xOtwoS$,
+$\mathrm{FNO}$). Enumerating the three sites independently gives
+$52\times52\times7=18{,}928$ gap-free computational candidates.
+
+A candidate is usable only if it satisfies four physical conditions at once,
+two thermodynamic and two electronic~\cite{apmcm2026d}:
+(i) formation energy $e_{\mathrm{form}}<0.21\ \mathrm{eV}$;
+(ii) band-gap window $1.4<E_g<3.1\ \mathrm{eV}$ (\code{gap\_gllbsc});
+(iii) valence-band maximum $\mathrm{VBM}>5.73\ \mathrm{eV}$;
+(iv) conduction-band minimum $\mathrm{CBM}<4.50\ \mathrm{eV}$.
+
+To turn this joint screen into a continuous objective the problem defines the
+violation degree $V$ as the sum of five squared hinge terms,
+\begin{equation}
+V = v_{\mathrm{form}} + v_{\mathrm{gap\_low}} + v_{\mathrm{gap\_high}}
+  + v_{\mathrm{vbm}} + v_{\mathrm{cbm}},
+\qquad
+v = \left[\max\!\left(0,\ \frac{\mathrm{deviation}}{0.5}\right)\right]^{2},
+\label{eq:V}
+\end{equation}
+with the five deviations listed in Table~\ref{tab:V}. $V=0$ means that every
+deviation is non-positive; the larger $V$, the further the material lies from
+the target window. Among the $18{,}928$ candidates only $19$ satisfy $V=0$, a
+positive rate of $0.1004\%$, i.e.\ roughly one hit per $1{,}000$ random draws,
+and only $15$ satisfy the strict inequalities of the problem
+description~\cite{apmcm2026d}.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Target conditions and deviation definitions of the five terms of $V$
+(problem statement, Table~2 and p.~3).}
+\label{tab:V}
+\centering
+\begin{tabular}{@{}cccc@{}}
+\toprule
+\rowcolor{canonBg}
+Penalty term & Target condition (Table~2) & Strict condition (p.~3) & Deviation \\
+\midrule
+$v_{\mathrm{form}}$      & $e_{\mathrm{form}}<0.21$ eV & $e_{\mathrm{form}}<0.21$ eV & $e_{\mathrm{form}}-0.21$ \\
+$v_{\mathrm{gap\_low}}$  & $\mathrm{gap}\ge 1.4$ eV    & $E_g>1.4$ eV                & $1.4-\mathrm{gap}$ \\
+$v_{\mathrm{gap\_high}}$ & $\mathrm{gap}\le 3.1$ eV    & $E_g<3.1$ eV                & $\mathrm{gap}-3.1$ \\
+$v_{\mathrm{vbm}}$       & $\mathrm{VBM}>5.73$ eV      & $\mathrm{VBM}>5.73$ eV      & $5.73-\mathrm{VBM}$ \\
+$v_{\mathrm{cbm}}$       & $\mathrm{CBM}<4.50$ eV      & $\mathrm{CBM}<4.50$ eV      & $\mathrm{CBM}-4.50$ \\
+\bottomrule
+\end{tabular}\par
+\begin{tablenotes}[flushleft]\footnotesize
+\item The non-strict form (column~2) is the objective that QUBO optimisation
+minimises; the strict form (column~3) defines an engineering-feasible material.
+The two differ only when a deviation attains its threshold exactly.
+\end{tablenotes}
+\end{table}
+
+\subsection{Three tasks and one hardware-compliance requirement}
+\label{sec:tasks}
+
+Only part of the candidate set carries DFT labels; the violation degree of the
+remaining materials must be predicted from composition and elemental
+descriptors. The problem therefore specifies three modelling tasks plus a
+hardware requirement~\cite{apmcm2026d}:
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+\item \textbf{Problem 1 (P1), surrogate construction and blind ranking:}
+compute $V$ for the labelled training (\code{02}) and validation (\code{03})
+files, choose a suitable machine-learning model, train it and deliver a ranked
+prediction of $V$ for the unlabelled holdout (\code{04}).
+\item \textbf{Problem 2 (P2), single-family combinatorial selection:} train on
+\code{02}$\cup$\code{03}, fix $X=\xNO$, minimise the predicted violation over
+the $52\times52=2{,}704$ metal pairs $(A,B)$ of pool \code{07} (blind pool
+\code{11}), and express the problem exactly as a quadratic unconstrained binary
+optimisation (QUBO) model.
+\item \textbf{Problem 3 (P3), three-family joint selection:} train as in P2 and
+choose one of $X\in\{\xO,\xNO,\xFO\}$ together with one $A$ and one $B$
+element, i.e.\ minimise over $52\times52\times3=8{,}112$ triples of pool
+\code{08} (blind pool \code{12}), again as a QUBO.
+\item \textbf{Hardware alignment and item-by-item cost accounting:} build and
+verify the QUBO with the Kaiwu SDK~\cite{kaiwu14}, assess solvability under the
+coefficient constraints of the special-purpose quantum computer (SPQC),
+quantify the stability, the distribution and the gap of the returned solutions,
+and explain every computational cost item by item.
+\end{enumerate}
+
+\subsection{Four definitions fixed in advance}
+\label{sec:ambiguity}
+
+Four points in the statement and the data invite misreading; we fix their
+interpretation before any modelling, so that no later claim depends on an
+implicit choice.
+
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt,topsep=3pt]
+\item \textbf{Why enumeration is not a solution.} P2 ($2{,}704$ states) and P3
+($8{,}112$ states) can be enumerated classically in $0.03$--$1.2$ s, so the
+numerical answer itself is not the difficulty. As the statement stresses,
+enumeration by itself cannot show \emph{which strategy reduces the amount of
+computation, or how a rare target is captured under a finite sampling budget};
+nor does it address the questions the problem actually asks---how a nonlinear
+machine-learning predictor is cast as a quadratic form, how the penalty
+coefficient $\lam$ is calibrated, and where the 8-bit coefficient budget of the
+SPQC becomes binding.
+\item \textbf{Why $19$ and $15$ coexist.} p.~3 of the statement uses strict
+inequalities ($1.4<E_g<3.1$, $\mathrm{VBM}>5.73$, $\mathrm{CBM}<4.50$), whereas
+Table~2 writes $\mathrm{gap}\ge1.4$ and $\mathrm{gap}\le3.1$; with
+$\max(0,\cdot)$ a deviation that equals its threshold exactly also contributes
+$0$. Hence $V=0$ (the non-strict criterion, and the direct target of QUBO
+optimisation) identifies $19$ records, while the strict four-condition
+criterion (an engineering-feasible material) identifies $15$. The difference is
+the open/closed boundary of the gap window, not a data error.
+\item \textbf{Why \code{gap = 0} is not a missing value.} A zero
+\code{gap\_gllbsc} means the configuration is \emph{metallic}, not that the
+physical quantity is absent. $18{,}193$ of the $18{,}928$ grid rows ($96.12\%$)
+are zero, as are $14{,}652$ of the $15{,}225$ measured rows ($96.24\%$). Any
+cleaning step that treats \code{gap = 0} as NaN would delete about $96\%$ of the
+valid sample at once.
+\item \textbf{Where the 8-bit limit comes from.} The statement never quotes a
+bit width. The constraint that the SPQC accepts only 8-bit signed integer
+coefficients, $[-128,127]$, and that it applies to the Ising coupling matrix,
+is taken from the Kaiwu SDK 1.4.4 documentation~\cite{kaiwu14}. Likewise the
+four thresholds $0.21,1.4,3.1,5.73,4.50\ \mathrm{eV}$ are engineering standards
+given by the problem, not quantiles of the data set.
+\end{itemize}

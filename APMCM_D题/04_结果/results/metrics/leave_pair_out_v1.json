@@ -1,0 +1,647 @@
+{
+ "schema": "apmcm-d/leave-pair-out@1",
+ "families": {
+  "NO2": {
+   "n_targets": 14,
+   "n_pool": 2704,
+   "median_rank_reg": 59.5,
+   "median_rank_hyb": 71.0,
+   "hits@10_reg": 2,
+   "hits@50_reg": 6,
+   "hits@10_hyb": 4,
+   "hits@50_hyb": 4
+  },
+  "O3": {
+   "n_targets": 28,
+   "n_pool": 2704,
+   "median_rank_reg": 183.5,
+   "median_rank_hyb": 216.5,
+   "hits@10_reg": 2,
+   "hits@50_reg": 2,
+   "hits@10_hyb": 2,
+   "hits@50_hyb": 2
+  },
+  "FO2": {
+   "n_targets": 19,
+   "n_pool": 2704,
+   "median_rank_reg": 109.0,
+   "median_rank_hyb": 87.0,
+   "hits@10_reg": 2,
+   "hits@50_reg": 4,
+   "hits@10_hyb": 1,
+   "hits@50_hyb": 8
+  }
+ },
+ "targets": [
+  {
+   "family": "NO2",
+   "target": "La|Si",
+   "true_min_V": 0.0324,
+   "rank_reg": 6,
+   "rank_hyb": 5,
+   "top1_trueV_reg": 0.36,
+   "memorized_pair": "Sc|Ti",
+   "memorized_V": 0.149797
+  },
+  {
+   "family": "NO2",
+   "target": "Sc|Ti",
+   "true_min_V": 0.149797,
+   "rank_reg": 74,
+   "rank_hyb": 68,
+   "top1_trueV_reg": 0.0324,
+   "memorized_pair": "La|Si",
+   "memorized_V": 0.0324
+  },
+  {
+   "family": "NO2",
+   "target": "Ba|Nb",
+   "true_min_V": 0.198013,
+   "rank_reg": 52,
+   "rank_hyb": 65,
+   "top1_trueV_reg": 0.36,
+   "memorized_pair": "La|Si",
+   "memorized_V": 0.0324
+  },
+  {
+   "family": "NO2",
+   "target": "Y|Zr",
+   "true_min_V": 0.2084,
+   "rank_reg": 16,
+   "rank_hyb": 9,
+   "top1_trueV_reg": 0.0324,
+   "memorized_pair": "La|Si",
+   "memorized_V": 0.0324
+  },
+  {
+   "family": "NO2",
+   "target": "Sc|Zr",
+   "true_min_V": 0.25,
+   "rank_reg": 22,
+   "rank_hyb": 10,
+   "top1_trueV_reg": 0.0324,
+   "memorized_pair": "La|Si",
+   "memorized_V": 0.0324
+  },
+  {
+   "family": "NO2",
+   "target": "La|Sn",
+   "true_min_V": 0.283023,
+   "rank_reg": 11,
+   "rank_hyb": 74,
+   "top1_trueV_reg": 0.36,
+   "memorized_pair": "La|Si",
+   "memorized_V": 0.0324
+  },
+  {
+   "family": "NO2",
+   "target": "Bi|Ti",
+   "true_min_V": 0.307697,
+   "rank_reg": 201,
+   "rank_hyb": 241,
+   "top1_trueV_reg": 0.36,
+   "memorized_pair": "La|Si",
+   "memorized_V": 0.0324
+  },
+  {
+   "family": "NO2",
+   "target": "La|Zr",
+   "true_min_V": 0.36,
+   "rank_reg": 5,
+   "rank_hyb": 5,
+   "top1_trueV_reg": 0.0324,
+   "memorized_pair": "La|Si",
+   "memorized_V": 0.0324
+  },
+  {
+   "family": "NO2",
+   "target": "Y|Hf",
+   "true_min_V": 0.3924,
+   "rank_reg": 67,
+   "rank_hyb": 76,
+   "top1_trueV_reg": 0.0324,
+   "memorized_pair": "La|Si",
+   "memorized_V": 0.0324
+  },
+  {
+   "family": "NO2",
+   "target": "Pb|Ta",
+   "true_min_V": 0.427501,
+   "rank_reg": 141,
+   "rank_hyb": 384,
+   "top1_trueV_reg": 0.36,
+   "memorized_pair": "La|Si",
+   "memorized_V": 0.0324
+  },
+  {
+   "family": "NO2",
+   "target": "Sc|Si",
+   "true_min_V": 0.7956,
+   "rank_reg": 14,
+   "rank_hyb": 54,
+   "top1_trueV_reg": 0.36,
+   "memorized_pair": "La|Si",
+   "memorized_V": 0.0324
+  },
+  {
+   "family": "NO2",
+   "target": "Al|Ti",
+   "true_min_V": 0.817651,
+   "rank_reg": 255,
+   "rank_hyb": 168,
+   "top1_trueV_reg": 0.36,
+   "memorized_pair": "La|Si",
+   "memorized_V": 0.0324
+  },
+  {
+   "family": "NO2",
+   "target": "Zn|Ta",
+   "true_min_V": 0.931989,
+   "rank_reg": 271,
+   "rank_hyb": 523,
+   "top1_trueV_reg": 0.36,
+   "memorized_pair": "La|Si",
+   "memorized_V": 0.0324
+  },
+  {
+   "family": "NO2",
+   "target": "Mg|Nb",
+   "true_min_V": 0.996943,
+   "rank_reg": 253,
+   "rank_hyb": 198,
+   "top1_trueV_reg": 0.36,
+   "memorized_pair": "La|Si",
+   "memorized_V": 0.0324
+  },
+  {
+   "family": "O3",
+   "target": "Sn|Ti",
+   "true_min_V": 0.001419,
+   "rank_reg": 91,
+   "rank_hyb": 75,
+   "top1_trueV_reg": 2.379766,
+   "memorized_pair": "Zn|Ti",
+   "memorized_V": 0.01
+  },
+  {
+   "family": "O3",
+   "target": "Zn|Ti",
+   "true_min_V": 0.01,
+   "rank_reg": 487,
+   "rank_hyb": 281,
+   "top1_trueV_reg": 2.379766,
+   "memorized_pair": "Sn|Ti",
+   "memorized_V": 0.001419
+  },
+  {
+   "family": "O3",
+   "target": "Ga|Ta",
+   "true_min_V": 0.019078,
+   "rank_reg": 97,
+   "rank_hyb": 126,
+   "top1_trueV_reg": 2.379766,
+   "memorized_pair": "Sn|Ti",
+   "memorized_V": 0.001419
+  },
+  {
+   "family": "O3",
+   "target": "Pb|Sn",
+   "true_min_V": 0.0196,
+   "rank_reg": 268,
+   "rank_hyb": 266,
+   "top1_trueV_reg": 2.379766,
+   "memorized_pair": "Sn|Ti",
+   "memorized_V": 0.001419
+  },
+  {
+   "family": "O3",
+   "target": "Sb|Al",
+   "true_min_V": 0.048488,
+   "rank_reg": 9,
+   "rank_hyb": 2,
+   "top1_trueV_reg": 2.379766,
+   "memorized_pair": "Sn|Ti",
+   "memorized_V": 0.001419
+  },
+  {
+   "family": "O3",
+   "target": "Mg|Ge",
+   "true_min_V": 0.0676,
+   "rank_reg": 165,
+   "rank_hyb": 148,
+   "top1_trueV_reg": 2.379766,
+   "memorized_pair": "Sn|Ti",
+   "memorized_V": 0.001419
+  },
+  {
+   "family": "O3",
+   "target": "Sb|Ga",
+   "true_min_V": 0.082513,
+   "rank_reg": 9,
+   "rank_hyb": 10,
+   "top1_trueV_reg": 2.379766,
+   "memorized_pair": "Sn|Ti",
+   "memorized_V": 0.001419
+  },
+  {
+   "family": "O3",
+   "target": "Mg|Sn",
+   "true_min_V": 0.085014,
+   "rank_reg": 149,
+   "rank_hyb": 140,
+   "top1_trueV_reg": 2.379766,
+   "memorized_pair": "Sn|Ti",
+   "memorized_V": 0.001419
+  },
+  {
+   "family": "O3",
+   "target": "La|La",
+   "true_min_V": 0.2116,
+   "rank_reg": 457,
+   "rank_hyb": 819,
+   "top1_trueV_reg": 2.379766,
+   "memorized_pair": "Sn|Ti",
+   "memorized_V": 0.001419
+  },
+  {
+   "family": "O3",
+   "target": "Cu|Ta",
+   "true_min_V": 0.240904,
+   "rank_reg": 181,
+   "rank_hyb": 345,
+   "top1_trueV_reg": 2.379766,
+   "memorized_pair": "Sn|Ti",
+   "memorized_V": 0.001419
+  },
+  {
+   "family": "O3",
+   "target": "Ge|Sn",
+   "true_min_V": 0.259957,
+   "rank_reg": 439,
+   "rank_hyb": 333,
+   "top1_trueV_reg": 2.379766,
+   "memorized_pair": "Sn|Ti",
+   "memorized_V": 0.001419
+  },
+  {
+   "family": "O3",
+   "target": "Li|V",
+   "true_min_V": 0.26691,
+   "rank_reg": 153,
+   "rank_hyb": 558,
+   "top1_trueV_reg": 2.379766,
+   "memorized_pair": "Sn|Ti",
+   "memorized_V": 0.001419
+  },
+  {
+   "family": "O3",
+   "target": "Ge|Ti",
+   "true_min_V": 0.36,
+   "rank_reg": 117,
+   "rank_hyb": 75,
+   "top1_trueV_reg": 2.379766,
+   "memorized_pair": "Sn|Ti",
+   "memorized_V": 0.001419
+  },
+  {
+   "family": "O3",
+   "target": "Ba|Si",
+   "true_min_V": 0.37,
+   "rank_reg": 186,
+   "rank_hyb": 129,
+   "top1_trueV_reg": 2.379766,
+   "memorized_pair": "Sn|Ti",
+   "memorized_V": 0.001419
+  },
+  {
+   "family": "O3",
+   "target": "Bi|Sc",
+   "true_min_V": 0.4756,
+   "rank_reg": 460,
+   "rank_hyb": 394,
+   "top1_trueV_reg": 2.379766,
+   "memorized_pair": "Sn|Ti",
+   "memorized_V": 0.001419
+  },
+  {
+   "family": "O3",
+   "target": "Li|Sb",
+   "true_min_V": 0.560535,
+   "rank_reg": 299,
+   "rank_hyb": 121,
+   "top1_trueV_reg": 2.379766,
+   "memorized_pair": "Sn|Ti",
+   "memorized_V": 0.001419
+  },
+  {
+   "family": "O3",
+   "target": "Cs|Ta",
+   "true_min_V": 0.64,
+   "rank_reg": 107,
+   "rank_hyb": 261,
+   "top1_trueV_reg": 2.379766,
+   "memorized_pair": "Sn|Ti",
+   "memorized_V": 0.001419
+  },
+  {
+   "family": "O3",
+   "target": "Cd|Si",
+   "true_min_V": 0.642989,
+   "rank_reg": 399,
+   "rank_hyb": 1132,
+   "top1_trueV_reg": 2.379766,
+   "memorized_pair": "Sn|Ti",
+   "memorized_V": 0.001419
+  },
+  {
+   "family": "O3",
+   "target": "Zr|Mg",
+   "true_min_V": 0.65,
+   "rank_reg": 570,
+   "rank_hyb": 942,
+   "top1_trueV_reg": 2.379766,
+   "memorized_pair": "Sn|Ti",
+   "memorized_V": 0.001419
+  },
+  {
+   "family": "O3",
+   "target": "Na|Sb",
+   "true_min_V": 0.66581,
+   "rank_reg": 123,
+   "rank_hyb": 122,
+   "top1_trueV_reg": 2.379766,
+   "memorized_pair": "Sn|Ti",
+   "memorized_V": 0.001419
+  },
+  {
+   "family": "O3",
+   "target": "Ge|Hf",
+   "true_min_V": 0.6724,
+   "rank_reg": 247,
+   "rank_hyb": 370,
+   "top1_trueV_reg": 2.379766,
+   "memorized_pair": "Sn|Ti",
+   "memorized_V": 0.001419
+  },
+  {
+   "family": "O3",
+   "target": "Cd|Ti",
+   "true_min_V": 0.737159,
+   "rank_reg": 315,
+   "rank_hyb": 214,
+   "top1_trueV_reg": 2.379766,
+   "memorized_pair": "Sn|Ti",
+   "memorized_V": 0.001419
+  },
+  {
+   "family": "O3",
+   "target": "In|Nb",
+   "true_min_V": 0.748925,
+   "rank_reg": 120,
+   "rank_hyb": 219,
+   "top1_trueV_reg": 2.379766,
+   "memorized_pair": "Sn|Ti",
+   "memorized_V": 0.001419
+  },
+  {
+   "family": "O3",
+   "target": "Si|Ti",
+   "true_min_V": 0.771107,
+   "rank_reg": 217,
+   "rank_hyb": 134,
+   "top1_trueV_reg": 2.379766,
+   "memorized_pair": "Sn|Ti",
+   "memorized_V": 0.001419
+  },
+  {
+   "family": "O3",
+   "target": "Pb|Si",
+   "true_min_V": 0.9316,
+   "rank_reg": 138,
+   "rank_hyb": 79,
+   "top1_trueV_reg": 2.379766,
+   "memorized_pair": "Sn|Ti",
+   "memorized_V": 0.001419
+  },
+  {
+   "family": "O3",
+   "target": "Sn|Si",
+   "true_min_V": 0.937189,
+   "rank_reg": 249,
+   "rank_hyb": 301,
+   "top1_trueV_reg": 2.379766,
+   "memorized_pair": "Sn|Ti",
+   "memorized_V": 0.001419
+  },
+  {
+   "family": "O3",
+   "target": "Bi|In",
+   "true_min_V": 0.9604,
+   "rank_reg": 92,
+   "rank_hyb": 189,
+   "top1_trueV_reg": 2.379766,
+   "memorized_pair": "Sn|Ti",
+   "memorized_V": 0.001419
+  },
+  {
+   "family": "O3",
+   "target": "Sb|Sc",
+   "true_min_V": 0.993179,
+   "rank_reg": 465,
+   "rank_hyb": 325,
+   "top1_trueV_reg": 2.379766,
+   "memorized_pair": "Sn|Ti",
+   "memorized_V": 0.001419
+  },
+  {
+   "family": "FO2",
+   "target": "Sr|In",
+   "true_min_V": 0.0004,
+   "rank_reg": 8,
+   "rank_hyb": 14,
+   "top1_trueV_reg": NaN,
+   "memorized_pair": "Li|Ti",
+   "memorized_V": 0.0036
+  },
+  {
+   "family": "FO2",
+   "target": "Li|Ti",
+   "true_min_V": 0.0036,
+   "rank_reg": 61,
+   "rank_hyb": 23,
+   "top1_trueV_reg": NaN,
+   "memorized_pair": "Sr|In",
+   "memorized_V": 0.0004
+  },
+  {
+   "family": "FO2",
+   "target": "K|Ti",
+   "true_min_V": 0.04,
+   "rank_reg": 27,
+   "rank_hyb": 35,
+   "top1_trueV_reg": NaN,
+   "memorized_pair": "Sr|In",
+   "memorized_V": 0.0004
+  },
+  {
+   "family": "FO2",
+   "target": "In|Zr",
+   "true_min_V": 0.04,
+   "rank_reg": 57,
+   "rank_hyb": 87,
+   "top1_trueV_reg": 0.1156,
+   "memorized_pair": "Sr|In",
+   "memorized_V": 0.0004
+  },
+  {
+   "family": "FO2",
+   "target": "Na|Ti",
+   "true_min_V": 0.04,
+   "rank_reg": 47,
+   "rank_hyb": 33,
+   "top1_trueV_reg": NaN,
+   "memorized_pair": "Sr|In",
+   "memorized_V": 0.0004
+  },
+  {
+   "family": "FO2",
+   "target": "Sn|Al",
+   "true_min_V": 0.055145,
+   "rank_reg": 135,
+   "rank_hyb": 49,
+   "top1_trueV_reg": 0.1156,
+   "memorized_pair": "Sr|In",
+   "memorized_V": 0.0004
+  },
+  {
+   "family": "FO2",
+   "target": "La|Zn",
+   "true_min_V": 0.069895,
+   "rank_reg": 176,
+   "rank_hyb": 383,
+   "top1_trueV_reg": NaN,
+   "memorized_pair": "Sr|In",
+   "memorized_V": 0.0004
+  },
+  {
+   "family": "FO2",
+   "target": "Ca|In",
+   "true_min_V": 0.1156,
+   "rank_reg": 3,
+   "rank_hyb": 10,
+   "top1_trueV_reg": NaN,
+   "memorized_pair": "Sr|In",
+   "memorized_V": 0.0004
+  },
+  {
+   "family": "FO2",
+   "target": "Sn|Sc",
+   "true_min_V": 0.143899,
+   "rank_reg": 337,
+   "rank_hyb": 414,
+   "top1_trueV_reg": NaN,
+   "memorized_pair": "Sr|In",
+   "memorized_V": 0.0004
+  },
+  {
+   "family": "FO2",
+   "target": "Mg|Ga",
+   "true_min_V": 0.1444,
+   "rank_reg": 52,
+   "rank_hyb": 51,
+   "top1_trueV_reg": NaN,
+   "memorized_pair": "Sr|In",
+   "memorized_V": 0.0004
+  },
+  {
+   "family": "FO2",
+   "target": "Ag|Ti",
+   "true_min_V": 0.321947,
+   "rank_reg": 262,
+   "rank_hyb": 137,
+   "top1_trueV_reg": NaN,
+   "memorized_pair": "Sr|In",
+   "memorized_V": 0.0004
+  },
+  {
+   "family": "FO2",
+   "target": "Ge|Al",
+   "true_min_V": 0.5364,
+   "rank_reg": 89,
+   "rank_hyb": 38,
+   "top1_trueV_reg": 0.1156,
+   "memorized_pair": "Sr|In",
+   "memorized_V": 0.0004
+  },
+  {
+   "family": "FO2",
+   "target": "Ge|Ga",
+   "true_min_V": 0.5716,
+   "rank_reg": 109,
+   "rank_hyb": 93,
+   "top1_trueV_reg": 0.1156,
+   "memorized_pair": "Sr|In",
+   "memorized_V": 0.0004
+  },
+  {
+   "family": "FO2",
+   "target": "Cu|Ti",
+   "true_min_V": 0.62348,
+   "rank_reg": 214,
+   "rank_hyb": 132,
+   "top1_trueV_reg": NaN,
+   "memorized_pair": "Sr|In",
+   "memorized_V": 0.0004
+  },
+  {
+   "family": "FO2",
+   "target": "Pb|In",
+   "true_min_V": 0.6596,
+   "rank_reg": 321,
+   "rank_hyb": 290,
+   "top1_trueV_reg": NaN,
+   "memorized_pair": "Sr|In",
+   "memorized_V": 0.0004
+  },
+  {
+   "family": "FO2",
+   "target": "Al|Zr",
+   "true_min_V": 0.672639,
+   "rank_reg": 61,
+   "rank_hyb": 41,
+   "top1_trueV_reg": NaN,
+   "memorized_pair": "Sr|In",
+   "memorized_V": 0.0004
+  },
+  {
+   "family": "FO2",
+   "target": "Mg|Sc",
+   "true_min_V": 0.7396,
+   "rank_reg": 491,
+   "rank_hyb": 465,
+   "top1_trueV_reg": 0.1156,
+   "memorized_pair": "Sr|In",
+   "memorized_V": 0.0004
+  },
+  {
+   "family": "FO2",
+   "target": "Al|Hf",
+   "true_min_V": 0.743635,
+   "rank_reg": 194,
+   "rank_hyb": 127,
+   "top1_trueV_reg": 0.1156,
+   "memorized_pair": "Sr|In",
+   "memorized_V": 0.0004
+  },
+  {
+   "family": "FO2",
+   "target": "K|Si",
+   "true_min_V": 0.81,
+   "rank_reg": 245,
+   "rank_hyb": 503,
+   "top1_trueV_reg": 0.1156,
+   "memorized_pair": "Sr|In",
+   "memorized_V": 0.0004
+  }
+ ]
+}

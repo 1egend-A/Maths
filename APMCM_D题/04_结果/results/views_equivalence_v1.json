@@ -1,0 +1,153 @@
+{
+ "schema": "apmcm-d/views-equivalence@1",
+ "checks": {
+  "grid_id_set_equal": {
+   "pass": true,
+   "detail": {
+    "n": 18928
+   }
+  },
+  "grid_rows_18928": {
+   "pass": true,
+   "detail": [
+    18928,
+    18928
+   ]
+  },
+  "static_A_equal": {
+   "pass": true,
+   "detail": null
+  },
+  "static_B_equal": {
+   "pass": true,
+   "detail": null
+  },
+  "static_X_equal": {
+   "pass": true,
+   "detail": null
+  },
+  "static_a_eq_b_equal": {
+   "pass": true,
+   "detail": null
+  },
+  "labeled_rows_15225": {
+   "pass": true,
+   "detail": 15225
+  },
+  "labeled_id_set_equal": {
+   "pass": true,
+   "detail": null
+  },
+  "labeled_numeric_max_abs_diff_lt_1e-12": {
+   "pass": true,
+   "detail": {
+    "a_lat": 0.0,
+    "volume": 0.0,
+    "e_form": 0.0,
+    "gap": 0.0,
+    "gap_is_direct": 0.0,
+    "vbm": 0.0,
+    "cbm": 0.0,
+    "mu_b": 0.0,
+    "fermi_level": 0.0,
+    "fermi_width": 0.0,
+    "v_form": 0.0,
+    "v_gap_low": 0.0,
+    "v_gap_high": 0.0,
+    "v_vbm": 0.0,
+    "v_cbm": 0.0,
+    "V": 0.0
+   }
+  },
+  "holdout_id_set_equal": {
+   "pass": true,
+   "detail": null
+  },
+  "pools_rows_12932": {
+   "pass": true,
+   "detail": 12932
+  },
+  "pool_q2_equals_in_q2": {
+   "pass": true,
+   "detail": {
+    "n_pool_view": 2704,
+    "n_flag_view": 2704
+   }
+  },
+  "pool_q3_equals_in_q3": {
+   "pass": true,
+   "detail": {
+    "n_pool_view": 8112,
+    "n_flag_view": 8112
+   }
+  },
+  "pool_q2_blind_equals_blind_q2": {
+   "pass": true,
+   "detail": {
+    "n_pool_view": 529,
+    "n_flag_view": 529
+   }
+  },
+  "pool_q3_blind_equals_blind_q3": {
+   "pass": true,
+   "detail": {
+    "n_pool_view": 1587,
+    "n_flag_view": 1587
+   }
+  },
+  "manifest_declares_per_scope_counts": {
+   "pass": true,
+   "detail": {
+    "missing": [],
+    "declared": [
+     "a_eq_b_train",
+     "a_eq_b_val",
+     "a_eq_b_holdout",
+     "a_eq_b_labeled",
+     "a_eq_b_grid"
+    ]
+   }
+  },
+  "manifest_a_eq_b_train_matches_data": {
+   "pass": true,
+   "detail": {
+    "manifest": 217,
+    "data": 217,
+    "rows_in_scope": 11256
+   }
+  },
+  "manifest_a_eq_b_val_matches_data": {
+   "pass": true,
+   "detail": {
+    "manifest": 77,
+    "data": 77,
+    "rows_in_scope": 3969
+   }
+  },
+  "manifest_a_eq_b_holdout_matches_data": {
+   "pass": true,
+   "detail": {
+    "manifest": 70,
+    "data": 70,
+    "rows_in_scope": 3703
+   }
+  },
+  "manifest_a_eq_b_labeled_matches_data": {
+   "pass": true,
+   "detail": {
+    "manifest": 294,
+    "data": 294,
+    "rows_in_scope": 15225
+   }
+  },
+  "manifest_a_eq_b_grid_matches_data": {
+   "pass": true,
+   "detail": {
+    "manifest": 364,
+    "data": 364,
+    "rows_in_scope": 18928
+   }
+  }
+ },
+ "ok": true
+}

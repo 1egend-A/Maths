@@ -1,0 +1,13 @@
+function cmap = fig_divmap(C, m)
+%FIG_DIVMAP 发散色标：canon blue -> 白 -> canon red（正好 m 行）
+%   用于有正负号的量（交互矩阵 W），零点必须落在白色。
+h  = floor(m / 2);
+w  = [1 1 1];
+lo = [linspace(C.blue(1), w(1), h)', ...
+      linspace(C.blue(2), w(2), h)', ...
+      linspace(C.blue(3), w(3), h)'];
+hi = [linspace(w(1), C.red(1), m-h)', ...
+      linspace(w(2), C.red(2), m-h)', ...
+      linspace(w(3), C.red(3), m-h)'];
+cmap = [lo; hi];
+end

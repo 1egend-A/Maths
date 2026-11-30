@@ -1,0 +1,618 @@
+{
+ "schema": "apmcm-d/oof-ci-check@1",
+ "created_at": "2026-11-27T09:36:49",
+ "purpose": "measures the direction and size of the parameter-selection leakage of fold 03 and gives pair-bootstrap CIs for rho, R@50 and top-24",
+ "caliber": {
+  "pooled": "GroupKFold(5) on (A,B) over 02 u 03, the same protocol as v2 (negative control)",
+  "train02": "GroupKFold(5) inside 02 only, with the same hyper-parameters selected on 03 (a sensitivity check, not nested CV)",
+  "hp_source": "p1_prediction_v2.json::families[fam].hp_selected",
+  "ci": "pair bootstrap, 400 draws, 2.5/97.5 percentiles"
+ },
+ "families": {
+  "FNO": {
+   "hp": {
+    "max_iter": 250,
+    "learning_rate": 0.08,
+    "max_leaf_nodes": 15,
+    "min_samples_leaf": 20,
+    "l2_regularization": 1.0
+   },
+   "n_pooled": 2175,
+   "n_train02": 1608,
+   "pooled": {
+    "rho": 0.9596228977521414,
+    "rmse": 3.310561217139014,
+    "rmse_log": 0.17537577668925208,
+    "topk_hit": 0.625,
+    "n_near_pos": 13,
+    "recall_at_50_Vlt1": 1.0,
+    "n_Vlt5": 29,
+    "tail_rho_Vlt5": 0.5596748410477868,
+    "n_Vlt2": 17,
+    "tail_rho_Vlt2": 0.07725323340452715
+   },
+   "train02": {
+    "rho": 0.9501207167150797,
+    "rmse": 3.6788530001727024,
+    "rmse_log": 0.1793834499785502,
+    "topk_hit": 0.625,
+    "n_near_pos": 6,
+    "recall_at_50_Vlt1": 1.0,
+    "n_Vlt5": 18,
+    "tail_rho_Vlt5": 0.5603715170278638,
+    "n_Vlt2": 8,
+    "tail_rho_Vlt2": -0.14285714285714288
+   },
+   "ci_pooled": {
+    "rho": [
+     0.9534467255432536,
+     0.9646128197764164
+    ],
+    "recall_at_50_Vlt1": [
+     0.9285714285714286,
+     1.0
+    ],
+    "topk_hit": [
+     0.5,
+     0.8333333333333334
+    ],
+    "n_boot": 400,
+    "resample_unit": "(A,B) pair"
+   },
+   "ci_train02": {
+    "rho": [
+     0.9423193504144554,
+     0.9569785955740691
+    ],
+    "recall_at_50_Vlt1": [
+     1.0,
+     1.0
+    ],
+    "topk_hit": [
+     0.375,
+     0.75
+    ],
+    "n_boot": 400,
+    "resample_unit": "(A,B) pair"
+   },
+   "delta_train02_minus_pooled": {
+    "rho": -0.009502181037061685,
+    "rmse": 0.36829178303368826,
+    "topk_hit": 0.0,
+    "recall_at_50_Vlt1": 0.0
+   },
+   "negative_control_absdiff_vs_v2": {
+    "rho": 0.0,
+    "rmse": 0.0,
+    "topk_hit": 0.0,
+    "recall_at_50_Vlt1": 0.0
+   }
+  },
+  "N2O": {
+   "hp": {
+    "max_iter": 250,
+    "learning_rate": 0.08,
+    "max_leaf_nodes": 15,
+    "min_samples_leaf": 20,
+    "l2_regularization": 1.0
+   },
+   "n_pooled": 2175,
+   "n_train02": 1608,
+   "pooled": {
+    "rho": 0.9289489336105726,
+    "rmse": 6.029896409633762,
+    "rmse_log": 0.2043284444957137,
+    "topk_hit": 0.6666666666666666,
+    "n_near_pos": 10,
+    "recall_at_50_Vlt1": 1.0,
+    "n_Vlt5": 20,
+    "tail_rho_Vlt5": 0.6917293233082705,
+    "n_Vlt2": 14,
+    "tail_rho_Vlt2": 0.48571428571428577
+   },
+   "train02": {
+    "rho": 0.9165094718212426,
+    "rmse": 6.536990036558053,
+    "rmse_log": 0.22882201110673533,
+    "topk_hit": 0.6666666666666666,
+    "n_near_pos": 9,
+    "recall_at_50_Vlt1": 1.0,
+    "n_Vlt5": 17,
+    "tail_rho_Vlt5": 0.6102941176470589,
+    "n_Vlt2": 13,
+    "tail_rho_Vlt2": 0.24175824175824176
+   },
+   "ci_pooled": {
+    "rho": [
+     0.9195909977142939,
+     0.9363172673063118
+    ],
+    "recall_at_50_Vlt1": [
+     1.0,
+     1.0
+    ],
+    "topk_hit": [
+     0.5,
+     0.7916666666666666
+    ],
+    "n_boot": 400,
+    "resample_unit": "(A,B) pair"
+   },
+   "ci_train02": {
+    "rho": [
+     0.905853728768076,
+     0.9267793731954606
+    ],
+    "recall_at_50_Vlt1": [
+     1.0,
+     1.0
+    ],
+    "topk_hit": [
+     0.375,
+     0.7916666666666666
+    ],
+    "n_boot": 400,
+    "resample_unit": "(A,B) pair"
+   },
+   "delta_train02_minus_pooled": {
+    "rho": -0.012439461789329975,
+    "rmse": 0.5070936269242905,
+    "topk_hit": 0.0,
+    "recall_at_50_Vlt1": 0.0
+   },
+   "negative_control_absdiff_vs_v2": {
+    "rho": 0.0,
+    "rmse": 0.0,
+    "topk_hit": 0.0,
+    "recall_at_50_Vlt1": 0.0
+   }
+  },
+  "N3": {
+   "hp": {
+    "max_iter": 400,
+    "learning_rate": 0.06,
+    "max_leaf_nodes": 31,
+    "min_samples_leaf": 15,
+    "l2_regularization": 2.0
+   },
+   "n_pooled": 2175,
+   "n_train02": 1608,
+   "pooled": {
+    "rho": 0.9404823785634822,
+    "rmse": 6.671249084979193,
+    "rmse_log": 0.15273071243073033,
+    "topk_hit": 0.6666666666666666,
+    "n_near_pos": 0,
+    "recall_at_50_Vlt1": NaN,
+    "n_Vlt5": 0,
+    "tail_rho_Vlt5": NaN,
+    "n_Vlt2": 0,
+    "tail_rho_Vlt2": NaN
+   },
+   "train02": {
+    "rho": 0.9204845678345362,
+    "rmse": 7.033626688966212,
+    "rmse_log": 0.16554330447641685,
+    "topk_hit": 0.5833333333333334,
+    "n_near_pos": 0,
+    "recall_at_50_Vlt1": NaN,
+    "n_Vlt5": 0,
+    "tail_rho_Vlt5": NaN,
+    "n_Vlt2": 0,
+    "tail_rho_Vlt2": NaN
+   },
+   "ci_pooled": {
+    "rho": [
+     0.9315028863932383,
+     0.9472071614981044
+    ],
+    "recall_at_50_Vlt1": [
+     NaN,
+     NaN
+    ],
+    "topk_hit": [
+     0.4166666666666667,
+     0.7916666666666666
+    ],
+    "n_boot": 400,
+    "resample_unit": "(A,B) pair"
+   },
+   "ci_train02": {
+    "rho": [
+     0.9095021446157519,
+     0.9309722632371245
+    ],
+    "recall_at_50_Vlt1": [
+     NaN,
+     NaN
+    ],
+    "topk_hit": [
+     0.4166666666666667,
+     0.75
+    ],
+    "n_boot": 400,
+    "resample_unit": "(A,B) pair"
+   },
+   "delta_train02_minus_pooled": {
+    "rho": -0.01999781072894591,
+    "rmse": 0.362377603987019,
+    "topk_hit": -0.08333333333333326,
+    "recall_at_50_Vlt1": NaN
+   },
+   "negative_control_absdiff_vs_v2": {
+    "rho": 0.0,
+    "rmse": 0.0,
+    "topk_hit": 0.0,
+    "recall_at_50_Vlt1": NaN
+   }
+  },
+  "FO2": {
+   "hp": {
+    "max_iter": 400,
+    "learning_rate": 0.06,
+    "max_leaf_nodes": 31,
+    "min_samples_leaf": 15,
+    "l2_regularization": 2.0
+   },
+   "n_pooled": 2175,
+   "n_train02": 1608,
+   "pooled": {
+    "rho": 0.9363312062901669,
+    "rmse": 3.672303956376089,
+    "rmse_log": 0.2663607340744095,
+    "topk_hit": 0.5833333333333334,
+    "n_near_pos": 19,
+    "recall_at_50_Vlt1": 0.8421052631578947,
+    "n_Vlt5": 59,
+    "tail_rho_Vlt5": 0.5356323532963538,
+    "n_Vlt2": 30,
+    "tail_rho_Vlt2": 0.5402338065194678
+   },
+   "train02": {
+    "rho": 0.9283262757414215,
+    "rmse": 3.7342599638173457,
+    "rmse_log": 0.2843107145932542,
+    "topk_hit": 0.3333333333333333,
+    "n_near_pos": 15,
+    "recall_at_50_Vlt1": 0.6666666666666666,
+    "n_Vlt5": 41,
+    "tail_rho_Vlt5": 0.18310902060140863,
+    "n_Vlt2": 20,
+    "tail_rho_Vlt2": -0.24595714413310815
+   },
+   "ci_pooled": {
+    "rho": [
+     0.9240993279696899,
+     0.9466883681247602
+    ],
+    "recall_at_50_Vlt1": [
+     0.6814393939393939,
+     1.0
+    ],
+    "topk_hit": [
+     0.4166666666666667,
+     0.7083333333333334
+    ],
+    "n_boot": 400,
+    "resample_unit": "(A,B) pair"
+   },
+   "ci_train02": {
+    "rho": [
+     0.9159512299501142,
+     0.939144076605817
+    ],
+    "recall_at_50_Vlt1": [
+     0.42857142857142855,
+     0.9
+    ],
+    "topk_hit": [
+     0.16666666666666666,
+     0.5416666666666666
+    ],
+    "n_boot": 400,
+    "resample_unit": "(A,B) pair"
+   },
+   "delta_train02_minus_pooled": {
+    "rho": -0.008004930548745404,
+    "rmse": 0.061956007441256844,
+    "topk_hit": -0.25000000000000006,
+    "recall_at_50_Vlt1": -0.17543859649122806
+   },
+   "negative_control_absdiff_vs_v2": {
+    "rho": 0.0,
+    "rmse": 0.0,
+    "topk_hit": 0.0,
+    "recall_at_50_Vlt1": 0.0
+   }
+  },
+  "NO2": {
+   "hp": {
+    "max_iter": 150,
+    "learning_rate": 0.08,
+    "max_leaf_nodes": 15,
+    "min_samples_leaf": 20,
+    "l2_regularization": 1.0
+   },
+   "n_pooled": 2175,
+   "n_train02": 1608,
+   "pooled": {
+    "rho": 0.9131325830391909,
+    "rmse": 4.162783909166808,
+    "rmse_log": 0.23996184978199123,
+    "topk_hit": 0.5833333333333334,
+    "n_near_pos": 14,
+    "recall_at_50_Vlt1": 0.6428571428571429,
+    "n_Vlt5": 40,
+    "tail_rho_Vlt5": 0.426078799249531,
+    "n_Vlt2": 24,
+    "tail_rho_Vlt2": 0.06956521739130435
+   },
+   "train02": {
+    "rho": 0.8993836268571527,
+    "rmse": 4.613381083658743,
+    "rmse_log": 0.24390188359723838,
+    "topk_hit": 0.625,
+    "n_near_pos": 10,
+    "recall_at_50_Vlt1": 0.9,
+    "n_Vlt5": 29,
+    "tail_rho_Vlt5": 0.4458128078817733,
+    "n_Vlt2": 18,
+    "tail_rho_Vlt2": 0.21568627450980388
+   },
+   "ci_pooled": {
+    "rho": [
+     0.9026874579057734,
+     0.9211349118256299
+    ],
+    "recall_at_50_Vlt1": [
+     0.3888888888888889,
+     0.9090909090909091
+    ],
+    "topk_hit": [
+     0.375,
+     0.7083333333333334
+    ],
+    "n_boot": 400,
+    "resample_unit": "(A,B) pair"
+   },
+   "ci_train02": {
+    "rho": [
+     0.8866443599558391,
+     0.9103617785183796
+    ],
+    "recall_at_50_Vlt1": [
+     0.625,
+     1.0
+    ],
+    "topk_hit": [
+     0.4166666666666667,
+     0.7916666666666666
+    ],
+    "n_boot": 400,
+    "resample_unit": "(A,B) pair"
+   },
+   "delta_train02_minus_pooled": {
+    "rho": -0.013748956182038197,
+    "rmse": 0.4505971744919357,
+    "topk_hit": 0.04166666666666663,
+    "recall_at_50_Vlt1": 0.2571428571428571
+   },
+   "negative_control_absdiff_vs_v2": {
+    "rho": 0.0,
+    "rmse": 0.0,
+    "topk_hit": 0.0,
+    "recall_at_50_Vlt1": 0.0
+   }
+  },
+  "O2S": {
+   "hp": {
+    "max_iter": 250,
+    "learning_rate": 0.08,
+    "max_leaf_nodes": 15,
+    "min_samples_leaf": 20,
+    "l2_regularization": 1.0
+   },
+   "n_pooled": 2175,
+   "n_train02": 1608,
+   "pooled": {
+    "rho": 0.9066942957153251,
+    "rmse": 3.2071079715619035,
+    "rmse_log": 0.2278212354077804,
+    "topk_hit": 0.7083333333333334,
+    "n_near_pos": 26,
+    "recall_at_50_Vlt1": 0.8846153846153846,
+    "n_Vlt5": 65,
+    "tail_rho_Vlt5": 0.7050351857776962,
+    "n_Vlt2": 38,
+    "tail_rho_Vlt2": 0.36532779686622363
+   },
+   "train02": {
+    "rho": 0.8874152911009814,
+    "rmse": 3.4591857825457004,
+    "rmse_log": 0.249531168209795,
+    "topk_hit": 0.625,
+    "n_near_pos": 18,
+    "recall_at_50_Vlt1": 0.7777777777777778,
+    "n_Vlt5": 51,
+    "tail_rho_Vlt5": 0.5993483874184592,
+    "n_Vlt2": 29,
+    "tail_rho_Vlt2": 0.2421778836738632
+   },
+   "ci_pooled": {
+    "rho": [
+     0.8949678770421247,
+     0.9162381097750901
+    ],
+    "recall_at_50_Vlt1": [
+     0.7082175925925926,
+     1.0
+    ],
+    "topk_hit": [
+     0.540625,
+     0.8333333333333334
+    ],
+    "n_boot": 400,
+    "resample_unit": "(A,B) pair"
+   },
+   "ci_train02": {
+    "rho": [
+     0.8715607892304981,
+     0.9010894752926164
+    ],
+    "recall_at_50_Vlt1": [
+     0.5995833333333334,
+     1.0
+    ],
+    "topk_hit": [
+     0.4583333333333333,
+     0.8333333333333334
+    ],
+    "n_boot": 400,
+    "resample_unit": "(A,B) pair"
+   },
+   "delta_train02_minus_pooled": {
+    "rho": -0.01927900461434373,
+    "rmse": 0.2520778109837969,
+    "topk_hit": -0.08333333333333337,
+    "recall_at_50_Vlt1": -0.10683760683760679
+   },
+   "negative_control_absdiff_vs_v2": {
+    "rho": 0.0,
+    "rmse": 0.0,
+    "topk_hit": 0.0,
+    "recall_at_50_Vlt1": 0.0
+   }
+  },
+  "O3": {
+   "hp": {
+    "max_iter": 400,
+    "learning_rate": 0.06,
+    "max_leaf_nodes": 31,
+    "min_samples_leaf": 15,
+    "l2_regularization": 2.0
+   },
+   "n_pooled": 2175,
+   "n_train02": 1608,
+   "pooled": {
+    "rho": 0.889383761958954,
+    "rmse": 4.401539833275116,
+    "rmse_log": 0.3100689613024998,
+    "topk_hit": 0.2916666666666667,
+    "n_near_pos": 28,
+    "recall_at_50_Vlt1": 0.42857142857142855,
+    "n_Vlt5": 79,
+    "tail_rho_Vlt5": 0.2815898538052158,
+    "n_Vlt2": 46,
+    "tail_rho_Vlt2": 0.022141359361217788
+   },
+   "train02": {
+    "rho": 0.866544360639735,
+    "rmse": 5.209737446695885,
+    "rmse_log": 0.3410712487722648,
+    "topk_hit": 0.25,
+    "n_near_pos": 25,
+    "recall_at_50_Vlt1": 0.6,
+    "n_Vlt5": 66,
+    "tail_rho_Vlt5": 0.3054233467599339,
+    "n_Vlt2": 40,
+    "tail_rho_Vlt2": -0.03555680661111964
+   },
+   "ci_pooled": {
+    "rho": [
+     0.8740896059665053,
+     0.9038990169421951
+    ],
+    "recall_at_50_Vlt1": [
+     0.2903013582342954,
+     0.6538461538461539
+    ],
+    "topk_hit": [
+     0.125,
+     0.4583333333333333
+    ],
+    "n_boot": 400,
+    "resample_unit": "(A,B) pair"
+   },
+   "ci_train02": {
+    "rho": [
+     0.8469250023600284,
+     0.8860757278582913
+    ],
+    "recall_at_50_Vlt1": [
+     0.40904882154882155,
+     0.7857142857142857
+    ],
+    "topk_hit": [
+     0.08333333333333333,
+     0.375
+    ],
+    "n_boot": 400,
+    "resample_unit": "(A,B) pair"
+   },
+   "delta_train02_minus_pooled": {
+    "rho": -0.02283940131921902,
+    "rmse": 0.8081976134207691,
+    "topk_hit": -0.041666666666666685,
+    "recall_at_50_Vlt1": 0.17142857142857143
+   },
+   "negative_control_absdiff_vs_v2": {
+    "rho": 0.0,
+    "rmse": 0.0,
+    "topk_hit": 0.0,
+    "recall_at_50_Vlt1": 0.0
+   }
+  }
+ },
+ "median": {
+  "rho": {
+   "pooled": 0.9289489336105726,
+   "train02": 0.9165094718212426,
+   "n_valid_pooled": 7,
+   "n_valid_train02": 7
+  },
+  "rmse": {
+   "pooled": 4.162783909166808,
+   "train02": 4.613381083658743,
+   "n_valid_pooled": 7,
+   "n_valid_train02": 7
+  },
+  "topk_hit": {
+   "pooled": 0.625,
+   "train02": 0.625,
+   "n_valid_pooled": 7,
+   "n_valid_train02": 7
+  },
+  "recall_at_50_Vlt1": {
+   "pooled": 0.8633603238866396,
+   "train02": 0.8388888888888889,
+   "n_valid_pooled": 6,
+   "n_valid_train02": 6
+  },
+  "rho_ci_pooled": [
+   0.9066942957153251,
+   0.9404823785634822
+  ],
+  "rho_ci_train02": [
+   0.8874152911009814,
+   0.9283262757414215
+  ],
+  "note": "the cross-family median uses nanmedian (family N3 has no sample with V<1, so its R@50 is nan); the CI resamples families 400 times, which is wide with 7 families",
+  "n_families": 7
+ },
+ "negative_control": {
+  "criterion": "the pooled arm must reproduce oof_hgb of v2 family by family (four metrics, |delta| < 1e-9)",
+  "result": "PASS",
+  "max_absdiff": 0.0
+ },
+ "elapsed_s": 272.2,
+ "n_families": 7,
+ "note_merge": "merged from _oof_part1.json and _oof_part2.json; median and negctl are recomputed",
+ "summary_delta_rho": {
+  "median": -0.013748956182038197,
+  "min": -0.02283940131921902,
+  "max": -0.008004930548745404,
+  "n_families_lower_in_train02": 7,
+  "n_families": 7,
+  "reading": "difference between the 02-only OOF and the pooled OOF = parameter-selection leakage plus a sample-size effect; all 7 families are negative in the same direction, so pooled over-estimates, but by at most 0.023"
+ }
+}

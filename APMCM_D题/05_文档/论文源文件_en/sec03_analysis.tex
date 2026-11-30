@@ -1,0 +1,99 @@
+\section{Problem Analysis}
+\label{sec:analysis}
+
+The whole task turns on one physical quantity, $V$, but it does not follow that
+one surrogate should serve all three problems. Fig.~\ref{fig:route} shows the
+route taken here: two arms are fitted on the same labelled cells with the same
+$393$-column design and the same pair-grouped folds, and they are used for
+different purposes. The reasons are quantified in \S\ref{sec:dual} and
+\S\ref{sec:head}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig02_technical_route.png}
+\caption{Technical route. One $393$-column design---$16$ elemental descriptors
+for $A$, $16$ for $B$, their $256$ pairwise products, two $52$-way one-hot
+blocks and an intercept---is fitted twice, on the same labelled cells and the
+same grouped folds. \emph{Left, encodable arm:} a bilinear model whose
+interaction block is constrained to rank $16$, so that the predictor is a
+$52\times52$ quadratic form that can be mapped to an Ising Hamiltonian,
+calibrated at $\lamstar$, quantised to a finite bit width and solved by exact
+enumeration, swap-based simulated annealing and the SPQC. \emph{Right,
+accuracy arm:} histogram-based gradient boosting on exactly those columns,
+evaluated out-of-fold and wrapped in cross-conformal prediction intervals. The
+dashed edge is not a data flow: the accuracy arm never feeds the solver, it only
+certifies the delivered shortlist, and the two arms are allowed to disagree on
+the argmin. $\VQ$ is the QUBO objective, not a calibrated prediction of $V$.
+HGB, histogram-based gradient boosting; QUBO, quadratic unconstrained binary
+optimisation; SA, simulated annealing; SPQC, special-purpose quantum computer.}
+\figsource{Source: this work (S13).}
+\label{fig:route}
+\end{figure}
+
+\subsection{Why P1 and P2/P3 use two different surrogates}
+\label{sec:dual}
+
+Four independent empirical reasons support the division of labour between the
+histogram gradient-boosting surrogate $\VP$ used in P1 and the structured
+bilinear surrogate $\VQ$ used in P2/P3.
+
+\begin{enumerate}[leftmargin=1.7em,itemsep=2pt,topsep=2pt]
+\item \textbf{Encodability is a hard constraint of P2/P3, not of the whole
+task.} P2 and P3 require an explicit QUBO matrix. With the $A$ and $B$ sites
+written as one-hot vectors $a,b\in\{0,1\}^{52}$, any pairwise interaction is
+naturally a $52\times52$ matrix $W$. Because the descriptors of the two sites
+enter through a common $52\times16$ matrix $Z$, the interaction can be written
+$W^{({x})}=Z\Theta^{({x})}Z^{\top}$ with $\Theta^{({x})}\in\mathbb{R}^{16\times16}$;
+the parameter count per family then drops from the $2{,}809$ of a free matrix
+to $393$ (intercept $1$, $z_A$ $16$, $z_B$ $16$, $\Theta$ $256$, $a$ $52$,
+$b$ $52$), and a smaller rank $r<16$ becomes a rank truncation of $\Theta$. On
+the $\xNO$ family the $5$-fold mean Spearman correlation changes only from
+$0.8753$ ($r=52$, free $W$) to $0.8806$ ($r=16$): accuracy is not significantly
+lost while $86\%$ of the parameters disappear (Table~\ref{tab:rank}).
+\item \textbf{Imposing encodability on P1 would cost accuracy for nothing.}
+P1 explicitly allows any suitable machine-learning
+method~\cite{apmcm2026d}. Under an identical $(A,B)$-grouped split and identical
+$393$ features, changing only the model family from the encodable bilinear form
+to histogram gradient boosting raises the seven-family median OOF $\rho$ by
+$+0.045$ ($0.8840\to0.9289$), lowers the median RMSE by $19.8\%$
+($5.1884\to4.1628$), doubles the near-positive top-24 overlap to $2.14\times$
+($0.2917\to0.6250$) and lifts $\mathrm{R@50}$ ($V<1$) from $0.5192$ to
+$0.8634$. Discarding a nonlinear tree model in P1 would be a self-imposed
+handicap.
+\item \textbf{Coexistence is an explicit accuracy--encodability trade-off, not
+an inconsistency.} The paper keeps the two arms apart throughout: $\VP$ serves
+P1 accuracy assessment, holdout ranking and the cross-model qualitative check of
+P3, and cannot produce a \code{qubo()}; $\VQ$ serves QUBO construction,
+quantisation analysis and combinatorial solving in P2/P3. The $0.9289$ of
+$\VP$ is never transferred to a statement about solver performance.
+\item \textbf{Extreme rarity defeats the mean baseline, and the flat near-zero
+tail is a property of the objective.} Against the zero-information mean
+baseline M0 ($\rho=-0.0198$ on $\xNO$, top-10 minimum true value $V=11.031$)
+both surrogates avoid the mass of high-violation metallic materials and push
+the top-10 minimum true value down to $0.0324$. In the near-zero core, however,
+the nonlinear arm does not improve on the linear one: for $V<2$ the
+cross-family median OOF $\rho$ of HGB is $0.2213$, slightly \emph{below} the
+$0.2594$ of the encodable bilinear surrogate. The $+0.045$ gain of HGB is thus
+almost entirely located in the $V\ge2$ range, where the five squared hinges are
+still partially active; near $V=0$ most terms saturate and their local
+derivative vanishes, so the response surface is intrinsically flat and chemical
+descriptors alone cannot separate $V=0.02$ from $V=0.03$. This is a property of
+$V$, not a defect of a particular surrogate.
+\end{enumerate}
+
+\subsection{Global rank correlation is not head-of-list agreement}
+\label{sec:head}
+
+On the unlabelled holdout \code{04} ($3{,}703$ rows) we compared the rankings
+of the two P1 generations (the bilinear arm and the HGB arm). Although their
+global Spearman correlation over the whole holdout reaches $\mathbf{0.9430}$,
+agreement on the part of the list that actually matters collapses: top-10
+overlap is $1/10$, top-24 overlap is $4/24$, top-50 overlap is $15/50$
+(top-100: $45/100$; only by top-500 does it recover to $373/500$).
+
+This negative finding carries two consequences for the modelling. A high global
+rank correlation does not imply that the single best material has been
+identified; and in the absence of holdout labels P1 must deliver a
+\emph{ranked candidate list} rather than a unique optimum. That is the same
+rule that the bootstrap imposes on P2/P3, so both halves of the paper rest on
+one coherent criterion.

@@ -1,0 +1,432 @@
+% appx.tex -- appendices.  Not counted towards the 25-page body limit.
+\appendix
+\renewcommand{\thesection}{\Alph{section}}
+\titleformat{\section}{\centering\normalfont\Large\bfseries}%
+  {Appendix~\thesection.}{.5em}{}
+\setcounter{table}{0}
+\renewcommand{\thetable}{A.\arabic{table}}
+\renewcommand{\thelstlisting}{A.\arabic{lstlisting}}
+
+% ---------------------------------------------------------------------------
+% A. Indexing convention
+% ---------------------------------------------------------------------------
+\section{Indexing convention for the 52-element site space}
+\label{app:index}
+
+The $A$ and $B$ sites draw on one common set of $52$ elements, so a P2
+configuration is a pair $(i,j)$ with $i,j\in\{0,\dots,51\}$ and the space has
+$52^{2}=2{,}704$ members; a P3 configuration adds one of the seven anion
+families and the grid is $52\times52\times7=18{,}928$. We order the element set
+by symbol in ASCII order --- for these symbols identical to alphabetical order
+--- and number the positions from $0$. The one-hot vectors $a,b$, the
+interaction matrix $W$, the QUBO matrix $Q$, the Ising matrix $A$ and every
+array in the code use this single order, and every pair index quoted in the
+text, in the code and in the support package is a position in it. Table~\ref{tab:elem} lists the full set.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{The $52$-element site space, $0$-based. $i$ is the position used for
+the one-hot vectors $a$ and $b$ and for the row and column indices of $W$ and
+$Q$.}
+\label{tab:elem}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}c c @{\hspace{2.2em}} c c @{\hspace{2.2em}} c c @{\hspace{2.2em}} c c@{}}
+\toprule
+\rowcolor{canonBg}
+$i$ & Element & $i$ & Element & $i$ & Element & $i$ & Element \\
+\midrule
+ 0 & Ag & 13 & Cu & 26 & Mo & 39 & Sc \\
+ 1 & Al & 14 & Fe & 27 & Na & 40 & Si \\
+ 2 & As & 15 & Ga & 28 & Nb & 41 & Sn \\
+ 3 & Au & 16 & Ge & 29 & Ni & 42 & Sr \\
+ 4 & B  & 17 & Hf & 30 & Os & 43 & Ta \\
+ 5 & Ba & 18 & Hg & 31 & Pb & 44 & Te \\
+ 6 & Be & 19 & In & 32 & Pd & 45 & Ti \\
+ 7 & Bi & 20 & Ir & 33 & Pt & 46 & Tl \\
+ 8 & Ca & 21 & K  & 34 & Rb & 47 & V  \\
+ 9 & Cd & 22 & La & 35 & Re & 48 & W  \\
+10 & Co & 23 & Li & 36 & Rh & 49 & Y  \\
+11 & Cr & 24 & Mg & 37 & Ru & 50 & Zn \\
+12 & Cs & 25 & Mn & 38 & Sb & 51 & Zr \\
+\bottomrule
+\end{tabular}\par
+\begin{tablenotes}[flushleft]\footnotesize
+\item Three conversions are used repeatedly. (i) The $1$-based rank of position
+$i$ is $i+1$; tables that number from $1$ are shifted by one. (ii) In a
+$2{,}704$-row table ordered as $r=52i+j$, the pair is recovered as
+$i=\lfloor r/52\rfloor$ and $j=r\bmod 52$ --- this is the row order of the
+indicator matrix in the code of Appendix~\ref{app:code}. (iii) The attachment
+columns \code{A} and \code{B} hold the symbol, not the index, so every join is
+done on the symbol; joining on a truncated identifier silently mis-assigns
+pairs.
+\end{tablenotes}
+\end{table}
+
+The whole paper is consistent with this list. The P2 argmin \pair{La}{Si} is
+$(22,40)$; its runner-up \pair{La}{Zr} is $(22,51)$; the third-ranked
+\pair{Sc}{Si} is $(39,40)$; the P3 optimum $\xO$/\pair{Ca}{Te} is
+$(0,8,44)$, i.e.\ family index $0$ and sites $8$ and $44$; and
+$\xFO$/\pair{Ca}{In} is $(1,8,19)$.
+
+% ---------------------------------------------------------------------------
+% B. Provenance
+% ---------------------------------------------------------------------------
+\section{Provenance of the reported numbers}
+\label{app:prov}
+
+Every number in this paper is either read from an unmodified competition
+attachment or written by one of the scripts into a file of the support package.
+The package is indexed S1--S14; Table~\ref{tab:prov} gives the content of each
+item and its file names, with the full path of every item in the archive README. Three rules were
+enforced while writing. (i) No number is typed into the text unless it exists
+in one of these files, and every figure caption names its item. (ii) The
+delivered matrices are never edited by hand: a corrected caliber is
+re-generated under a new version tag and the superseded file is kept as a
+negative control. (iii) Where a quantity could not be obtained, the text says
+so (Appendix~\ref{app:gaps}) rather than quoting a plausible value.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Support-package index. The archive README gives the full path of every item; this table lists the file names only.}
+\label{tab:prov}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{@{}c C{3.0cm} C{6.1cm} Y@{}}
+\toprule
+\rowcolor{canonBg}
+ID & Content & Files & Quoted for \\
+\midrule
+S1 & Competition attachments, unmodified & \code{01\_*}--\code{12\_*.csv} (not included; official download) & Tables~\ref{tab:files}--\ref{tab:cost}; all counts \\
+S2 & Processed grid and features & \code{grid\_v1.parquet}, \code{features\_v1.parquet}, \code{pools\_v1.parquet} & $18{,}928$ grid; $393$ design \\
+S3 & Data audit and split check & \code{audit\_v1.json}, \code{views\_equivalence\_v1.json}, \code{family\_stats\_v1.json} & $19$/$15$ positives; zero pair overlap \\
+S4 & P1 out-of-fold predictions and metrics & \code{p1\_prediction\_v2.json}, \code{p1\_family\_extra\_v1.json}, \code{oof\_ci\_check\_v1.json} & Table~\ref{tab:p1}; Figs.~\ref{fig:fit}, \ref{fig:lpo}, \ref{fig:tail} \\
+S5 & Kaiwu SDK cross-check & \code{kaiwu\_crosscheck\_v1.json}, \code{independent\_recheck\_v1.json} & $0.0$ QUBO and $5.68\times10^{-14}$ Ising differences \\
+S6 & P2 instance, matrix, solution & \code{q2\_matrix\_main\_v3.npz}, \code{q2\_solution\_v3.json}, \code{p2\_manifold\_fullcheck\_v1.json} & Tables~\ref{tab:sol}, \ref{tab:coef}; Fig.~\ref{fig:qubo} \\
+S7 & P3 instance and solution & \code{q3\_matrix\_v3.npz}, \code{q3\_solution\_v3.json} & Tables~\ref{tab:sol}, \ref{tab:truth}; Fig.~\ref{fig:p3} \\
+S8 & Bit-width preflight and hardware records & \code{spqc\_preflight\_v3.json}, \code{spqc\_k\_profile\_v1.json}, \code{spqc\_run\_q2\_*.json} & Tables~\ref{tab:bits}, \ref{tab:gauge}; $k^{*}=26$ \\
+S9 & Protocol benchmark & \code{head\_to\_head\_v1.json} & Table~\ref{tab:rank}; Fig.~\ref{fig:rank} \\
+S10 & Leave-pair-out refits & \code{leave\_pair\_out\_v1.json}, \code{leave\_pair\_out\_argmin\_v1.json} & Table~\ref{tab:lpo} \\
+S11 & Budget curve and active learning & \code{budget\_curve\_v1.json}, \code{active\_learning\_v1.json} & Figs.~\ref{fig:budget}, \ref{fig:al} \\
+S12 & Cost accounting, six items & \code{cost\_six\_items\_v1.json} & Table~\ref{tab:cost} \\
+S13 & Figure data and prediction tables & \code{figdata/fig1}--\code{fig14\_*.csv}, \code{wf\_*.csv}, \code{bilinear\_surrogate@v3.parquet}, \code{hgb\_surrogate@v2.parquet} & Figs.~\ref{fig:data}--\ref{fig:tail} \\
+S14 & Bootstrap CIs and inclusion frequencies & \code{p3\_bootstrap\_v1.json}, \code{robustness\_v1.json} & Table~\ref{tab:claim}; Fig.~\ref{fig:boot} \\
+\bottomrule
+\end{tabularx}\par
+\begin{tablenotes}[flushleft]\footnotesize
+\item The four-layer verification chain of \S\ref{sec:verif} draws on S5 (SDK
+cross-check), S6 and S7 (manifold assertions), S8 (bit-width preflight) and S10
+(leave-pair-out). S1 lists the official attachments by name only; they are not
+redistributed, as required by the submission specification. A claim in the text
+that cannot be traced to a row of this table through its table or figure number
+is a defect, and was treated as one.
+\end{tablenotes}
+\end{table}
+
+% ---------------------------------------------------------------------------
+% C. Glossary and calibers
+% ---------------------------------------------------------------------------
+\section{Glossary and the calibers that must not be mixed}
+\label{app:gloss}
+
+Several pairs of near-synonyms mean different things in this problem, and
+conflating them changes the conclusions rather than the wording.
+Table~\ref{tab:gloss} fixes the sixteen that matter, and Table~\ref{tab:lamtab}
+collects the four penalty values so that a reader can convert between them
+without reading the code.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Terms fixed by this paper and the near-synonym each must not be
+replaced by.}
+\label{tab:gloss}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{@{}c C{5.7cm} Y@{}}
+\toprule
+\rowcolor{canonBg}
+Term & Fixed meaning here & Not to be read as \\
+\midrule
+$V$ & Sum of the five squared hinge terms, attachment column \code{V}; measured
+on $15{,}225$ rows only & $\VP$ or $\VQ$ \\
+$\VP$ & HGB prediction of $V$ on the log link; cannot be encoded as a QUBO;
+$31\times$ inflation at \pair{La}{Si} & a probability, or an estimate of $V$
+in absolute terms \\
+$\VQ$ & Rank-$16$ bilinear prediction; the objective the QUBO minimises;
+$159\times$ inflation at \pair{La}{Si} & a calibrated estimate of $V$ \\
+$g$ & $\ln(1+\VQ)$, the quantity actually minimised; monotone in $\VQ$, not in
+$V$ & $\ln(1+V)$ or $V$ itself \\
+Non-strict positive & $V=0$ at the recorded precision; $19$ pairs, all in the
+blind holdout \code{04} & a synthesised or feasible material \\
+Strict positive & $V=0$ and every hinge satisfied with margin; $15$ of the $19$
+& the same set as the $19$ \\
+$\lamstar,\lam,\lamcoef,\lamub$ & Four different numbers with four different
+roles; Table~\ref{tab:lamtab} & ``the penalty'' without a subscript \\
+$\bfirst$ vs $\bsus$ & First width whose rounded $\arg\min$ matches the
+full-precision one, vs the first width from which it matches for all
+$b'\in[b,16]$ & interchangeable: they differ by $5$ bits in the delivered
+configuration \\
+$\mathrm{maxDeliverableK}$ & Largest $k$ for which the top-$k$ list is provably
+order-preserving at $8$ bits & a statement about prediction accuracy \\
+$\delta_2$ vs $\varepsilon(b)$ & Full-precision top-1/top-2 gap, vs half the
+quantisation step at $b$ bits & one noise level: $\delta_2$ is the resolution
+reference, $2\varepsilon(b)$ the distinguishable difference \\
+$\alpha_g$ and $k^{*}$ & Weight of the in-block field-centring and the block
+count it moves the minimum to ($k^{*}=m/2=26$) & a solver defect or a hardware
+error \\
+$\dtyp$ and $\lam/\dtyp$ & Median neighbouring-level spacing over the top $200$
+feasible solutions, and the barrier ratio $1945.03$ & a condition number of $Q$
+\\
+$\mathrm{freq}$ & Bootstrap inclusion frequency of a candidate pair & a
+$p$-value or a posterior probability \\
+$\mathrm{R@50}$, $\mathrm{R@200}$ & Recall of $V<1$ candidates inside the
+top-$50$ or top-$200$ predictions of the same family & $\mathrm{hit@50}$ \\
+$\mathrm{hit@50}$ & Number of leave-pair-out targets recovered inside the top
+$50$ (a count, not a rate) & a recall, because the denominators differ \\
+Full check vs audit & P2: all $2{,}704$ feasible states; P3: $300$ audited
+states & interchangeable: only the first is exhaustive \\
+Candidate set & The delivered object of P2 and P3 is a ranked set & a single
+best material \\
+\bottomrule
+\end{tabularx}\par
+\end{table}
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{The four penalty calibers on the delivered matrices.
+$\lamcoef=\max|Q|$ in both instances.}
+\label{tab:lamtab}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}c c c c c c c@{}}
+\toprule
+\rowcolor{canonBg}
+Instance & $n$ & $\lamstar$ & $\lam=2\lamstar$ & $\lamcoef=2\lam$
+& $\lamub$ & $\lamub/\lam$ \\
+\midrule
+P2, $\xNO$ & 104 & 1.402385 & 2.804771 & 5.609541 & 242.108 & $86.3$ \\
+P3, $\xO$  & 315 & 2.244665 & 4.489330 & 8.978660 & 358.274 & $79.8$ \\
+\bottomrule
+\end{tabular}\par
+\begin{tablenotes}[flushleft]\footnotesize
+\item On the feasible manifold all four calibers shift the objective by the
+same constant, so the $\arg\min$ and the ranking are invariant to the choice;
+off the manifold they decide whether a violation is worth its energy. That is
+why the sweep of Fig.~\ref{fig:lambda} is a feasibility statement, not a
+tuning exercise: below $\lam/\lamstar=1$ the ground state leaves the manifold
+and no amount of post-processing recovers it.
+\end{tablenotes}
+\end{table}
+
+% ---------------------------------------------------------------------------
+% D. Corrections
+% ---------------------------------------------------------------------------
+\section{Corrections and superseded calibers}
+\label{app:corr}
+
+Eight corrections were made while the paper was assembled. Each is stated with
+the check that now prevents its recurrence, because the failure mode in every
+case was a number or a sentence that looked right and was not.
+
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt,topsep=2pt]
+\item \textbf{Symmetric-write factor of two.} An early conversion from the
+symmetric $W$ to the upper-triangular $Q$ omitted the factor $2$ on the
+cross-block entry, halving the interaction energy. The entry is now written in
+full as $W_{ij}/2$ with the derivation in the docstring of the constructor
+(Appendix~\ref{app:code}), and the check is the manifold assertion
+$\max|E-g|\le10^{-15}$ plus the term-by-term difference of $0.0$ against the
+official SDK.
+
+\item \textbf{The ``$8$-bit flattening'' attribution was overturned.} A local
+\code{gauge + float} control also yields $0/100$ feasible samples and the
+hardware record averages $25.8$ ones per block, while $8$-bit rounding alone
+does not move the minimiser. The cause is the in-block field centring, which
+shifts the minimum to $k^{*}=26$; the old attribution is retired and
+\S\ref{sec:ising} carries the derivation instead.
+
+\item \textbf{Multiplier of $\lamub$ corrected to $86.3$.} An earlier note
+divided $\lamub=242.108$ by $\max|Q|=4\lamstar=5.609541$. Measured against the
+practical penalty $\lam=2.804771$, the correct multiplier is $86.3$. The same
+error would have put the P3 figure at $39.9$ instead of $79.8$.
+
+\item \textbf{v2 calibers sealed.} The earlier v2 $\lamub$, the v2 P2/P3
+solutions, the local-quantisation $\varepsilon$ caliber and the resulting
+dynamic-range and bit-width conclusions are withdrawn. They survive only as
+negative controls, and no number from them appears in the body.
+
+\item \textbf{Restart count.} The text quoted $20/20$ successful swap-annealing
+restarts. The run records contain $8$ restarts, all of which hit the exact
+optimum; the sentence now says $8/8$ and the $20$ refers only to the timing
+repetitions, which is what the script actually varies.
+
+\item \textbf{Manifold assertion upgraded for P2.} The assertion was first run
+on a sample of feasible states. It now enumerates all $2{,}704$ P2 states
+($1.8\times10^{-15}$). P3 keeps the $300$-state audit
+($7.1\times10^{-15}$) because the stored matrix uses a different variable
+layout from the one documented in \S\ref{sec:qubo}; the distinction is carried
+in the caption of Table~\ref{tab:sol} and in Appendix~\ref{app:gaps}.
+
+\item \textbf{Per-family metrics recomputed.} Table~\ref{tab:p1} originally
+carried $\rho$ and its interval only, because those were the numbers registered
+in the writing package. RMSE, $R^2$, the top-$10$ minimum true $V$, the oracle
+rank and $\mathrm{R@50}$ were recomputed from the out-of-fold residuals of S4;
+the recomputation reproduces the registered $\rho$ to $3.6\times10^{-8}$, which
+is the check that the residual file and the registered value describe the same
+fit.
+
+\item \textbf{Index base made explicit.} Reconciling the quoted pair
+$(i,j)=(22,40)$ with the alphabetical element list exposed a $1$-based versus
+$0$-based ambiguity. The paper, the code and Appendix~\ref{app:index} now use
+$0$-based positions throughout, and the notation table points here.
+\end{enumerate}
+
+% ---------------------------------------------------------------------------
+% E. Gaps
+% ---------------------------------------------------------------------------
+\section{Open items and the limits they impose}
+\label{app:gaps}
+
+Five items are not closed by the material available to us. They are listed with
+their consequences, because a gap that is stated is a boundary of the claim,
+whereas a gap that is filled with a plausible number is an error.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Open items, why they are open, and what they change in the
+conclusions.}
+\label{tab:gaps}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{@{}c C{3.3cm} C{3.6cm} C{6.6cm}@{}}
+\toprule
+\rowcolor{canonBg}
+ID & Item & Why it is open & Consequence in this paper \\
+\midrule
+G1 & Which of the $19$ positives lie in the blind pools \code{11}/\code{12} &
+\code{04} carries no physical labels, so membership cannot be resolved row by
+row & The subset sizes in Table~\ref{tab:files} stay n/a. No result depends on
+them: P2 and P3 are solved on \code{07}/\code{08}, which are label-free by
+construction \\
+G2 & Wall-clock time and remaining quota of the hardware instance & Neither is
+returned by the SDK; the instance page requires an interactive login & Two of
+the six cost items in Table~\ref{tab:cost} are marked as not obtained, and no
+total cost is claimed \\
+G3 & P3 leave-pair-out with \pair{La}{Zr} or $\xFO$ removed & Not run: each
+removal refits $3\times2{,}704$ states under five folds, and the P2 control
+already shows the direction & Table~\ref{tab:lpo} is complete for P2 only;
+\S\ref{sec:limits} states the P3 row as a gap instead of an expected value \\
+G4 & Exhaustive P3 manifold assertion & $8{,}112$ feasible states exist, but
+the stored matrix uses a variable layout that the batch checker does not read
+unchanged, and $2^{315}$ spin states are not enumerable & The P3 assertion
+stands on a $300$-state audit; Table~\ref{tab:sol} reports it as an audit, not
+as a full check \\
+G5 & Experimental validation of the delivered candidates & Outside the problem
+statement: the attachments contain no synthesis or measurement of new
+compositions & The claim is a ranking claim within a surrogate. At the P3
+optimum the measured truth is $V=2.379766$ (Table~\ref{tab:truth}), i.e.\ the
+selection is not a feasible material, and \S\ref{sec:conclusion} says so \\
+\bottomrule
+\end{tabularx}\par
+\end{table}
+
+% ---------------------------------------------------------------------------
+% F. Environment, chain, code
+% ---------------------------------------------------------------------------
+\section{Software environment, reproduction chain and core code}
+\label{app:code}
+
+Table~\ref{tab:env} lists the environment, Table~\ref{tab:code} the code
+manifest, and Listings~\ref{lst:q2} and~\ref{lst:q3} reproduce the two
+constructors that every QUBO number in this paper goes through. The remaining
+modules are in the support package under the same names.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Software environment.}
+\label{tab:env}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{@{}C{3.2cm} Y@{}}
+\toprule
+\rowcolor{canonBg}
+Component & Version and role \\
+\midrule
+CPython & 3.13.14 --- main stack: \code{numpy} 2.5.3, \code{pandas} 3.0.5,
+\code{scipy} 1.18.1, \code{scikit-learn} 1.9.1, \code{matplotlib} 3.11.2 \\
+Kaiwu SDK & 1.4.4 (package \code{\_\_version\_\_} 1.0.8) in a separate CPython
+3.12 environment; SPQC modelling, Ising conversion and bit-width preflight \\
+Figure engine & MATLAB-compatible scripts executed under GNU Octave; $14$
+main-text figures at $300$ dpi, palette fixed by a machine-readable file \\
+Typesetting & XeLaTeX with the official \code{apmcmthesis} class; this document
+is built from the sources shipped with it \\
+\bottomrule
+\end{tabularx}\par
+\end{table}
+
+The reproduction chain is linear and each step writes a file that the next step
+reads: audit of the attachments (S1, S3) $\to$ grid and features (S2) $\to$ P1
+imputation and the bilinear fit (S4, S13) $\to$ QUBO assembly and solve (S6,
+S7) $\to$ SDK cross-check and bit-width preflight (S5, S8) $\to$ leave-pair-out,
+bootstrap and protocol experiments (S9--S11, S14) $\to$ figures (S13). No step
+reads a number from the text.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Code manifest. Line counts include comments and docstrings; the
+listing numbers refer to the two modules reproduced below.}
+\label{tab:code}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{@{}C{6.1cm} c Y@{}}
+\toprule
+\rowcolor{canonBg}
+File & Lines & Role \\
+\midrule
+\code{00\_audit.py} & 211 & dtype, duplicates, threshold coincidence, $N=15{,}225$ \\
+\code{01\_build\_grid.py} & 112 & $52\times52\times7$ grid, $18{,}928$ rows \\
+\code{02\_verify\_views.py} & 109 & \code{02}/\code{03}/\code{04} split equivalence \\
+\code{10\_features/build\_features.py} & 263 & $16$ descriptors, standardisation, $393$ design \\
+\code{20\_qubo/qubo\_core.py} & 1101 & penalty expansion, canonical $Q$, manifold mask, Ising map, gauge \\
+\code{20\_qubo/kaiwu\_adapter.py} & 350 & official-SDK adapter \\
+\code{20\_qubo/kaiwu\_crosscheck.py} & 176 & $Q$ and $A$ differences against the SDK \\
+\code{30\_models/qubo\_surrogate.py} & 199 & bilinear fit and QUBO assembly \\
+\code{40\_solve/predict\_p1\_hgb.py} & 296 & P1 HGB, grouped CV, conformal interval \\
+\code{40\_solve/solve\_p2\_p3\_v3.py} & 404 & v3 solve driver and bootstrap \\
+\code{45\_spqc/preflight.py} & 328 & bit-width preflight, $k$-profile, assertion \\
+\code{45\_spqc/run\_spqc.py} & 405 & SPQC runs and JSON records \\
+\code{45\_spqc/topk\_quantization.py} & 341 & $\mathrm{maxDeliverableK}$ and $\varepsilon(b)$ \\
+\code{50\_experiments/leave\_pair\_out\_argmin.py} & 202 & leave-pair-out refits \\
+\code{50\_experiments/p3\_bootstrap.py} & 161 & P3 bootstrap \\
+\midrule
+Total & 4658 & $15$ modules \\
+\bottomrule
+\end{tabularx}\par
+\end{table}
+
+\lstdefinestyle{appcode}{
+  basicstyle=\scriptsize\ttfamily\color{canonInk},
+  numbers=left, numberstyle=\tiny\color{canonGray}, numbersep=5pt,
+  frame=single, framerule=0.4pt, rulecolor=\color{canonGray},
+  backgroundcolor=\color{canonBg},
+  keywordstyle=\bfseries\color{canonBlue},
+  commentstyle=\itshape\color{canonGray},
+  stringstyle=\color{canonInk},
+  columns=fullflexible, keepspaces=true, breaklines=true,
+  breakatwhitespace=false,
+  postbreak=\mbox{\textcolor{canonGray}{$\hookrightarrow$}\space},
+  xleftmargin=1.9em, framexleftmargin=1.9em,
+  aboveskip=4pt, belowskip=2pt, captionpos=b,
+  literate={-}{-}1
+}
+\renewcommand{\lstlistingname}{Listing}
+\setcounter{lstlisting}{0}
+
+\lstinputlisting[style=appcode, firstline=122, lastline=171, firstnumber=122,
+  caption={\code{build\_qubo\_q2}: the $104$-variable canonical $Q$ of P2,
+  including the exact one-hot expansion and the factor $1/2$ on the cross
+  block.},
+  label={lst:q2}]{code_en/20_qubo/qubo_core.py}
+
+\lstinputlisting[style=appcode, firstline=195, lastline=262, firstnumber=195,
+  caption={\code{build\_qubo\_q3}: the $315$-variable assembly of P3. The
+  penalty couples each selector $s_k$ to every variable of its block, which is
+  the term that produces $+2\lam s_ks_{k'}$ and $-2\lam s_k$ per bit and no
+  trilinear term.},
+  label={lst:q3}]{code_en/20_qubo/qubo_core.py}
+
+The two listings are reproduced verbatim from the delivered file; they are the
+only place in the paper where numbers are generated rather than reported.

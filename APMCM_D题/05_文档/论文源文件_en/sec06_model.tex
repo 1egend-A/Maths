@@ -1,0 +1,371 @@
+\section{Model Formulation and Solution}
+\label{sec:model}
+
+\subsection{The P1 ranking surrogate and its prediction intervals}
+\label{sec:p1model}
+
+The task in P1 is to learn a stable global ranking from composition and elemental
+priors alone, under a strongly right-skewed target and with no positive example
+on the training side. One histogram gradient-boosting regressor
+(\code{HistGradientBoostingRegressor})~\cite{friedman2001,ke2017,pedregosa2011}
+is therefore fitted per anion family, seven in total.
+
+The design vector excludes the two geometric columns that exist only in the
+measured set (\code{a\_lat}, \code{volume}) and is built as
+\begin{equation}
+\phi(A,B)=\bigl[\,1,\ z_A^{\top},\ z_B^{\top},\ (z_A\otimes z_B)^{\top},\
+a^{\top},\ b^{\top}\,\bigr]^{\top}\in\mathbb{R}^{393},
+\label{eq:phi}
+\end{equation}
+i.e.\ an intercept; the $16$ standardised descriptors of each site; their
+$256$ pairwise products; and the two $52$-way one-hot identity blocks. The $16$
+descriptors are atomic mass, atomic number, block, electron affinity $ea$
+(plus an \code{ea\_missing} indicator), Pauling electronegativity, group,
+first ionisation energy, $d$-electron count, number of oxidation states,
+valence-electron count, maximum oxidation state, period, covalent radius,
+average ionic radius and six-coordinate ionic radius. Two of them
+(\code{block}, \code{group}) are ordinal codes and are never extrapolated
+linearly; the ionic radii mix oxidation and spin states and describe relative
+size only.
+
+Fitting uses the log target $g=\ln(1+V)$ to compress the long right tail, and
+predictions are returned as $\VP=\exp(\hat{g})-1$. Hyper-parameters are chosen
+on \code{02} and selected on \code{03} among four candidate configurations,
+without ever touching \code{04}. Because \code{03} is used both for selection
+and inside the pooled \code{02}$\cup$\code{03} five-fold OOF evaluation, a
+second arm (\code{02-only}) repeats the whole protocol with the selection
+confined to \code{02} (a sensitivity arm, not nested cross-validation); both
+numbers are reported in \S\ref{sec:p1}.
+
+To attach a quantitative uncertainty to the holdout ranking, prediction
+intervals are built by \emph{cross-conformal} calibration~\cite{angelopoulos2021}.
+For each fold, the absolute residuals $|g-\hat{g}|$ of the other four folds fix
+the quantile $q_{1-\alpha}$ at nominal coverage $1-\alpha$; at deployment the
+full OOF residual set gives $q_{90,\log}=0.261735$, and the interval
+$[\mathrm{lo},\mathrm{hi}]$ is the monotone image of
+$\hat{g}\pm q_{90,\log}$ on the $V$ scale.
+
+\subsection{The encodable structured bilinear surrogate for P2/P3}
+\label{sec:bilinear}
+
+P2 and P3 must be expressible exactly as a quadratic form in binary variables.
+With $a,b\in\{0,1\}^{52}$ one-hot, any element-level interaction surrogate is
+naturally written in log space as a bilinear form with linear and constant
+terms,
+\begin{equation}
+g(a,b\mid x)=a^{\top}W^{({x})}b+\bigl(u^{({x})}\bigr)^{\top}a
+ +\bigl(v^{({x})}\bigr)^{\top}b+c^{({x})},
+\qquad
+\VQ(a,b\mid x)=\exp\bigl(g(a,b\mid x)\bigr)-1 .
+\label{eq:bilinear}
+\end{equation}
+Estimating a free $W^{({x})}\in\mathbb{R}^{52\times52}$ would cost
+$52^2+52+52+1=2{,}809$ parameters per family against only $2{,}175$ measured
+rows per family, which overfits even under pair grouping. The descriptors are
+therefore used twice: to build the design vector of Eq.~\eqref{eq:phi} and to
+factorise the interaction,
+\begin{equation}
+W^{({x})}=Z\,\Theta^{({x})}Z^{\top},
+\qquad Z\in\mathbb{R}^{52\times16},\quad
+\Theta^{({x})}\in\mathbb{R}^{16\times16},
+\label{eq:theta}
+\end{equation}
+so that $Z\Theta Z^{\top}$ is a rank-$r$ matrix with $r\le16$ and the parameter
+count per family becomes $1+16+16+256+52+52=393$, identical to the P1 design
+dimension. Choosing $r<16$ is a rank truncation of $\Theta$: $r=4$ gives
+$137+16=153$ parameters and $r=8$ gives $137+64=201$, while $r=16$ is the full
+kernel and $r=52$ is the free matrix (Table~\ref{tab:rank}).
+
+Assumption A5 is exact here: $g\mapsto\exp(g)-1$ is strictly increasing on
+$\mathbb{R}$, so minimising $g$ and minimising $\VQ$ have the same argmin and
+the same ordering; only the scale changes. In the delivered v3 caliber the model
+is fitted per family on all $15{,}225$ rows of \code{02}$\cup$\code{03} with
+ridge strength $\alpha=1.0$, an interaction-kernel penalty
+$\mathrm{pen}_\theta=10.0$ on $\Theta$ and an identity-residual penalty
+$\mathrm{pen}_{\mathrm{onehot}}=10.0$ on the two one-hot blocks. No tail weight
+is applied to any sample, so $\VQ$ is a uniformly weighted regularised fit.
+
+\subsection{QUBO formalisation and the canonical upper-triangular form}
+\label{sec:qubo}
+
+\subsubsection{P2: two one-hot blocks and the exact penalty expansion}
+
+For P2 ($X=\xNO$) the decision vector concatenates the two blocks,
+\begin{equation}
+x=\bigl[a_1,\dots,a_{52},\,b_1,\dots,b_{52}\bigr]^{\top}\in\{0,1\}^{104},
+\label{eq:x104}
+\end{equation}
+and a legal material is a point of the feasible manifold
+$\sum_i a_i=\sum_j b_j=1$. A single penalty coefficient $\lam>0$ absorbs both
+hard constraints into a quadratic
+penalty~\cite{kochenberger2014,lucas2014,glover2019}:
+\begin{equation}
+P(a,b)=\lam\Bigl(\sum_{i=1}^{52}a_i-1\Bigr)^{2}
+      +\lam\Bigl(\sum_{j=1}^{52}b_j-1\Bigr)^{2}.
+\label{eq:pen}
+\end{equation}
+Using idempotency $a_i^2=a_i$ of binary variables, the $A$ block expands
+exactly as
+\begin{equation}
+\begin{aligned}
+\lam\Bigl(\sum_{i=1}^{52}a_i-1\Bigr)^{2}
+&=\lam\Bigl(\sum_{i}a_i^{2}+2\sum_{i<i'}a_ia_{i'}-2\sum_{i}a_i+1\Bigr)\\
+&=-\lam\sum_{i}a_i+2\lam\sum_{i<i'}a_ia_{i'}+\lam,
+\end{aligned}
+\label{eq:expand}
+\end{equation}
+and the $B$ block is symmetric. Adding Eq.~\eqref{eq:expand} to the surrogate
+objective $g(a,b\mid\xNO)$ yields the canonical upper-triangular QUBO
+\begin{equation}
+\min_{x\in\{0,1\}^{104}}\ E_{\mathrm{QUBO}}(x)
+=\sum_{p=1}^{104}Q_{pp}x_p+\sum_{1\le p<q\le104}Q_{pq}x_px_q+\mathrm{offset},
+\label{eq:qubo}
+\end{equation}
+with the coefficients assigned block by block in Table~\ref{tab:coef}.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Exact coefficient assignment in the canonical upper-triangular QUBO
+matrix $Q$ of P2 ($n=104$).}
+\label{tab:coef}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+\rowcolor{canonBg}
+Block / position & Index range & Exact QUBO entry & Role \\
+\midrule
+$A$-block diagonal        & $1\le i\le52$              & $Q_{ii}=u_i-\lam$                  & linear bias minus $\lam$ \\
+$B$-block diagonal        & $53\le52+j\le104$          & $Q_{52+j,\,52+j}=v_j-\lam$         & linear bias minus $\lam$ \\
+$A$--$A$ off-diagonal     & $1\le i<i'\le52$           & $Q_{ii'}=+2\lam=\lamcoef$          & at most one $A$-site element \\
+$B$--$B$ off-diagonal     & $1\le j<j'\le52$           & $Q_{52+j,\,52+j'}=+2\lam=\lamcoef$ & at most one $B$-site element \\
+$A\times B$ cross block   & $1\le i,j\le52$            & $Q_{i,\,52+j}=W_{ij}$              & full $W_{ij}$, never $W_{ij}/2$ \\
+Constant offset           & scalar                     & $\mathrm{offset}=c+2\lam$           & shift-invariant in optimisation \\
+\bottomrule
+\end{tabular}\par
+\end{table}
+
+Two implementation rules are part of the model, not of the code. First, only the
+upper triangle is stored, so each product $x_px_q$ with $p<q$ appears once;
+because $a^{\top}Wb=\sum_{i,j}W_{ij}a_ib_j$ pairs $a_ib_j$ with $W_{ij}$
+one-to-one, the cross block must receive the \emph{full} $W_{ij}$. Filling a
+symmetric matrix first and taking its upper triangle without doubling would
+halve every cross interaction energy on the hardware side; this paper reports
+only the corrected convention. Second, the matrix is dense by construction: the
+upper triangle of P2 contains $104\times105/2=5{,}460$ coefficients, all
+non-zero ($5{,}356$ off-diagonal couplings, $10{,}816$ non-zeros in the full
+symmetric matrix, off-diagonal density $1.000$), with $\max|Q|=5.609541$, the
+smallest non-zero $|\mathrm{coef}|=3.815\times10^{-5}$ and a dynamic range of
+$1.47\times10^{5}$ (Fig.~\ref{fig:qubo}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\textwidth]{figures/fig03_qubo_structure.png}
+\caption{QUBO structure of the delivered P2 matrix. (a) Heat map of the rank-16
+bilinear block $W$ for $\xNO$, which shows the row and column structure induced
+by the two one-hot blocks; (b) upper-triangular sparsity pattern of $Q$
+($n=104$, $5{,}460$ stored coefficients, all non-zero, off-diagonal density
+$1.000$). The block structure is a property of the encoding, not of a pruning
+step.}
+\figsource{Source: S6, matrix \code{q2\_matrix\_main\_v3.npz}
+($\mathrm{pen}_\theta=10.0$).}
+\label{fig:qubo}
+\end{figure}
+
+\subsubsection{P3: three blocks and the exact coupling penalty}
+
+P3 must choose the family and the pair at the same time. Writing a single pair
+$(a,b)$ and multiplying the family indicator $s_k\in\{0,1\}$ into the objective
+would produce trilinear terms $s_ka_ib_j$, which are not admissible in a QUBO,
+and reducing them would cost auxiliary variables and extra penalty strength.
+The encoding therefore keeps one independent block per family,
+\begin{equation}
+x=\bigl[a^{(1)},b^{(1)},a^{(2)},b^{(2)},a^{(3)},b^{(3)},s_1,s_2,s_3\bigr]^{\top}
+\in\{0,1\}^{315},\qquad 3\times(52+52)+3=315,
+\label{eq:x315}
+\end{equation}
+with the objective $\sum_{k=1}^{3}g^{(k)}(a^{(k)},b^{(k)})$ built from the three
+family surrogates, and the selection carried by the penalty alone:
+\begin{equation}
+P_{3}=\lam\Bigl[\Bigl(\sum_{k=1}^{3}s_k-1\Bigr)^{2}
++\sum_{k=1}^{3}\Bigl(\sum_{i}a_i^{(k)}-s_k\Bigr)^{2}
++\sum_{k=1}^{3}\Bigl(\sum_{j}b_j^{(k)}-s_k\Bigr)^{2}\Bigr].
+\label{eq:pen3}
+\end{equation}
+Expanding Eq.~\eqref{eq:pen3} with $a_i^2=a_i$ and $s_k^2=s_k$ gives the exact
+coefficient pattern used to fill $Q$,
+\begin{equation}
+\begin{aligned}
+P_{3}=\lam\Bigl[\,1
+&+\sum_{k}s_k
++\sum_{k}\sum_{i}a_i^{(k)}+2\sum_{k}\sum_{i<i'}a_i^{(k)}a_{i'}^{(k)}
+-2\sum_{k}\sum_{i}s_ka_i^{(k)}\\
+&+\sum_{k}\sum_{j}b_j^{(k)}+2\sum_{k}\sum_{j<j'}b_j^{(k)}b_{j'}^{(k)}
+-2\sum_{k}\sum_{j}s_kb_j^{(k)}
++2\sum_{k<k'}s_ks_{k'}\Bigr],
+\end{aligned}
+\label{eq:pen3exp}
+\end{equation}
+i.e.\ a $+\lam$ diagonal on every one-hot bit and on every selector, $+2\lam$ on
+same-block pairs, a $-2\lam$ coupling between $s_k$ and each bit of block $k$,
+and $+2\lam$ between two selectors. Because $\sum_ks_k=1$ and each block sum is
+tied to its own selector, exactly one block can be populated; an empty block
+contributes only its constant $c^{(k)}$, which is absorbed into
+$\mathrm{offset}$. No trilinear term is ever formed.
+
+The resulting $315\times315$ upper triangle has a theoretical maximum of
+$315\times316/2=49{,}770$ entries and \emph{$16{,}698$} non-zeros ($16{,}383$
+off-diagonal couplings, $33{,}081$ non-zeros in the full symmetric matrix,
+off-diagonal density $0.3313$), with $\max|Q|=8.978660$, the smallest non-zero
+coefficient $5.801\times10^{-6}$ and a dynamic range of $1.55\times10^{6}$. The
+sparsity is entirely structural---six $52\times52$ cross blocks and three
+selector rows---and no pruning is applied. Manifold consistency was verified as
+stated in assumption A3: all $2{,}704$ feasible states of P2 and a $300$-state
+audit of P3 reproduce the surrogate output to $1.8\times10^{-15}$ and
+$7.1\times10^{-15}$ respectively.
+
+One caveat is recorded here rather than hidden: the three blocks share a single
+$\lam$ (bound by the $\xO$ family). If one family needed a much larger local
+penalty because of a steeper internal energy gradient, the joint optimum could
+become infeasible. That per-block heterogeneity is not tested and is carried
+into the limitations.
+
+\subsection{Three calibers of the penalty coefficient and the sufficient bound as
+a counterexample}
+\label{sec:lambda}
+
+The value of $\lam$ decides both the legality and the quantisability of the
+energy landscape. Three calibers are defined and always reported together.
+
+\begin{enumerate}[leftmargin=1.7em,itemsep=1pt,topsep=2pt]
+\item \textbf{Critical penalty $\lamstar$}: the smallest lower bound that keeps
+the energy minimum of the feasible manifold strictly below every infeasible
+configuration, considering jointly the missing-one case, the all-zero state
+$k=0$ and the multi-one violations. P2 gives $\lamstar=1.402385$; P3, bound by
+the $\xO$ family, gives $\lamstar=2.244665$. Considering the one-sided
+violation alone would give only $0.9189$ for P2, so the joint bound is
+$1.526\times$ the one-sided one; the choice of definition changes every
+downstream bit-width threshold and must therefore be stated.
+\item \textbf{Practical penalty $\lam=2\lamstar$}: one unit of safety margin
+without inflating the coefficient range. This gives $\lam=2.804771$ for P2
+(ratio exactly $2.0$) and $4.489330$ for P3.
+\item \textbf{Matrix coefficient $\lamcoef=2\lam$}: the within-block
+off-diagonal entry of Table~\ref{tab:coef}, i.e.\ $5.609541$ for P2 (exactly
+$\max|Q|$) and $8.978660$ for P3. Every matrix statistic below states which of
+the two it refers to.
+\end{enumerate}
+
+Fig.~\ref{fig:lambda} traces the feasibility transition of P2 as
+$\lam/\lamstar$ is swept. At $\lam/\lamstar=0.93$ the energy margin (lowest
+infeasible minus lowest feasible) is negative and the global ground state
+escapes the manifold; from $1.03$ onwards the margin is positive and stays
+feasible, so $\lam=2\lamstar$ sits in a wide safe interval. The textbook
+sufficient bound $\lamub=\sum|\mathrm{coef}|$, often recommended as
+``safer'', gives $\lamub=242.108$ on the delivered P2 matrix, which is
+$86.3\times$ the practical $\lam$; for P3 the same construction gives
+$358.274$, i.e.\ $79.8\times$ its $\lam$. Writing that bound into $Q$ would push
+the dynamic range from $1.47\times10^{5}$ to the $10^{7}$ scale and destroy the
+effective resolution on any finite-bit device: $\lamub$ is not ``safer'', it is
+the standard counterexample of an unquantisable coefficient.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig04_lambda_sweep.png}
+\caption{Penalty sweep on the delivered P2 instance: feasibility indicator,
+energy margin and ground-state energy against $\lam/\lamstar$
+($\lamstar=1.402385$, practical $\lam=2\lamstar=2.804771$). The transition
+happens between $0.93$ and $1.03$; the delivered value sits at $2.0$, well
+inside the feasible region.}
+\figsource{Source: S6 (\code{q2\_solution\_v3.json}).}
+\label{fig:lambda}
+\end{figure}
+
+\subsection{A four-layer classical verification chain and the bit-flip barrier}
+\label{sec:verif}
+\label{sec:solve}
+
+So that ``surrogate accuracy'' and ``sampler efficiency'' are never confused,
+the solution is cross-checked in four independent layers.
+
+\begin{enumerate}[leftmargin=1.7em,itemsep=1pt,topsep=2pt]
+\item \textbf{Exact enumeration on the feasible manifold.} All $2{,}704$ (P2)
+and $8{,}112$ (P3) legal states are evaluated, giving the exact global minimum
+and the full candidate ranking in $0.0341\ \mathrm{s}$ and $1.1833\ \mathrm{s}$
+of wall-clock time.
+\item \textbf{Feasibility-preserving swap annealing.} The move set exchanges
+the single $1$ of a block with one of its $0$s, so that the trajectory never
+leaves the manifold~\cite{kirkpatrick1983}. With $8$ independent restarts of
+$20{,}000$ steps each, P2 hits the exact global optimum in $8$ of $8$ runs
+(\code{hit\_exact = True}, $\dg=0.0$); the timing benchmark uses $20$
+repetitions of the same schedule.
+\item \textbf{Manifold consistency assertion.} Every feasible state is checked
+against the declared surrogate output; the maximum error is of order
+$10^{-15}$, against an assertion level of $10^{-9}$.
+\item \textbf{Kaiwu SDK cross-validation.} Rebuilding the P2 upper triangle
+through the official modelling interface~\cite{kaiwu14} reproduces the in-house
+matrix to a maximum absolute difference of $\mathbf{0.0}$ over all
+$104\times104$ entries, i.e.\ bit-exact. After conversion to the Ising matrix
+$A$ the difference is $5.68\times10^{-14}$ \emph{after aligning the overall sign
+convention}, which differs between the two implementations; the sign alignment
+is applied once, at submission, and the aligned non-zero agreement is
+$\approx100\%$.
+\end{enumerate}
+
+Why a conventional single-bit-flip annealer fails on this problem is a
+structural, not a tuning, question. Over the top $200$ feasible solutions of
+P2 the median neighbouring-level spacing is only
+$\dtyp=1.442\times10^{-3}$, whereas any single flip that leaves the manifold
+(making the block count $0$ or $2$) must cross a penalty wall of order $\lam$.
+The barrier ratio is therefore
+\begin{equation}
+\frac{\lam}{\dtyp}=\frac{2.804771}{1.442\times10^{-3}}=1945.03,
+\label{eq:barrier}
+\end{equation}
+roughly two thousand times the typical improvement available in the
+neighbourhood. A bit-flip sampler is frozen as soon as it reaches any feasible
+state and, at $\lam\approx2\lamstar$, stops at the sub-optimal feasible pair
+\pair{La}{Hf} (\code{feasible\_onehot = True}, \code{hit\_exact = False}). The
+failure is a property of the single-flip neighbourhood topology, independent of
+the number of steps or of the cooling schedule.
+
+\subsection{Ising mapping, in-block gauge and the off-manifold minimum}
+\label{sec:ising}
+
+Following the Kaiwu SDK 1.4.4 convention~\cite{kaiwu14,lucas2014}, the QUBO is
+mapped to an Ising Hamiltonian with $x_i=(1+s_i)/2$, $s_i\in\{-1,+1\}$,
+\begin{equation}
+H(s)=-\sum_{1\le p<q\le n}A_{pq}s_ps_q-\sum_{p=1}^{n}h_ps_p+\mathrm{const},
+\label{eq:ising}
+\end{equation}
+and the 8-bit signed-integer limit $[-128,127]$ of the SPQC applies to $A$.
+Without preprocessing (\code{no\_gauge}) the largest entries are
+$\Amax=35.1917$ and $\hmax=70.3835$ for P2 ($112.6141$ and $225.2282$ for P3);
+scaling those into $[-128,127]$ rounds the majority of the weak objective
+couplings to zero.
+
+The usual remedy is an \emph{in-block field-centring gauge}~\cite{boixo2014}:
+with strength $\alpha_g\in[0,1]$ every local field of a block is shifted,
+$h_i\leftarrow h_i-\alpha_g\bar{h}_{\mathrm{block}}$. Let a block of $m=52$
+spins contain exactly $k$ spins at $+1$, so that $\sum_{i=1}^{m}s_i=2k-m$. The
+transformation then has two faces.
+
+\begin{itemize}[leftmargin=1.7em,itemsep=2pt,topsep=2pt]
+\item \textbf{Inside the feasible manifold ($k\equiv1$):} $\sum_is_i=2-m$ is a
+strict constant, so the shift adds the same constant energy to every feasible
+state and changes no relative order. Every test that only inspects the manifold
+is therefore blind to the transformation---this is exactly why the manifold
+audits of A3 pass while the hardware still fails.
+\item \textbf{Outside it ($k\in\{0,\dots,52\}$):} the shift is equivalent to
+adding a linear ramp $-c\,k$ to the block penalty $\lam(k-1)^2$; at
+$\alpha_g=1$ the original restoring force $L_0$ that held $k$ at $1$ is removed
+entirely. Since the in-block couplings are uniform antiferromagnetic (they come
+from $+2\lam a_ia_{i'}$), the coupling energy
+$-\sum_{i<i'}A_{ii'}s_is_{i'}$ is minimal at zero net magnetisation,
+$\sum_is_i=0$, and the block minimum moves from $k=1$ to
+\begin{equation}
+k^{*}=\frac{m}{2}-\frac{L_0}{\lam}
+\ \xrightarrow[\ \alpha_g=1,\ L_0\approx0\ ]{}\ \frac{m}{2}=\frac{52}{2}=26 .
+\label{eq:kstar}
+\end{equation}
+\end{itemize}
+
+Equation~\eqref{eq:kstar} is an analytic prediction, and \S\ref{sec:hw} tests it
+against the samples actually returned by the hardware.

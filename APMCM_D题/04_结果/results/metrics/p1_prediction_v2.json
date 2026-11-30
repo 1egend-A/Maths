@@ -1,0 +1,982 @@
+{
+ "schema": "apmcm-d/pred@2",
+ "version": "v2",
+ "created_at": "2026-11-26T17:37:06+08:00",
+ "why_v2": "P1 allows any ML model; 'it must be written as a 52x52 quadratic form' is a P2/P3 constraint. The P1 headline therefore uses HGB, and the bilinear model is kept as the encodable surrogate for P2/P3.",
+ "caliber": {
+  "fit_rows": "all 15,225 labelled rows of 02 u 03 (train 11,256 + val 3,969)",
+  "holdout": "the 3,703 rows of 04: forward pass only, never used for fitting, selection or calibration",
+  "hp_selection": "fit on train (02), score on val (03) and select the hyper-parameters there; no OOF and no look at 04",
+  "oof": "GroupKFold(5) over 02 u 03, grouped by (A,B) pair; fold-wise predictions are concatenated before the metrics are computed",
+  "descriptors": "T07_16 (12 numeric descriptors + 4 block one-hot, z-scored) plus one-hot A/B, 393 columns in total",
+  "target": "log1p(V); the inverse is expm1 (monotone, so the ranking is unchanged)"
+ },
+ "families": {
+  "FNO": {
+   "n_labeled": 2175,
+   "n_train": 1608,
+   "n_val": 567,
+   "n_total": 2704,
+   "hp_selected": {
+    "max_iter": 250,
+    "learning_rate": 0.08,
+    "max_leaf_nodes": 15,
+    "min_samples_leaf": 20,
+    "l2_regularization": 1.0
+   },
+   "hp_trials": [
+    {
+     "hp": {
+      "max_iter": 250,
+      "learning_rate": 0.08,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 20,
+      "l2_regularization": 1.0
+     },
+     "val": {
+      "rho": 0.9639822971331458,
+      "rmse": 2.882511638426572,
+      "topk_hit": 0.7083333333333334,
+      "recall_at_50_Vlt1": 1.0
+     }
+    },
+    {
+     "hp": {
+      "max_iter": 150,
+      "learning_rate": 0.08,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 20,
+      "l2_regularization": 1.0
+     },
+     "val": {
+      "rho": 0.9620386894064293,
+      "rmse": 2.917198277720237,
+      "topk_hit": 0.6666666666666666,
+      "recall_at_50_Vlt1": 1.0
+     }
+    },
+    {
+     "hp": {
+      "max_iter": 400,
+      "learning_rate": 0.06,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 15,
+      "l2_regularization": 2.0
+     },
+     "val": {
+      "rho": 0.9607886818358127,
+      "rmse": 3.1046881417542638,
+      "topk_hit": 0.6666666666666666,
+      "recall_at_50_Vlt1": 1.0
+     }
+    },
+    {
+     "hp": {
+      "max_iter": 250,
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 7,
+      "min_samples_leaf": 40,
+      "l2_regularization": 5.0
+     },
+     "val": {
+      "rho": 0.9522762145441686,
+      "rmse": 3.127603430233544,
+      "topk_hit": 0.6666666666666666,
+      "recall_at_50_Vlt1": 1.0
+     }
+    }
+   ],
+   "val_bilinear": {
+    "rho": 0.9279248320705544,
+    "rmse": 3.777804644542141,
+    "topk_hit": 0.625,
+    "recall_at_50_Vlt1": 1.0
+   },
+   "oof_hgb": {
+    "rho": 0.9596228977521414,
+    "rmse": 3.310561217139014,
+    "rmse_log": 0.17537577668925208,
+    "topk_hit": 0.625,
+    "n_near_pos": 13,
+    "recall_at_50_Vlt1": 1.0,
+    "n_Vlt5": 29,
+    "tail_rho_Vlt5": 0.5596748410477868,
+    "n_Vlt2": 17,
+    "tail_rho_Vlt2": 0.07725323340452715
+   },
+   "oof_bilinear": {
+    "rho": 0.9318366786523635,
+    "rmse": 4.029281662332043,
+    "rmse_log": 0.2347706711201586,
+    "topk_hit": 0.4166666666666667,
+    "n_near_pos": 13,
+    "recall_at_50_Vlt1": 0.9230769230769231,
+    "n_Vlt5": 29,
+    "tail_rho_Vlt5": 0.5904668107357152,
+    "n_Vlt2": 17,
+    "tail_rho_Vlt2": 0.1851625118108508
+   },
+   "v_hat_min_all": 0.20201050109280982,
+   "calib_diagnostic": {
+    "iso_min": 0.652,
+    "n_ties_at_min": 4,
+    "status": "diagnostic only: the sparse tail creates ties in the isotonic fit and breaks the ranking, so this is not used for delivery"
+   }
+  },
+  "FO2": {
+   "n_labeled": 2175,
+   "n_train": 1608,
+   "n_val": 567,
+   "n_total": 2704,
+   "hp_selected": {
+    "max_iter": 400,
+    "learning_rate": 0.06,
+    "max_leaf_nodes": 31,
+    "min_samples_leaf": 15,
+    "l2_regularization": 2.0
+   },
+   "hp_trials": [
+    {
+     "hp": {
+      "max_iter": 250,
+      "learning_rate": 0.08,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 20,
+      "l2_regularization": 1.0
+     },
+     "val": {
+      "rho": 0.9221805772470182,
+      "rmse": 4.303868959218756,
+      "topk_hit": 0.5416666666666666,
+      "recall_at_50_Vlt1": 1.0
+     }
+    },
+    {
+     "hp": {
+      "max_iter": 150,
+      "learning_rate": 0.08,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 20,
+      "l2_regularization": 1.0
+     },
+     "val": {
+      "rho": 0.9211589389760892,
+      "rmse": 4.304365785437869,
+      "topk_hit": 0.5416666666666666,
+      "recall_at_50_Vlt1": 1.0
+     }
+    },
+    {
+     "hp": {
+      "max_iter": 400,
+      "learning_rate": 0.06,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 15,
+      "l2_regularization": 2.0
+     },
+     "val": {
+      "rho": 0.9246336545644762,
+      "rmse": 4.272529712533821,
+      "topk_hit": 0.5833333333333334,
+      "recall_at_50_Vlt1": 1.0
+     }
+    },
+    {
+     "hp": {
+      "max_iter": 250,
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 7,
+      "min_samples_leaf": 40,
+      "l2_regularization": 5.0
+     },
+     "val": {
+      "rho": 0.9097523894841368,
+      "rmse": 4.576056032084084,
+      "topk_hit": 0.4583333333333333,
+      "recall_at_50_Vlt1": 1.0
+     }
+    }
+   ],
+   "val_bilinear": {
+    "rho": 0.8767814319498985,
+    "rmse": 5.444639280050759,
+    "topk_hit": 0.3333333333333333,
+    "recall_at_50_Vlt1": 0.75
+   },
+   "oof_hgb": {
+    "rho": 0.9363312062901669,
+    "rmse": 3.672303956376089,
+    "rmse_log": 0.2663607340744095,
+    "topk_hit": 0.5833333333333334,
+    "n_near_pos": 19,
+    "recall_at_50_Vlt1": 0.8421052631578947,
+    "n_Vlt5": 59,
+    "tail_rho_Vlt5": 0.5356323532963538,
+    "n_Vlt2": 30,
+    "tail_rho_Vlt2": 0.5402338065194678
+   },
+   "oof_bilinear": {
+    "rho": 0.8839819093631995,
+    "rmse": 5.188375954943405,
+    "rmse_log": 0.33939711454769134,
+    "topk_hit": 0.16666666666666666,
+    "n_near_pos": 19,
+    "recall_at_50_Vlt1": 0.3157894736842105,
+    "n_Vlt5": 59,
+    "tail_rho_Vlt5": 0.4827062188670818,
+    "n_Vlt2": 30,
+    "tail_rho_Vlt2": 0.4178075215644998
+   },
+   "v_hat_min_all": 0.08372520496284623,
+   "calib_diagnostic": {
+    "iso_min": 1.1066666666666667,
+    "n_ties_at_min": 3,
+    "status": "diagnostic only: the sparse tail creates ties in the isotonic fit and breaks the ranking, so this is not used for delivery"
+   }
+  },
+  "N2O": {
+   "n_labeled": 2175,
+   "n_train": 1608,
+   "n_val": 567,
+   "n_total": 2704,
+   "hp_selected": {
+    "max_iter": 250,
+    "learning_rate": 0.08,
+    "max_leaf_nodes": 15,
+    "min_samples_leaf": 20,
+    "l2_regularization": 1.0
+   },
+   "hp_trials": [
+    {
+     "hp": {
+      "max_iter": 250,
+      "learning_rate": 0.08,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 20,
+      "l2_regularization": 1.0
+     },
+     "val": {
+      "rho": 0.9264130914797668,
+      "rmse": 5.612261434638917,
+      "topk_hit": 0.4166666666666667,
+      "recall_at_50_Vlt1": 1.0
+     }
+    },
+    {
+     "hp": {
+      "max_iter": 150,
+      "learning_rate": 0.08,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 20,
+      "l2_regularization": 1.0
+     },
+     "val": {
+      "rho": 0.9258858473715216,
+      "rmse": 5.635931495453161,
+      "topk_hit": 0.4166666666666667,
+      "recall_at_50_Vlt1": 1.0
+     }
+    },
+    {
+     "hp": {
+      "max_iter": 400,
+      "learning_rate": 0.06,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 15,
+      "l2_regularization": 2.0
+     },
+     "val": {
+      "rho": 0.9249770770765692,
+      "rmse": 5.50920076804395,
+      "topk_hit": 0.4166666666666667,
+      "recall_at_50_Vlt1": 1.0
+     }
+    },
+    {
+     "hp": {
+      "max_iter": 250,
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 7,
+      "min_samples_leaf": 40,
+      "l2_regularization": 5.0
+     },
+     "val": {
+      "rho": 0.9212126700070544,
+      "rmse": 5.888331620868515,
+      "topk_hit": 0.4166666666666667,
+      "recall_at_50_Vlt1": 1.0
+     }
+    }
+   ],
+   "val_bilinear": {
+    "rho": 0.9048626715565622,
+    "rmse": 6.110733281821612,
+    "topk_hit": 0.4166666666666667,
+    "recall_at_50_Vlt1": 1.0
+   },
+   "oof_hgb": {
+    "rho": 0.9289489336105726,
+    "rmse": 6.029896409633762,
+    "rmse_log": 0.2043284444957137,
+    "topk_hit": 0.6666666666666666,
+    "n_near_pos": 10,
+    "recall_at_50_Vlt1": 1.0,
+    "n_Vlt5": 20,
+    "tail_rho_Vlt5": 0.6917293233082705,
+    "n_Vlt2": 14,
+    "tail_rho_Vlt2": 0.48571428571428577
+   },
+   "oof_bilinear": {
+    "rho": 0.9136902264959306,
+    "rmse": 6.032562633242742,
+    "rmse_log": 0.24407066682199705,
+    "topk_hit": 0.25,
+    "n_near_pos": 10,
+    "recall_at_50_Vlt1": 0.7,
+    "n_Vlt5": 20,
+    "tail_rho_Vlt5": 0.7684210526315788,
+    "n_Vlt2": 14,
+    "tail_rho_Vlt2": 0.6879120879120879
+   },
+   "v_hat_min_all": 0.40580281261803025,
+   "calib_diagnostic": {
+    "iso_min": 0.238456,
+    "n_ties_at_min": 2,
+    "status": "diagnostic only: the sparse tail creates ties in the isotonic fit and breaks the ranking, so this is not used for delivery"
+   }
+  },
+  "N3": {
+   "n_labeled": 2175,
+   "n_train": 1608,
+   "n_val": 567,
+   "n_total": 2704,
+   "hp_selected": {
+    "max_iter": 400,
+    "learning_rate": 0.06,
+    "max_leaf_nodes": 31,
+    "min_samples_leaf": 15,
+    "l2_regularization": 2.0
+   },
+   "hp_trials": [
+    {
+     "hp": {
+      "max_iter": 250,
+      "learning_rate": 0.08,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 20,
+      "l2_regularization": 1.0
+     },
+     "val": {
+      "rho": 0.9562132457854016,
+      "rmse": 6.271183426920382,
+      "topk_hit": 0.8333333333333334,
+      "recall_at_50_Vlt1": NaN
+     }
+    },
+    {
+     "hp": {
+      "max_iter": 150,
+      "learning_rate": 0.08,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 20,
+      "l2_regularization": 1.0
+     },
+     "val": {
+      "rho": 0.9557489365463636,
+      "rmse": 6.29393780690681,
+      "topk_hit": 0.8333333333333334,
+      "recall_at_50_Vlt1": NaN
+     }
+    },
+    {
+     "hp": {
+      "max_iter": 400,
+      "learning_rate": 0.06,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 15,
+      "l2_regularization": 2.0
+     },
+     "val": {
+      "rho": 0.9566427631014518,
+      "rmse": 6.138094027902822,
+      "topk_hit": 0.8333333333333334,
+      "recall_at_50_Vlt1": NaN
+     }
+    },
+    {
+     "hp": {
+      "max_iter": 250,
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 7,
+      "min_samples_leaf": 40,
+      "l2_regularization": 5.0
+     },
+     "val": {
+      "rho": 0.945653354049176,
+      "rmse": 6.551577824856368,
+      "topk_hit": 0.7916666666666666,
+      "recall_at_50_Vlt1": NaN
+     }
+    }
+   ],
+   "val_bilinear": {
+    "rho": 0.9470341358631845,
+    "rmse": 6.684587723731528,
+    "topk_hit": 0.8333333333333334,
+    "recall_at_50_Vlt1": NaN
+   },
+   "oof_hgb": {
+    "rho": 0.9404823785634822,
+    "rmse": 6.671249084979193,
+    "rmse_log": 0.15273071243073033,
+    "topk_hit": 0.6666666666666666,
+    "n_near_pos": 0,
+    "recall_at_50_Vlt1": NaN,
+    "n_Vlt5": 0,
+    "tail_rho_Vlt5": NaN,
+    "n_Vlt2": 0,
+    "tail_rho_Vlt2": NaN
+   },
+   "oof_bilinear": {
+    "rho": 0.9291636931882864,
+    "rmse": 6.635201001967114,
+    "rmse_log": 0.1595275563218173,
+    "topk_hit": 0.5833333333333334,
+    "n_near_pos": 0,
+    "recall_at_50_Vlt1": NaN,
+    "n_Vlt5": 0,
+    "tail_rho_Vlt5": NaN,
+    "n_Vlt2": 0,
+    "tail_rho_Vlt2": NaN
+   },
+   "v_hat_min_all": 7.596077591780027,
+   "calib_diagnostic": {
+    "iso_min": 11.4130856,
+    "n_ties_at_min": 5,
+    "status": "diagnostic only: the sparse tail creates ties in the isotonic fit and breaks the ranking, so this is not used for delivery"
+   }
+  },
+  "NO2": {
+   "n_labeled": 2175,
+   "n_train": 1608,
+   "n_val": 567,
+   "n_total": 2704,
+   "hp_selected": {
+    "max_iter": 150,
+    "learning_rate": 0.08,
+    "max_leaf_nodes": 15,
+    "min_samples_leaf": 20,
+    "l2_regularization": 1.0
+   },
+   "hp_trials": [
+    {
+     "hp": {
+      "max_iter": 250,
+      "learning_rate": 0.08,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 20,
+      "l2_regularization": 1.0
+     },
+     "val": {
+      "rho": 0.9051600800431505,
+      "rmse": 4.251369714746395,
+      "topk_hit": 0.5833333333333334,
+      "recall_at_50_Vlt1": 1.0
+     }
+    },
+    {
+     "hp": {
+      "max_iter": 150,
+      "learning_rate": 0.08,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 20,
+      "l2_regularization": 1.0
+     },
+     "val": {
+      "rho": 0.905208992813643,
+      "rmse": 4.30896902645177,
+      "topk_hit": 0.5833333333333334,
+      "recall_at_50_Vlt1": 1.0
+     }
+    },
+    {
+     "hp": {
+      "max_iter": 400,
+      "learning_rate": 0.06,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 15,
+      "l2_regularization": 2.0
+     },
+     "val": {
+      "rho": 0.897227389808516,
+      "rmse": 4.400591096341769,
+      "topk_hit": 0.5416666666666666,
+      "recall_at_50_Vlt1": 1.0
+     }
+    },
+    {
+     "hp": {
+      "max_iter": 250,
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 7,
+      "min_samples_leaf": 40,
+      "l2_regularization": 5.0
+     },
+     "val": {
+      "rho": 0.9016759832437902,
+      "rmse": 4.456884457089764,
+      "topk_hit": 0.5833333333333334,
+      "recall_at_50_Vlt1": 1.0
+     }
+    }
+   ],
+   "val_bilinear": {
+    "rho": 0.8643810490466077,
+    "rmse": 5.103090524341773,
+    "topk_hit": 0.5,
+    "recall_at_50_Vlt1": 0.75
+   },
+   "oof_hgb": {
+    "rho": 0.9131325830391909,
+    "rmse": 4.162783909166808,
+    "rmse_log": 0.23996184978199123,
+    "topk_hit": 0.5833333333333334,
+    "n_near_pos": 14,
+    "recall_at_50_Vlt1": 0.6428571428571429,
+    "n_Vlt5": 40,
+    "tail_rho_Vlt5": 0.426078799249531,
+    "n_Vlt2": 24,
+    "tail_rho_Vlt2": 0.06956521739130435
+   },
+   "oof_bilinear": {
+    "rho": 0.8810784622800498,
+    "rmse": 4.7699308213679945,
+    "rmse_log": 0.28274677829949324,
+    "topk_hit": 0.3333333333333333,
+    "n_near_pos": 14,
+    "recall_at_50_Vlt1": 0.5,
+    "n_Vlt5": 40,
+    "tail_rho_Vlt5": 0.501125703564728,
+    "n_Vlt2": 24,
+    "tail_rho_Vlt2": 0.09913043478260869
+   },
+   "v_hat_min_all": 0.523289375239772,
+   "calib_diagnostic": {
+    "iso_min": 0.2084,
+    "n_ties_at_min": 1,
+    "status": "diagnostic only: the sparse tail creates ties in the isotonic fit and breaks the ranking, so this is not used for delivery"
+   }
+  },
+  "O2S": {
+   "n_labeled": 2175,
+   "n_train": 1608,
+   "n_val": 567,
+   "n_total": 2704,
+   "hp_selected": {
+    "max_iter": 250,
+    "learning_rate": 0.08,
+    "max_leaf_nodes": 15,
+    "min_samples_leaf": 20,
+    "l2_regularization": 1.0
+   },
+   "hp_trials": [
+    {
+     "hp": {
+      "max_iter": 250,
+      "learning_rate": 0.08,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 20,
+      "l2_regularization": 1.0
+     },
+     "val": {
+      "rho": 0.9147417315980171,
+      "rmse": 3.2224574227004426,
+      "topk_hit": 0.6666666666666666,
+      "recall_at_50_Vlt1": 1.0
+     }
+    },
+    {
+     "hp": {
+      "max_iter": 150,
+      "learning_rate": 0.08,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 20,
+      "l2_regularization": 1.0
+     },
+     "val": {
+      "rho": 0.9124965498145748,
+      "rmse": 3.311261738145701,
+      "topk_hit": 0.625,
+      "recall_at_50_Vlt1": 1.0
+     }
+    },
+    {
+     "hp": {
+      "max_iter": 400,
+      "learning_rate": 0.06,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 15,
+      "l2_regularization": 2.0
+     },
+     "val": {
+      "rho": 0.9094783421671223,
+      "rmse": 3.3462698008768217,
+      "topk_hit": 0.625,
+      "recall_at_50_Vlt1": 1.0
+     }
+    },
+    {
+     "hp": {
+      "max_iter": 250,
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 7,
+      "min_samples_leaf": 40,
+      "l2_regularization": 5.0
+     },
+     "val": {
+      "rho": 0.9029870973474613,
+      "rmse": 3.4871210688557737,
+      "topk_hit": 0.5,
+      "recall_at_50_Vlt1": 1.0
+     }
+    }
+   ],
+   "val_bilinear": {
+    "rho": 0.8381672410927478,
+    "rmse": 4.435512205234008,
+    "topk_hit": 0.375,
+    "recall_at_50_Vlt1": 0.875
+   },
+   "oof_hgb": {
+    "rho": 0.9066942957153251,
+    "rmse": 3.2071079715619035,
+    "rmse_log": 0.2278212354077804,
+    "topk_hit": 0.7083333333333334,
+    "n_near_pos": 26,
+    "recall_at_50_Vlt1": 0.8846153846153846,
+    "n_Vlt5": 65,
+    "tail_rho_Vlt5": 0.7050351857776962,
+    "n_Vlt2": 38,
+    "tail_rho_Vlt2": 0.36532779686622363
+   },
+   "oof_bilinear": {
+    "rho": 0.8368837591124868,
+    "rmse": 4.392418819648494,
+    "rmse_log": 0.3233101004547663,
+    "topk_hit": 0.2916666666666667,
+    "n_near_pos": 26,
+    "recall_at_50_Vlt1": 0.5384615384615384,
+    "n_Vlt5": 65,
+    "tail_rho_Vlt5": 0.5609947992595846,
+    "n_Vlt2": 38,
+    "tail_rho_Vlt2": 0.3336981583718142
+   },
+   "v_hat_min_all": 0.18519850677881058,
+   "calib_diagnostic": {
+    "iso_min": 0.20306666666666665,
+    "n_ties_at_min": 3,
+    "status": "diagnostic only: the sparse tail creates ties in the isotonic fit and breaks the ranking, so this is not used for delivery"
+   }
+  },
+  "O3": {
+   "n_labeled": 2175,
+   "n_train": 1608,
+   "n_val": 567,
+   "n_total": 2704,
+   "hp_selected": {
+    "max_iter": 400,
+    "learning_rate": 0.06,
+    "max_leaf_nodes": 31,
+    "min_samples_leaf": 15,
+    "l2_regularization": 2.0
+   },
+   "hp_trials": [
+    {
+     "hp": {
+      "max_iter": 250,
+      "learning_rate": 0.08,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 20,
+      "l2_regularization": 1.0
+     },
+     "val": {
+      "rho": 0.862325527719751,
+      "rmse": 4.526617618997809,
+      "topk_hit": 0.5,
+      "recall_at_50_Vlt1": 0.6666666666666666
+     }
+    },
+    {
+     "hp": {
+      "max_iter": 150,
+      "learning_rate": 0.08,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 20,
+      "l2_regularization": 1.0
+     },
+     "val": {
+      "rho": 0.8609285184295503,
+      "rmse": 4.5661571814027,
+      "topk_hit": 0.4583333333333333,
+      "recall_at_50_Vlt1": 0.6666666666666666
+     }
+    },
+    {
+     "hp": {
+      "max_iter": 400,
+      "learning_rate": 0.06,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 15,
+      "l2_regularization": 2.0
+     },
+     "val": {
+      "rho": 0.8623359949209733,
+      "rmse": 4.459439378258636,
+      "topk_hit": 0.5,
+      "recall_at_50_Vlt1": 0.6666666666666666
+     }
+    },
+    {
+     "hp": {
+      "max_iter": 250,
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 7,
+      "min_samples_leaf": 40,
+      "l2_regularization": 5.0
+     },
+     "val": {
+      "rho": 0.8325656617736578,
+      "rmse": 4.950279611709155,
+      "topk_hit": 0.4166666666666667,
+      "recall_at_50_Vlt1": 0.6666666666666666
+     }
+    }
+   ],
+   "val_bilinear": {
+    "rho": 0.7745960302184823,
+    "rmse": 5.890061463737325,
+    "topk_hit": 0.2916666666666667,
+    "recall_at_50_Vlt1": 1.0
+   },
+   "oof_hgb": {
+    "rho": 0.889383761958954,
+    "rmse": 4.401539833275116,
+    "rmse_log": 0.3100689613024998,
+    "topk_hit": 0.2916666666666667,
+    "n_near_pos": 28,
+    "recall_at_50_Vlt1": 0.42857142857142855,
+    "n_Vlt5": 79,
+    "tail_rho_Vlt5": 0.2815898538052158,
+    "n_Vlt2": 46,
+    "tail_rho_Vlt2": 0.022141359361217788
+   },
+   "oof_bilinear": {
+    "rho": 0.812123283745456,
+    "rmse": 5.83089767751072,
+    "rmse_log": 0.39250139639428955,
+    "topk_hit": 0.125,
+    "n_near_pos": 28,
+    "recall_at_50_Vlt1": 0.10714285714285714,
+    "n_Vlt5": 79,
+    "tail_rho_Vlt5": 0.0653127795772115,
+    "n_Vlt2": 46,
+    "tail_rho_Vlt2": 0.0061675095713698575
+   },
+   "v_hat_min_all": 0.1005534953127437,
+   "calib_diagnostic": {
+    "iso_min": 0.20424399999999998,
+    "n_ties_at_min": 2,
+    "status": "diagnostic only: the sparse tail creates ties in the isotonic fit and breaks the ranking, so this is not used for delivery"
+   }
+  }
+ },
+ "holdout_rows": 3703,
+ "summary_oof": {
+  "hgb": {
+   "median": {
+    "rho": 0.9289489336105726,
+    "rmse": 4.162783909166808,
+    "topk_hit": 0.625,
+    "recall_at_50_Vlt1": 0.8633603238866396
+   },
+   "mean": {
+    "rho": 0.924942293847119,
+    "rmse": 4.493634626018841,
+    "topk_hit": 0.5892857142857143,
+    "recall_at_50_Vlt1": 0.7996915365336418
+   },
+   "min_rho": 0.889383761958954,
+   "max_rho": 0.9596228977521414
+  },
+  "bilinear": {
+   "median": {
+    "rho": 0.8839819093631995,
+    "rmse": 5.188375954943405,
+    "topk_hit": 0.2916666666666667,
+    "recall_at_50_Vlt1": 0.5192307692307692
+   },
+   "mean": {
+    "rho": 0.8841082875482532,
+    "rmse": 5.2683812244303585,
+    "topk_hit": 0.3095238095238095,
+    "recall_at_50_Vlt1": 0.5140784653942548
+   },
+   "min_rho": 0.812123283745456,
+   "max_rho": 0.9318366786523635
+  }
+ },
+ "holdout": {
+  "n": 3703,
+  "v_hat_min": 0.8414835571472199,
+  "v_hat_q01": 4.037114781487756,
+  "v_hat_median": 21.622260652294223,
+  "top20": [
+   {
+    "id": 7425,
+    "A": "Sn",
+    "B": "Ga",
+    "X": "FO2",
+    "v_hat": 0.8414835571472199
+   },
+   {
+    "id": 4303,
+    "A": "Y",
+    "B": "Ga",
+    "X": "O2S",
+    "v_hat": 0.9347196778192619
+   },
+   {
+    "id": 6897,
+    "A": "Na",
+    "B": "Ta",
+    "X": "O2S",
+    "v_hat": 1.1828809868248156
+   },
+   {
+    "id": 15567,
+    "A": "Y",
+    "B": "Ti",
+    "X": "NO2",
+    "v_hat": 1.1862096920524117
+   },
+   {
+    "id": 13153,
+    "A": "La",
+    "B": "Ti",
+    "X": "NO2",
+    "v_hat": 1.3481447179099706
+   },
+   {
+    "id": 1249,
+    "A": "K",
+    "B": "Ta",
+    "X": "O2S",
+    "v_hat": 1.3885174029450083
+   },
+   {
+    "id": 12195,
+    "A": "Sc",
+    "B": "Hf",
+    "X": "NO2",
+    "v_hat": 1.4072670099204978
+   },
+   {
+    "id": 12234,
+    "A": "Mg",
+    "B": "In",
+    "X": "FO2",
+    "v_hat": 1.431910699230452
+   },
+   {
+    "id": 5619,
+    "A": "Sn",
+    "B": "Zr",
+    "X": "O2S",
+    "v_hat": 1.4861777103962597
+   },
+   {
+    "id": 2791,
+    "A": "Hf",
+    "B": "Zr",
+    "X": "N2O",
+    "v_hat": 1.5037803191453651
+   },
+   {
+    "id": 3171,
+    "A": "Sn",
+    "B": "Sn",
+    "X": "O3",
+    "v_hat": 1.5825803669456735
+   },
+   {
+    "id": 8036,
+    "A": "Hf",
+    "B": "Ti",
+    "X": "N2O",
+    "v_hat": 1.701326067499037
+   },
+   {
+    "id": 3761,
+    "A": "Y",
+    "B": "Ga",
+    "X": "FNO",
+    "v_hat": 1.704357097971735
+   },
+   {
+    "id": 11958,
+    "A": "In",
+    "B": "Hf",
+    "X": "FO2",
+    "v_hat": 1.7245200424409344
+   },
+   {
+    "id": 1931,
+    "A": "Sn",
+    "B": "In",
+    "X": "FO2",
+    "v_hat": 1.7733460792191797
+   },
+   {
+    "id": 7985,
+    "A": "Be",
+    "B": "Ti",
+    "X": "O2S",
+    "v_hat": 1.8100568799888146
+   },
+   {
+    "id": 15800,
+    "A": "Y",
+    "B": "Ta",
+    "X": "N2O",
+    "v_hat": 1.9977088991824052
+   },
+   {
+    "id": 1852,
+    "A": "K",
+    "B": "Ta",
+    "X": "FNO",
+    "v_hat": 2.025018435625955
+   },
+   {
+    "id": 7849,
+    "A": "Y",
+    "B": "Nb",
+    "X": "N2O",
+    "v_hat": 2.0580512765638983
+   },
+   {
+    "id": 10282,
+    "A": "La",
+    "B": "Y",
+    "X": "O2S",
+    "v_hat": 2.0585426199796055
+   }
+  ]
+ },
+ "elapsed_s": 378.8,
+ "outputs": {
+  "full_grid": "state/team/predictions/hgb_surrogate@v2.parquet",
+  "holdout_parquet": "state/team/predictions/p1_holdout@v2.parquet",
+  "holdout_csv": "state/team/predictions/p1_holdout@v2.csv"
+ }
+}

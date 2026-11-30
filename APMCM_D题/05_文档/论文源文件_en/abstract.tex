@@ -1,0 +1,33 @@
+In high-throughput discovery of photovoltaic and optoelectronic materials the
+serial ``propose--compute--wait'' pipeline is inefficient over an extremely
+sparse combinatorial space. For cubic perovskites $\mathrm{ABX_3}$ the $A$ and
+$B$ sites independently take $52$ metal elements and the $X$ site one of $7$
+anion groups, giving $52\times52\times7=18{,}928$ gap-free computational
+candidates. Under the five-term squared-hinge violation $V$ only $19$ cells
+satisfy $V=0$ (a positive rate of $0.1004\%$) and only $15$ satisfy the strict
+four-condition test; all $19$ lie in the unlabelled holdout, so the $15{,}225$
+measured rows contain no positive at all. Facing these zero supervised
+positives together with an 8-bit coefficient budget on a special-purpose
+quantum computer (SPQC), we build a decoupled two-surrogate framework with
+canonical QUBO formalisation, bit-width diagnostics and item-by-item cost
+accounting.
+
+Where only ranking is needed a non-encodable histogram gradient-boosting
+surrogate is used (median out-of-fold Spearman $\rho=0.9289$, or $0.9165$ when
+hyper-parameters are selected on file~\code{02} alone); where a QUBO is
+required, a rank-16 structured bilinear surrogate with $393$ rather than
+$2{,}809$ parameters per family is embedded exactly into upper-triangular QUBO
+matrices ($104$ and $315$ variables, manifold-energy error below
+$10^{-14}$). With $\lam=2\lamstar$ ($\lamstar=1.402385$ and $2.244665$) we show
+that the textbook sufficient bound $\lamub=242.108$, i.e.\ $86.3\times$ the
+practical value, is unquantisable on finite-bit hardware.
+
+P2 returns \pair{La}{Si} ($\VQ=5.146092$), yet its pair-level bootstrap
+inclusion frequency is only $0.242$ and dropping its $7$ rows moves the argmin
+to \pair{La}{Zr}, so a $3$-of-$8$ candidate set is delivered instead of a single
+optimum. P3 selects $\xO/\pair{Ca}{Te}$, which ranks $52$nd of $2{,}175$ inside
+its own family against a true $V=2.3798$: family selection is physically
+unidentifiable. On Qboson hardware $0$ of $14$ returned samples were feasible;
+the mechanism is derived analytically and confirmed empirically ($24$--$28$
+ones per block, mean $25.8$) as gauge-induced half-filling at $k^{*}=26$, not
+quantisation noise.

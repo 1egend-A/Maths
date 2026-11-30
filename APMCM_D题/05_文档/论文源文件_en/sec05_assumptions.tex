@@ -1,0 +1,55 @@
+\section{Model Assumptions}
+\label{sec:assumptions}
+
+Six assumptions make the derivations exact and, more importantly, bound where
+they stop being valid. Each is stated together with the test that was actually
+run; Table~\ref{tab:assumptions} collects the results.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Model assumptions and the corresponding verification protocols.}
+\label{tab:assumptions}
+\begin{tabular}{@{}cC{6.0cm}C{6.4cm}@{}}
+\toprule
+\rowcolor{canonBg}
+ID & Assumption & Justification and measured verification \\
+\midrule
+\textbf{A1} & \emph{Determinism and additivity of $V$:} the violation degree of
+any $(A,B,X)$ configuration is uniquely determined by the sum of the five
+squared hinges, and storage truncation is negligible. & Recomputing $V$ on the
+$11{,}256$ training rows gives a maximum absolute deviation of
+$1.019\times10^{-5}<10^{-4}$. The residual is the six-decimal rounding of the
+csv, not a formula error. \\
+\textbf{A2} & \emph{Pair-level independent sampling:} distinct $(A,B)$ pairs
+are the sampling units, and grouping by pair removes the direct leakage of a
+pair across its $X$ families~\cite{roberts2017}. & The three tiers split into
+$1{,}608/567/529$ pairs with zero overlap in pair or \code{id}. The assumption
+does not remove the similarity between elements of the same periodic group,
+which is acknowledged as a limit. \\
+\textbf{A3} & \emph{Manifold energy equivalence:} on the feasible manifold, the
+QUBO quadratic form equals $g=\ln(1+\VQ)$ point by point. & P2: all $2{,}704$
+feasible states checked, maximum absolute deviation $1.8\times10^{-15}$; P3: a
+$300$-state audit gives $7.1\times10^{-15}$. Both are far below the $10^{-9}$
+assertion level. \\
+\textbf{A4} & \emph{Median approximation for missing descriptors:} the missing
+descriptor values of $\{\mathrm{Cd,Hg,Mg,Mn,Zn}\}$ can be replaced by group
+medians; in the v3 caliber, group~12 ($\mathrm{Cd/Hg/Zn}$) takes $0.666$,
+$\mathrm{Mg}$ takes $0.036275$ and $\mathrm{Mn}$ takes $0.15$. & Three
+imputation strategies (current values, family median, global median) give the
+same argmin $\pair{La}{Si}$ under v3 ($\mathrm{pen}_\theta=10$), a
+$\VQ$ range of only $0.027840$ and a $10/10/10$ top-10 agreement. Counter-check:
+the conclusion would be untrustworthy if the optimum contained a group-12
+element; \pair{La}{Si} does not. \\
+\textbf{A5} & \emph{Order preservation under the log link:} fitting and
+minimising $g=\ln(1+V)$ does not move the minimiser of $\hat{V}$ on the
+original scale. & $\exp(g)-1$ is strictly increasing on
+$\mathbb{R}_{\ge0}$, so the map is exactly order-preserving; the proof is in
+\S\ref{sec:bilinear}. \\
+\textbf{A6} & \emph{Holdout exchangeability:} the $19$ positives of the
+unlabelled holdout follow the same composition--property law as
+\code{02}$\cup$\code{03}. & \textbf{Not testable}: \code{04} carries neither
+physical quantities nor labels. It is listed as the primary limitation, and no
+holdout accuracy or hit rate is ever claimed. \\
+\bottomrule
+\end{tabular}\par
+\end{table}

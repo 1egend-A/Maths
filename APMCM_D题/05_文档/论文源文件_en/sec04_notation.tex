@@ -1,0 +1,91 @@
+\section{Notation}
+\label{sec:notation}
+
+To keep the two arms from being confused, $\VP$ and $\VQ$ are distinguished by
+subscript from their first appearance, and no symbol is ever used without one.
+Table~\ref{tab:notation} lists the symbols, their meaning, their domain and the
+place of first use.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Notation.}
+\label{tab:notation}
+\begin{tabular}{@{}cC{5.35cm}C{4.2cm}c@{}}
+\toprule
+\rowcolor{canonBg}
+Symbol & Meaning & Domain & First use \\
+\midrule
+$V$ & True violation degree, the sum of the five squared hinge terms of
+Eq.~\eqref{eq:V} & $\mathbb{R}_{\ge0}$ & \S\ref{sec:problem} \\
+$z_A,z_B$ & Standardised $16$-dimensional elemental descriptor vectors of the
+$A$ and $B$ sites & $\mathbb{R}^{16}$ & \S\ref{sec:dual} \\
+$\VP$ & P1 surrogate (histogram gradient boosting); cannot be encoded as a QUBO
+& $\mathbb{R}_{\ge0}$ & \S\ref{sec:dual} \\
+$\VQ$ & Encodable structured low-rank bilinear surrogate used by P2/P3 &
+$\mathbb{R}_{\ge0}$ & \S\ref{sec:dual} \\
+$a,b$ & One-hot selection vectors of the $A$- and $B$-site elements &
+$\{0,1\}^{52}$, $\sum_i a_i=\sum_j b_j=1$ & \S\ref{sec:tasks} \\
+$x$ & Anion family index, $7$ classes in the grid and one of $3$ in P3 &
+$\{\xO,\xNO,\xFO,\dots\}$ & \S\ref{sec:tasks} \\
+$W,u,v,c$ & Bilinear interaction matrix and the linear and bias parameters of
+$\VQ$ & $W\in\mathbb{R}^{52\times52}$, $u,v\in\mathbb{R}^{52}$, $c\in\mathbb{R}$
+& \S\ref{sec:bilinear} \\
+$Z,\Theta,r$ & Descriptor matrix and interaction kernel of the factorised form
+$W^{({x})}=Z\Theta^{({x})}Z^{\top}$; $r$ is the rank kept in $\Theta$ &
+$Z\in\mathbb{R}^{52\times16}$, $\Theta\in\mathbb{R}^{16\times16}$,
+$r\in\{4,8,16\}$ & \S\ref{sec:bilinear} \\
+$g$ & Log-transformed objective actually minimised,
+$g=\ln(1+\VQ)$ & $\mathbb{R}_{\ge0}$ & \S\ref{sec:bilinear} \\
+$Q,n$ & Canonical upper-triangular QUBO matrix and the number of binary
+variables ($104$ for P2, $315$ for P3) & $Q\in\mathbb{R}^{n\times n}$,
+$n\in\mathbb{Z}_{>0}$ & \S\ref{sec:qubo} \\
+$\lamstar$ & Critical penalty above which the global optimum is guaranteed to
+lie on the feasible manifold & $\mathbb{R}_{>0}$ & \S\ref{sec:lambda} \\
+$\lam$ & Practical penalty, fixed at $2\lamstar$ & $\mathbb{R}_{>0}$ &
+\S\ref{sec:lambda} \\
+$\lamcoef$ & Within-block off-diagonal QUBO entry, $\lamcoef=2\lam$ &
+$\mathbb{R}_{>0}$ & \S\ref{sec:lambda} \\
+$\lamub$ & Rigorous sufficient bound $\sum\lvert\mathrm{coef}\rvert$; reported
+only as an unquantisable counterexample & $\mathbb{R}_{>0}$ &
+\S\ref{sec:lambda} \\
+$A,h$ & Ising coupling matrix and local field mapped from $Q$ &
+$A\in\mathbb{R}^{n\times n}$, $h\in\mathbb{R}^{n}$ & \S\ref{sec:ising} \\
+$\alpha_g$ & Strength of the in-block field-centring (gauge), $0$ off and $1$
+full & $[0,1]$ & \S\ref{sec:ising} \\
+$k,k^{*},m$ & Number of $+1$ spins inside one anion block, its energy minimiser,
+and the block size ($m=52$) & $\{0,\dots,52\}$ & \S\ref{sec:ising} \\
+$L_0$ & Linear restoring force of the block penalty at $\alpha_g=0$, i.e.\ the
+slope that holds $k$ at $1$ & $\mathbb{R}$ & \S\ref{sec:ising} \\
+$\delta_2$ & Full-precision gap between the top-1 and top-2 feasible solutions;
+the resolution reference, not the noise floor & $\mathbb{R}_{>0}$ &
+\S\ref{sec:ising} \\
+$\varepsilon(b)$ & Quantisation step of the Ising coefficients at $b$ bits, so
+that $2\varepsilon(b)$ is the smallest distinguishable objective difference &
+$\mathbb{R}_{>0}$ & \S\ref{sec:ising} \\
+$\bfirst,\bsus$ & First bit width whose rounded $\arg\min$ agrees with the
+full-precision one, and the first width from which it agrees for every
+$b'\in[b,16]$ & $\mathbb{Z}_{>0}$ & \S\ref{sec:bits} \\
+$\dg,\dtyp$ & Energy difference between two candidates, and the median
+neighbouring-level difference over the top $200$ feasible solutions &
+$\mathbb{R}$ & \S\ref{sec:ising} \\
+$\rho$ & Out-of-fold Spearman rank correlation~\cite{spearman1904} & $[-1,1]$
+& \S\ref{sec:p1} \\
+$\mathrm{R@50}$, $\mathrm{R@200}$, $\mathrm{hit@50}$ & Recall of near-target
+($V<1$) candidates inside the top-50 or top-200 predictions, and the number of
+leave-pair-out targets recovered inside the top 50 & $[0,1]$; count &
+\S\ref{sec:p1} \\
+$\mathrm{maxDeliverableK}$ & Largest $k$ for which the top-$k$ list is provably
+order-preserving at the delivered bit width & $\mathbb{Z}_{\ge0}$ &
+\S\ref{sec:bits} \\
+$\mathrm{freq}$ & Bootstrap inclusion frequency of a candidate pair &
+$[0,1]$ & \S\ref{sec:bootstrap} \\
+\bottomrule
+\end{tabular}\par
+\begin{tablenotes}[flushleft]\footnotesize
+\item Section references point to the place where the symbol is defined, not to
+the place where it is used. The index convention for the element pairs is
+given in Appendix~A: $(i,j)$ are $0$-based positions in the alphabetical
+$52$-element ordering of the $A$ and $B$ sites, i.e.\ the same indices as the
+array positions in the code.
+\end{tablenotes}
+\end{table}

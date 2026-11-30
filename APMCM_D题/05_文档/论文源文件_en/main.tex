@@ -1,0 +1,195 @@
+%% !TeX program = xelatex
+%% =====================================================================
+%%  2026 APMCM  Problem D  --  English full paper (typeset master)
+%%  Team TEAM-ID
+%%
+%%  Build:  xelatex -interaction=nonstopmode main.tex   (run twice,
+%%          third pass optional for the "Page x of N" header)
+%%
+%%  Source of content: the Chinese draft master, with the corrections listed
+%%  in the audit report of 2026-11-29 applied.  Section bodies live in
+%%  sec01..sec09 + appx.tex so that each file stays reviewable.
+%%  This file and every file it \input's are ASCII-plus-Latin-1 only: the
+%%  English edition contains no Chinese characters anywhere, comments included.
+%% =====================================================================
+\documentclass{apmcmthesis}
+
+%% ---------- packages not provided by the official class ----------
+% The class already loads amsmath / amssymb / booktabs / longtable / tabularx /
+% multirow / caption / enumitem / listings / fancyhdr, so only what it lacks is
+% added here.  amsthm is deliberately NOT loaded: the class defines its own
+% \newtheorem{proof}, and amsthm would raise "Command \proof already defined".
+\usepackage{url}
+\usepackage{colortbl}          % \rowcolor for the header row of tables
+\usepackage{threeparttable}    % table notes that follow the table width
+\usepackage[hidelinks,bookmarksnumbered,bookmarksopen]{hyperref}
+
+%%%%%%%%%%%% Fill in the two fields below (already set for this team) %%%%%%%%
+\tihao{D}
+\baominghao{TEAM-ID}
+
+% ---------------------------------------------------------------- palette
+% Same canon as the figures (the machine-readable palette file): the paper text
+% and the tables may only use these four entries, so that PDF and PNG agree.
+\definecolor{canonInk}{HTML}{22303F}
+\definecolor{canonGray}{HTML}{888888}
+\definecolor{canonBlue}{HTML}{4C78A8}
+\definecolor{canonBg}{HTML}{EEF3F9}
+
+% ---------------------------------------------------------------- layout
+% The class ships \baselinestretch{1.38} (a CJK-calibrated value).  For
+% 12 pt Times in English 1.18 gives a normal, readable leading and is the
+% single change that makes 15 tables + 14 figures fit the 25-page limit.
+\renewcommand{\baselinestretch}{1.035}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{1pt plus .4pt}
+\setlength{\emergencystretch}{2em}
+\tolerance=2000
+\clubpenalty=3000
+\widowpenalty=3000
+\setlength{\abovedisplayskip}{4pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{4pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{2pt}
+\setlength{\belowdisplayshortskip}{2pt}
+% float placement: allow dense pages, forbid half-empty float pages
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.06}
+\renewcommand{\floatpagefraction}{0.82}
+% float pages: put the float at the top instead of centring it in the page
+\makeatletter
+\setlength{\@fptop}{0pt}
+\setlength{\@fpbot}{0pt plus 1fil}
+\makeatother
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
+
+% ---------------------------------------------------------------- captions
+% label in bold, text upright small: one consistent rule for figures and
+% tables, source line in \figsource (small, gray italic).
+\captionsetup{font=small,labelfont=bf,textfont=small,labelsep=period,
+              skip=4pt,belowskip=2pt}
+\captionsetup[table]{position=top,skip=3pt,belowskip=3pt,
+                     format=plain,justification=centering,singlelinecheck=false}
+\newcommand{\figsource}[1]{\par\vspace{1.5pt}{\footnotesize\color{canonGray}\itshape #1\par}}
+\newcommand{\tabnote}[1]{\begin{tablenotes}[flushleft]\footnotesize\item #1\end{tablenotes}}
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\renewcommand{\arraystretch}{1.08}
+\setlength{\tabcolsep}{4pt}
+
+% ---------------------------------------------------------------- headers
+\newcommand{\teamname}{Team D TEAM-ID}
+% The class builds \team as "Team " + problem + number with no separator, which
+% renders as "Team DTEAM-ID" on the summary sheet, so the front-matter
+% header is rebuilt here from the same tokens.
+\makeatletter
+\renewcommand{\team}{Team~\tzmcm@tokens@tihao\,\tzmcm@tokens@baominghao}
+\makeatother
+\fancypagestyle{frontmatterstyle}{%
+  \fancyhf{}%
+  \lhead{\small\teamname}%
+  \renewcommand{\headrulewidth}{0.4pt}}
+\fancypagestyle{mainmatterstyle}{%
+  \fancyhf{}%
+  \lhead{\small\teamname}%
+  \rhead{\small Page \thepage\ of \pageref{LastBodyPage}}%
+  \renewcommand{\headrulewidth}{0.4pt}}
+\fancypagestyle{appendixstyle}{%
+  \fancyhf{}%
+  \lhead{\small\teamname}%
+  \rhead{\small Appendix}%
+  \renewcommand{\headrulewidth}{0.4pt}}
+
+% ---------------------------------------------------------------- notation
+% NOTE: a control word consists of letters only, so \newcommand{\NO2} would
+% define \NO and leave a stray "2".  Family macros therefore keep the digit in
+% the replacement text, never in the name.
+\newcommand{\Vh}{\ensuremath{\hat{V}}}
+\newcommand{\VP}{\ensuremath{\hat{V}_{P1}}}
+\newcommand{\VQ}{\ensuremath{\hat{V}_{Q}}}
+\newcommand{\xNO}{\ensuremath{\mathrm{NO_2}}}
+\newcommand{\xFO}{\ensuremath{\mathrm{FO_2}}}
+\newcommand{\xO}{\ensuremath{\mathrm{O_3}}}
+\newcommand{\xNtwoO}{\ensuremath{\mathrm{N_2O}}}
+\newcommand{\xNthree}{\ensuremath{\mathrm{N_3}}}
+\newcommand{\xOtwoS}{\ensuremath{\mathrm{O_2S}}}
+\newcommand{\lam}{\lambda}
+\newcommand{\lamstar}{\lambda^{*}}
+\newcommand{\lamub}{\lambda_{\mathrm{ub}}}
+\newcommand{\lamcoef}{\lambda_{\mathrm{coef}}}
+\newcommand{\bsus}{b_{\mathrm{sustained}}}
+\newcommand{\bfirst}{b_{\mathrm{first}}}
+\newcommand{\Amax}{\lvert A\rvert_{\max}}
+\newcommand{\hmax}{\lvert h\rvert_{\max}}
+\newcommand{\dg}{\Delta g}
+\newcommand{\dtyp}{\Delta g_{\mathrm{typ}}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\pair}[2]{\ensuremath{\mathrm{#1\text{--}#2}}}
+
+% The class hardcodes \Roman{section} into \titleformat while \thesection (and
+% hence the contents list and every "see Section n") is arabic; overriding the
+% heading format is the only way to make the two agree.
+\titleformat{\section}{\centering\normalfont\Large\bfseries}{\thesection.}{.5em}{}
+
+\hypersetup{pdftitle={Application of a Special-Purpose Quantum Computer to Rare-Target Search in Perovskite Candidate Materials},
+            pdfauthor={Team D TEAM-ID},
+            pdfsubject={2026 APMCM Problem D}}
+
+\begin{document}
+\pagestyle{frontmatterstyle}
+
+% =====================================================================
+%  Page 1 -- summary sheet (no personal information, per the 2026 rules)
+%  The class's abstract environment itself issues \newpage and prints the
+%  team box, so the title goes inside it: anything before it would sit alone
+%  on a page of its own.
+% =====================================================================
+\begin{abstract}
+\vspace{-4pt}
+{\centering\bfseries\large Application of a Special-Purpose Quantum Computer to\\[1pt]
+Rare-Target Search in Perovskite Candidate Materials\par}
+\vspace{2pt}
+\input{abstract}
+\keywords{dual surrogate model \quad QUBO \quad special-purpose quantum
+computer \quad rare-target search \quad bit-width quantisation \quad
+cost accounting}
+\end{abstract}
+
+\newpage
+% =====================================================================
+%  Page 2 -- contents
+% =====================================================================
+{\linespread{1.0}\selectfont\small
+\setlength{\parskip}{0pt}
+\renewcommand{\contentsname}{Contents}
+\tableofcontents}
+
+\newpage
+\pagenumbering{arabic}
+\pagestyle{mainmatterstyle}
+
+\input{sec01_restatement}
+\input{sec02_data}
+\input{sec03_analysis}
+\input{sec04_notation}
+\input{sec05_assumptions}
+\input{sec06_model}
+\input{sec07_results}
+\input{sec08_evaluation}
+\input{sec09_conclusion}
+
+\input{refs_bibitems}
+
+\label{LastBodyPage}
+
+% =====================================================================
+%  Appendix -- not counted towards the 25-page limit
+% =====================================================================
+\clearpage
+\pagestyle{appendixstyle}
+\input{appx}
+
+\end{document}

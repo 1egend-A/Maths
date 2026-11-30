@@ -1,0 +1,137 @@
+\section{Data and Calibration}
+\label{sec:data}
+
+\subsection{Five denominators and eight files}
+\label{sec:files}
+
+In a combinatorial design that is this unbalanced every ratio, recall and rank
+must be tied to an explicit denominator. Five of them occur below and none may
+be exchanged for another:
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+\item \textbf{Full grid} $18{,}928=52\times52\times7$: the complete
+computational design space, used for the positive rate ($19/18{,}928=0.1004\%$)
+and for the share of metallic configurations ($18{,}193/18{,}928=96.12\%$).
+\item \textbf{Measured rows} $15{,}225=\code{02}\cup\code{03}$: all configurations
+that carry DFT quantities and a true $V$; used for fitting, for pooled rank
+(such as $9/15{,}225$) and for the measured metallic fraction
+($14{,}652/15{,}225=96.24\%$).
+\item \textbf{Single family} $2{,}175=15{,}225/7$: the measured rows inside one
+anion family, and the only admissible denominator for a within-family rank
+(such as $1/2{,}175$ or $52/2{,}175$).
+\item \textbf{P2 pool} $2{,}704=52\times52$: all $(A,B)$ metal pairs at fixed
+$X=\xNO$ (file \code{07}).
+\item \textbf{P3 pool} $8{,}112=52\times52\times3$: all triples with
+$X\in\{\xO,\xNO,\xFO\}$ (file \code{08}).
+\end{enumerate}
+
+The blind pools \code{11} ($529=\code{07}\cap\code{04}$) and \code{12}
+($1{,}587=\code{08}\cap\code{04}$) contain only unlabelled configurations that
+overlap the holdout and describe the pure blind submission scenario. The eight
+files and their roles are summarised in Table~\ref{tab:files}.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Data files, splits and label availability.}
+\label{tab:files}
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+\rowcolor{canonBg}
+Code & File & Rows & Pairs $(A,B)$ & Role & $V=0$ & Labelled \\
+\midrule
+\code{02} & \code{02\_castelli\_train.csv}         & 11,256 & 1,608 & P1 training; P2/P3 fitting         & 0   & yes \\
+\code{03} & \code{03\_castelli\_val.csv}           & 3,969  & 567   & P1 model selection; P2/P3 fitting  & 0   & yes \\
+\code{04} & \code{04\_castelli\_test\_holdout.csv} & 3,703  & 529   & P1 blind holdout                   & 19  & no \\
+\code{06} & \code{06\_castelli\_no\_physics.csv}   & 15,225 & 2,175 & composition-only reserve           & 0   & no \\
+\code{07} & \code{07\_castelli\_p2\_pool.csv}      & 2,704  & 2,704 & P2 pool at $X=\xNO$                 & n/a & no \\
+\code{08} & \code{08\_castelli\_p3\_pool.csv}      & 8,112  & ---   & P3 pool, $3\times2{,}704$          & n/a & no \\
+\code{11} & \code{11\_castelli\_p2\_blind.csv}     & 529    & 529   & P2 blind pool $=\code{07}\cap\code{04}$ & n/a & no \\
+\code{12} & \code{12\_castelli\_p3\_blind.csv}     & 1,587  & ---   & P3 blind pool $=\code{08}\cap\code{04}$ & n/a & no \\
+\bottomrule
+\end{tabular}\par
+\begin{tablenotes}[flushleft]\footnotesize
+\item The $V=0$ column counts records whose violation degree is known exactly.
+Files \code{02} and \code{03} carry $22$ columns (identity, composition,
+\code{a\_lat}, \code{volume}, the six physical quantities, the five $v$ terms
+and $V$); files \code{04}, \code{06}, \code{07}, \code{08}, \code{11} and
+\code{12} carry only the six composition columns \code{id}, \code{formula},
+\code{A}, \code{B}, \code{X}, \code{a\_eq\_b}. The pools are marked n/a because
+their overlap with the $19$ positives of \code{04} cannot be identified row by
+row: \code{04} itself has no physical labels.
+\end{tablenotes}
+\end{table}
+
+\subsection{Split discipline, integrity checks and recomputation of the target}
+\label{sec:split}
+
+The audit of the eight files establishes three structural properties.
+
+\textbf{Pair grouping with zero overlap.} Files \code{02}, \code{03} and
+\code{04} are split by $(A,B)$ pair into $1{,}608$, $567$ and $529$ pairs, and
+each anion family occupies exactly $1{,}608$, $567$ and $529$ rows in the three
+tiers. No $(A,B)$ pair and no \code{id} is shared between tiers, and \code{04}
+was verified to be exactly the complement of \code{02}$\cup$\code{03} in the
+$18{,}928$-row grid. Grouping cross-validation by $(A,B)$
+pair~\cite{roberts2017} prevents a pair from being memorised across its seven
+anion variants. It cannot, however, remove the similarity between chemically
+related elements; a per-element split was rejected because it would leave the
+$B$-site elements entirely unseen and turn the task into pure extrapolation.
+Model selection inside each fold follows the usual cross-validation
+prescription~\cite{hastie2009}, and every uncertainty interval quoted below is a
+resampling interval: the out-of-fold curves use the percentile bootstrap of the
+residuals~\cite{efron1993}, and because the resampling unit is the $(A,B)$ pair
+rather than the row, the correct reference is the cluster
+bootstrap~\cite{field2007}, which widens the interval when the within-pair
+correlation is positive.
+
+\textbf{Structural integrity and usable features.} The grid contains no
+duplicated $(A,B,X)$ triple (maximum multiplicity $1$). The $294$ rows with
+$A=B$ are legal configurations and are retained, since deleting them would
+change the denominator of the candidate space. The lattice constant
+\code{a\_lat} and the cell volume \code{volume} exist only in \code{02/03} and
+not in \code{04}, so neither enters the P1 design matrix.
+
+\textbf{Recomputation of $V$.} Recomputing $V$ from Eq.~\eqref{eq:V} on the
+$11{,}256$ training rows reproduces the stored column to a maximum absolute
+deviation of $1.019\times10^{-5}$, far inside the $10^{-4}$ numerical
+tolerance; the residual comes from the six-decimal storage of the csv file, not
+from the formula. Over the measured set $V$ ranges from $0.0004$ to $108.96$.
+
+\subsection{Where $19$ and $15$ diverge, and the blind spot of a zero-positive
+training set}
+\label{sec:nineteen}
+
+To locate the four records that are non-strictly feasible but not strictly
+feasible, we counted, over the $15{,}225$ measured rows, the records that sit
+exactly on a threshold: \code{gap = 1.4} for $11$ rows, \code{gap = 3.1} for
+$6$ rows, and $e_{\mathrm{form}}=0.21$, $\mathrm{VBM}=5.73$,
+$\mathrm{CBM}=4.50$ for $0$ rows each. By elimination the four discrepant
+records most likely attain $\mathrm{gap}=1.4$ or $3.1\ \mathrm{eV}$ exactly.
+Because all $19$ positives lie in the unlabelled holdout, it is impossible to
+check which four they are; the statement is therefore kept as ``most likely''
+and is never used as a causal claim.
+
+The near-positive distribution fixes the evaluation paradigm of the whole
+paper. In \code{02} and \code{03} the number of $V=0$ records is \textbf{zero};
+the near-positives count $24$ at $V<0.1$ (train $20$, validation $4$), $67$ at
+$V<0.5$ and $110$ at $V<1$, and the smallest measured value is $0.0004$
+(Fig.~\ref{fig:data}). Two consequences follow. First, every quantitative P1
+metric must be an out-of-fold (OOF) estimate, because no labelled test set with
+positives exists. Second, the holdout is never queried against an external
+database: the only admissible P1 deliverable is a ranked list, and no holdout
+accuracy or hit rate is claimed anywhere in this paper.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig01_data_overview.png}
+\caption{Data overview. (a) Distribution of the violation degree $V$ over the
+$15{,}225$ measured rows on a $\log_{10}$ scale, with the near-positive
+thresholds $V=0.1,0.5,1$ marked; (b) identical row counts across the seven
+anion families ($2{,}175$ each, an exact consequence of the pair-grouped
+split); (c) rarity ladder, i.e.\ the number of records with $V\le\tau$ against
+$\tau$, which falls to $4$ records at $V\le0.01$. All $19$ non-strict positives
+reside in the unlabelled holdout \code{04}.}
+\figsource{Source: raw attachments \code{02\_castelli\_train.csv} and
+\code{03\_castelli\_val.csv} (S1) and the problem statement, Table~1.}
+\label{fig:data}
+\end{figure}

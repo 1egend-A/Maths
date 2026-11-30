@@ -1,0 +1,503 @@
+{
+ "schema": "apmcm-d/spqc-preflight@1",
+ "created_at": "2026-11-26T15:04:40+08:00",
+ "matrix_set": "v3",
+ "purpose": "build the hardware-caliber Ising / quantised matrix with the official Kaiwu SDK and decide whether 8 bits preserve the order",
+ "criteria": {
+  "P1": "our A equals the official A element by element in absolute value (an overall sign flip is allowed)",
+  "P2": "full-precision argmin over the feasible set = the registered answer",
+  "P3": "order preservation at b bits = the argmin over the feasible set is unchanged after scaled rounding (first width, an optimistic reading)",
+  "P4": "usable width = the smallest b from which every width up to 16 preserves the order (the sustained width, used here)"
+ },
+ "instances": {
+  "q2": {
+   "file": "state/team/qubo/q2_matrix_main_v3.npz",
+   "n_variables": 104,
+   "n_feasible_states": 2704,
+   "calibers": {
+    "no_gauge": {
+     "A_absmax": 35.19173958538342,
+     "h_absmax": 70.38347917076683,
+     "sdk_absdiff_vs_ours": 5.684341886080802e-14,
+     "official_bit_width": {
+      "8": {
+       "precision": Infinity,
+       "multiplier": Infinity
+      }
+     },
+     "official_min_diff": 2.2482785359996538e-09,
+     "full_precision_argmin": [
+      22,
+      40
+     ],
+     "full_precision_e": -3580.128642211353,
+     "full_precision_gap_top1_top2": 0.012850601633545011,
+     "full_precision_n_ties_1e9": 1,
+     "min_bits_preserving_argmin": 12,
+     "min_bits_resolvable_gap": 14,
+     "min_bits_preserving_argmin_sustained": 16,
+     "n_flip_bits": 8,
+     "min_ratio_at_flip": 0.08357836049263795,
+     "bits_sweep": {
+      "6": {
+       "scale": 1.1352174059801101,
+       "argmin_same": false,
+       "gap_shift": -0.012850601633090264,
+       "gap_intact": true,
+       "top1_top2_gap_quantized": 4.547473508864641e-13
+      },
+      "7": {
+       "scale": 0.558599041037832,
+       "argmin_same": false,
+       "gap_shift": -0.012850601633545011,
+       "gap_intact": false,
+       "top1_top2_gap_quantized": 0.0
+      },
+      "8": {
+       "scale": 0.2771003116959324,
+       "argmin_same": false,
+       "gap_shift": -0.012850601633545011,
+       "gap_intact": false,
+       "top1_top2_gap_quantized": 0.0
+      },
+      "9": {
+       "scale": 0.1380068219034644,
+       "argmin_same": false,
+       "gap_shift": -0.012850601633545011,
+       "gap_intact": false,
+       "top1_top2_gap_quantized": 0.0
+      },
+      "10": {
+       "scale": 0.06886837492247244,
+       "argmin_same": false,
+       "gap_shift": 0.26262289805572436,
+       "gap_intact": false,
+       "top1_top2_gap_quantized": 0.2754734996892694
+      },
+      "11": {
+       "scale": 0.03440052745394273,
+       "argmin_same": false,
+       "gap_shift": -0.012850601633545011,
+       "gap_intact": false,
+       "top1_top2_gap_quantized": 0.0
+      },
+      "12": {
+       "scale": 0.01719186105783264,
+       "argmin_same": true,
+       "gap_shift": 0.193451731060577,
+       "gap_intact": false,
+       "top1_top2_gap_quantized": 0.20630233269412201
+      },
+      "13": {
+       "scale": 0.00859383140058203,
+       "argmin_same": false,
+       "gap_shift": -0.012850601633545011,
+       "gap_intact": false,
+       "top1_top2_gap_quantized": 0.0
+      },
+      "14": {
+       "scale": 0.004296391110411845,
+       "argmin_same": true,
+       "gap_shift": -0.012850601633090264,
+       "gap_intact": true,
+       "top1_top2_gap_quantized": 4.547473508864641e-13
+      },
+      "15": {
+       "scale": 0.002148064431751414,
+       "argmin_same": false,
+       "gap_shift": 0.0043339138210285455,
+       "gap_intact": true,
+       "top1_top2_gap_quantized": 0.017184515454573557
+      },
+      "16": {
+       "scale": 0.0010739994380133493,
+       "argmin_same": true,
+       "gap_shift": -0.004258606129496911,
+       "gap_intact": true,
+       "top1_top2_gap_quantized": 0.0085919955040481
+      }
+     },
+     "official_adjust8": {
+      "argmin_same": false,
+      "argmin": [
+       1,
+       1
+      ],
+      "absmax": 127.0,
+      "n_unique_abs": 4
+     }
+    },
+    "gauge": {
+     "A_absmax": 0.7011926272804168,
+     "h_absmax": 0.2708004575797389,
+     "sdk_absdiff_vs_ours": null,
+     "official_bit_width": {
+      "8": {
+       "precision": Infinity,
+       "multiplier": Infinity
+      }
+     },
+     "official_min_diff": 2.2482785359996538e-09,
+     "full_precision_argmin": [
+      22,
+      40
+     ],
+     "full_precision_e": 3431.7976305925745,
+     "full_precision_gap_top1_top2": 0.012850601634909253,
+     "full_precision_n_ties_1e9": 1,
+     "min_bits_preserving_argmin": 6,
+     "min_bits_resolvable_gap": 8,
+     "min_bits_preserving_argmin_sustained": 11,
+     "n_flip_bits": 2,
+     "min_ratio_at_flip": 0.053390376624205586,
+     "bits_sweep": {
+      "6": {
+       "scale": 0.022619117009045703,
+       "argmin_same": true,
+       "gap_shift": 0.0776258664013767,
+       "gap_intact": false,
+       "top1_top2_gap_quantized": 0.09047646803628595
+      },
+      "7": {
+       "scale": 0.011130041702863759,
+       "argmin_same": false,
+       "gap_shift": 0.07618973199714674,
+       "gap_intact": false,
+       "top1_top2_gap_quantized": 0.08904033363205599
+      },
+      "8": {
+       "scale": 0.005521201789609581,
+       "argmin_same": true,
+       "gap_shift": 0.009234205524080608,
+       "gap_intact": true,
+       "top1_top2_gap_quantized": 0.02208480715898986
+      },
+      "9": {
+       "scale": 0.0027497750089428108,
+       "argmin_same": true,
+       "gap_shift": -0.012850601634454506,
+       "gap_intact": true,
+       "top1_top2_gap_quantized": 4.547473508864641e-13
+      },
+      "10": {
+       "scale": 0.0013721969222708743,
+       "argmin_same": false,
+       "gap_shift": -0.0018730262577264511,
+       "gap_intact": true,
+       "top1_top2_gap_quantized": 0.010977575377182802
+      },
+      "11": {
+       "scale": 0.0006854277881529001,
+       "argmin_same": true,
+       "gap_shift": 0.00634137643419308,
+       "gap_intact": true,
+       "top1_top2_gap_quantized": 0.019191978069102333
+      },
+      "12": {
+       "scale": 0.00034254647155858173,
+       "argmin_same": true,
+       "gap_shift": 0.0035916289984925243,
+       "gap_intact": true,
+       "top1_top2_gap_quantized": 0.016442230633401778
+      },
+      "13": {
+       "scale": 0.0001712314108132886,
+       "argmin_same": true,
+       "gap_shift": 0.0015328368749578658,
+       "gap_intact": true,
+       "top1_top2_gap_quantized": 0.01438343850986712
+      },
+      "14": {
+       "scale": 8.560525299480122e-05,
+       "argmin_same": true,
+       "gap_shift": 0.0011886598549608607,
+       "gap_intact": true,
+       "top1_top2_gap_quantized": 0.014039261489870114
+      },
+      "15": {
+       "scale": 4.2800013872942485e-05,
+       "argmin_same": true,
+       "gap_shift": 0.0005030026923122932,
+       "gap_intact": true,
+       "top1_top2_gap_quantized": 0.013353604327221547
+      },
+      "16": {
+       "scale": 2.1399353840156766e-05,
+       "argmin_same": true,
+       "gap_shift": 0.000245802915742388,
+       "gap_intact": true,
+       "top1_top2_gap_quantized": 0.013096404550651641
+      }
+     },
+     "official_adjust8": {
+      "argmin_same": true,
+      "argmin": [
+       22,
+       40
+      ],
+      "absmax": 127.0,
+      "n_unique_abs": 27
+     }
+    }
+   },
+   "sdk": {
+    "version": "1.0.8",
+    "ising_shape": [
+     105,
+     105
+    ],
+    "bias": 3573.2776286210033
+   }
+  },
+  "q3": {
+   "file": "state/team/qubo/q3_matrix_v3.npz",
+   "n_variables": 315,
+   "n_feasible_states": 8112,
+   "calibers": {
+    "no_gauge": {
+     "A_absmax": 112.61407738615242,
+     "h_absmax": 225.22815477230483,
+     "sdk_absdiff_vs_ours": 5.684341886080802e-14,
+     "official_bit_width": {
+      "8": {
+       "precision": Infinity,
+       "multiplier": Infinity
+      }
+     },
+     "official_min_diff": 8.543106864294936e-10,
+     "full_precision_argmin": [
+      0,
+      8,
+      44
+     ],
+     "full_precision_e": -17879.49792078862,
+     "full_precision_gap_top1_top2": 0.08514077743893722,
+     "full_precision_n_ties_1e9": 1,
+     "min_bits_preserving_argmin": 12,
+     "min_bits_resolvable_gap": 14,
+     "min_bits_preserving_argmin_sustained": 15,
+     "n_flip_bits": 8,
+     "min_ratio_at_flip": 0.08073988937718982,
+     "bits_sweep": {
+      "6": {
+       "scale": 3.632712173746852,
+       "argmin_same": false,
+       "gap_shift": -0.08514077743893722,
+       "gap_intact": false,
+       "top1_top2_gap_quantized": 0.0
+      },
+      "7": {
+       "scale": 1.7875250378754353,
+       "argmin_same": false,
+       "gap_shift": -0.08514077743893722,
+       "gap_intact": false,
+       "top1_top2_gap_quantized": 0.0
+      },
+      "8": {
+       "scale": 0.8867250187886017,
+       "argmin_same": false,
+       "gap_shift": -0.08514077743893722,
+       "gap_intact": false,
+       "top1_top2_gap_quantized": 0.0
+      },
+      "9": {
+       "scale": 0.44162383288687224,
+       "argmin_same": false,
+       "gap_shift": -0.08514077743893722,
+       "gap_intact": false,
+       "top1_top2_gap_quantized": 0.0
+      },
+      "10": {
+       "scale": 0.22037979919012216,
+       "argmin_same": false,
+       "gap_shift": -0.08514077743893722,
+       "gap_intact": false,
+       "top1_top2_gap_quantized": 0.0
+      },
+      "11": {
+       "scale": 0.11008218708323794,
+       "argmin_same": false,
+       "gap_shift": -0.08514077743893722,
+       "gap_intact": false,
+       "top1_top2_gap_quantized": 0.0
+      },
+      "12": {
+       "scale": 0.05501420487843303,
+       "argmin_same": true,
+       "gap_shift": 0.134916042075929,
+       "gap_intact": false,
+       "top1_top2_gap_quantized": 0.22005681951486622
+      },
+      "13": {
+       "scale": 0.027500385198083618,
+       "argmin_same": false,
+       "gap_shift": -0.08514077743893722,
+       "gap_intact": false,
+       "top1_top2_gap_quantized": 0.0
+      },
+      "14": {
+       "scale": 0.013748513903815459,
+       "argmin_same": false,
+       "gap_shift": -0.030146721823257394,
+       "gap_intact": true,
+       "top1_top2_gap_quantized": 0.05499405561567983
+      },
+      "15": {
+       "scale": 0.0068738373549504005,
+       "argmin_same": true,
+       "gap_shift": -0.05764542801989592,
+       "gap_intact": true,
+       "top1_top2_gap_quantized": 0.027495349419041304
+      },
+      "16": {
+       "scale": 0.0034368137878399737,
+       "argmin_same": true,
+       "gap_shift": 0.011090008621977177,
+       "gap_intact": true,
+       "top1_top2_gap_quantized": 0.0962307860609144
+      }
+     },
+     "official_adjust8": {
+      "argmin_same": false,
+      "argmin": [
+       0,
+       5,
+       1
+      ],
+      "absmax": 127.0,
+      "n_unique_abs": 5
+     }
+    },
+    "gauge": {
+     "A_absmax": 1.1223326079455382,
+     "h_absmax": 0.3002139709586089,
+     "sdk_absdiff_vs_ours": null,
+     "official_bit_width": {
+      "8": {
+       "precision": Infinity,
+       "multiplier": Infinity
+      }
+     },
+     "official_min_diff": 8.543106864294936e-10,
+     "full_precision_argmin": [
+      0,
+      8,
+      44
+     ],
+     "full_precision_e": 17154.52480442437,
+     "full_precision_gap_top1_top2": 0.0851407774425752,
+     "full_precision_n_ties_1e9": 1,
+     "min_bits_preserving_argmin": 8,
+     "min_bits_resolvable_gap": 7,
+     "min_bits_preserving_argmin_sustained": 8,
+     "n_flip_bits": 2,
+     "min_ratio_at_flip": 0.10461968891896928,
+     "bits_sweep": {
+      "6": {
+       "scale": 0.036204277675662526,
+       "argmin_same": false,
+       "gap_shift": 0.2044934439654753,
+       "gap_intact": false,
+       "top1_top2_gap_quantized": 0.2896342214080505
+      },
+      "7": {
+       "scale": 0.01781480330072283,
+       "argmin_same": false,
+       "gap_shift": 0.057377648965484696,
+       "gap_intact": true,
+       "top1_top2_gap_quantized": 0.1425184264080599
+      },
+      "8": {
+       "scale": 0.008837264629492428,
+       "argmin_same": true,
+       "gap_shift": -0.014442660409258679,
+       "gap_intact": true,
+       "top1_top2_gap_quantized": 0.07069811703331652
+      },
+      "9": {
+       "scale": 0.004401304344884464,
+       "argmin_same": true,
+       "gap_shift": -0.0675355600687908,
+       "gap_intact": true,
+       "top1_top2_gap_quantized": 0.0176052173737844
+      },
+      "10": {
+       "scale": 0.002196345612417883,
+       "argmin_same": true,
+       "gap_shift": -0.014857717840641271,
+       "gap_intact": true,
+       "top1_top2_gap_quantized": 0.07028305960193393
+      },
+      "11": {
+       "scale": 0.001097099323504925,
+       "argmin_same": true,
+       "gap_shift": -0.006149626151454868,
+       "gap_intact": true,
+       "top1_top2_gap_quantized": 0.07899115129112033
+      },
+      "12": {
+       "scale": 0.0005482816843896132,
+       "argmin_same": true,
+       "gap_shift": 0.004777418795129051,
+       "gap_intact": true,
+       "top1_top2_gap_quantized": 0.08991819623770425
+      },
+      "13": {
+       "scale": 0.0002740738969341974,
+       "argmin_same": true,
+       "gap_shift": -0.007303790713194758,
+       "gap_intact": true,
+       "top1_top2_gap_quantized": 0.07783698672938044
+      },
+      "14": {
+       "scale": 0.0001370202182817163,
+       "argmin_same": true,
+       "gap_shift": 0.0014560005147359334,
+       "gap_intact": true,
+       "top1_top2_gap_quantized": 0.08659677795731113
+      },
+      "15": {
+       "scale": 6.850592736040641e-05,
+       "argmin_same": true,
+       "gap_shift": 0.00035461990410112776,
+       "gap_intact": true,
+       "top1_top2_gap_quantized": 0.08549539734667633
+      },
+      "16": {
+       "scale": 3.425191833080655e-05,
+       "argmin_same": true,
+       "gap_shift": 0.0002150030377379153,
+       "gap_intact": true,
+       "top1_top2_gap_quantized": 0.08535578048031311
+      }
+     },
+     "official_adjust8": {
+      "argmin_same": true,
+      "argmin": [
+       0,
+       8,
+       44
+      ],
+      "absmax": 127.0,
+      "n_unique_abs": 19
+     }
+    }
+   },
+   "sdk": {
+    "version": "1.0.8",
+    "ising_shape": [
+     316,
+     316
+    ],
+    "bias": 17876.62255132825
+   }
+  }
+ },
+ "verdict": {
+  "P1_ising_conversion_matches_sdk": true,
+  "P2_full_precision_argmin_registered": true,
+  "registered_pair": "La-Si",
+  "note": "P2 checks the registered pair La-Si against Q2 only; the registered Q3 solution and its sensitivity are in section 5.6"
+ },
+ "elapsed_s": 21.79
+}

@@ -1,0 +1,82 @@
+\section{Model Evaluation and Improvement}
+\label{sec:evaluation}
+
+\subsection{Principal strengths}
+\label{sec:strengths}
+
+\textbf{A division of labour with an exact encodability boundary.} The
+accuracy-oriented HGB arm and the combinatorics-oriented structured bilinear
+arm are strictly separated, which keeps the $+0.045$ median $\rho$ advantage of
+P1 while achieving machine-precision consistency with the canonical
+upper-triangular QUBO ($10^{-15}$ on the manifold) and bit-exact agreement with
+the Kaiwu SDK 1.4.4 construction over all $104\times104$ entries.
+
+\textbf{A calibrated penalty and a quantified counterexample.} The three
+calibers $\lamstar$, $\lam=2\lamstar$ and $\lamcoef=2\lam$ are defined
+separately and reported together, and the classical sufficient bound
+$\lamub=242.108$ ($86.3\times\lam$) is used to show quantitatively why an
+``even safer'' coefficient destroys the dynamic range on a finite-bit device.
+
+\textbf{Falsifiable criteria instead of qualitative language.} Every claim is
+tied to a threshold fixed in advance---the pair-level bootstrap frequency, the
+sustained width $\bsus$ and the $8$-bit $\mathrm{maxDeliverableK}$---and the
+negative hardware result is converted into a predicted, and then measured,
+fixed point $k^{*}=26$ rather than being reported as an accident.
+
+\subsection{Limitations, including the fundamental one}
+\label{sec:limits}
+
+\textbf{Conditional optimality, not a guarantee about the truth.} Every P2/P3
+result is optimal \emph{with respect to the surrogate} $\VQ$, not with respect
+to the physical $V$. On the $\xNO$ family the same bilinear family placed the
+true best pair only $6$th in an earlier fitting and $1$st after the v3 refit,
+so ``the first place agrees with the truth'' contains an element of fitting
+luck and is not a property guaranteed by the method. The reversal of
+$\xO$/\pair{Ca}{Te} to rank $52$ within its own family, and the jump of the P2
+answer from \pair{La}{Si} to \pair{La}{Zr} after deleting seven rows, expose
+the resolution limit of the surrogate surface in the near-optimal region.
+
+\textbf{Unobservable data and the physical limit of the flat zone.} All $19$
+records with $V=0$ lie in the unlabelled holdout (assumption A6 is not
+testable), and below $V<2$ every rank and the nonlinear HGB alike fall to a
+rank correlation whose cross-family median is $0.22$--$0.26$ (the maximum over
+models stays below $0.43$, Fig.~\ref{fig:tail}); this is the intrinsic flatness
+of the objective once the five hinges have saturated. Two gaps remain open: the
+heterogeneous-block sensitivity of the shared $\lam$ in P3, and the
+\code{drop La--Zr} and \code{FO2} leave-out refits, which were not run.
+
+\textbf{$8$-bit compatibility has not been achieved at the encoding level.}
+Under the present one-hot encoding and the SDK's $8$-bit budget the parameter
+region that simultaneously keeps the global minimum on the manifold
+($k^{*}=1$) and preserves enough objective resolution for delivery is empty:
+of the eight gauge $\times$ width combinations only the two \code{no\_gauge}
+floating-point cells are safe, and the device accepts $8$ bits only.
+
+\subsection{Generalisability and four directions of improvement}
+\label{sec:future}
+
+The four-step framework of this paper---a low-rank bilinear encodable
+surrogate, a critical-$\lam$ calibration, a sustained-width and top-$k$ sweep,
+and a pair-level bootstrap that grades the strength of the claim---transfers to
+any screening problem with an \code{one-hot}$\,\times\,$\code{one-hot} discrete
+structure, such as catalyst formulations, high-entropy alloys or molecular
+scaffold selection, provided the descriptors admit an additive or bilinear
+decomposition. Four improvements follow directly from the limitations.
+
+\begin{enumerate}[leftmargin=1.7em,itemsep=2pt,topsep=2pt]
+\item \textbf{Change the constraint encoding.} A domain-wall encoding, or any
+encoding that is natively compatible with a one-hot constraint, removes the
+penalty from the in-block ferromagnetic coupling and eliminates the
+half-filling trap at $k^{*}=26$ altogether.
+\item \textbf{Reduce the instance and quantise at design time.} After an active
+learning pre-screen the candidate elements per block can be cut from $52$ to
+$16$ or fewer, or the $8$-bit grid can be imposed inside the fitting stage, so
+that ties and flips caused by post-hoc rounding disappear.
+\item \textbf{Heterogeneous penalties and physical priors.} Giving each anion
+block of P3 its own $\lambda^{(k)}$ and adding a cross-calibration layer for the
+fully missing group-12 elements would attack the family-level systematic bias
+directly.
+\item \textbf{Close the loop experimentally.} Feeding the Top-$K$ set obtained
+after the first $120$ active-learning labels into low-throughput DFT would
+supply new near-zero samples and reshape the flat tail of the response surface.
+\end{enumerate}

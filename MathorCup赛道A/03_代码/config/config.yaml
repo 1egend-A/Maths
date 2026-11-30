@@ -1,0 +1,189 @@
+# =============================================================================
+#  数学建模基础底座 —— 统一参数配置
+#  ---------------------------------------------------------------------------
+#  比赛时的操作原则：**只改这个文件，不要改代码**。
+#  换数据 -> 改 data 段；换模型 -> 改 model 段；换评价口径 -> 改 evaluation 段。
+#  路径一律写相对路径（相对于项目根目录 model_base/），跨平台可移植。
+# =============================================================================
+#
+#  ┌─ 本场比赛（2026-MathorCup-A）的适配说明 ────────────────────────────────┐
+#  │ 数据源已指向「已定稿的分析矩阵」，不是原始附件，原因：                  │
+#  │   1. 附件1 的 231 列是混量纲（A 37 列对数浓度 / B 33 列 mg-L 原值 /      │
+#  │      C 157 列对数峰面积 / D 4 列派生），必须先统一到对数域；             │
+#  │   2. 缺失 60 格已证为「低于检出限」，须以 列最小值/2 代填，不能用        │
+#  │      本文件 missing 段支持的均值/中位数/kNN（会把 MNAR 当 MAR）；        │
+#  │   3. 4 个派生聚合列与单体列完全共线，已在矩阵里剔除（231 → 227）。      │
+#  │ 上述三步的判据与证据见 工作报告/2026-10-23-14-S2数据契约与量纲判定.md   │
+#  │ 与 证据/S2-预处理/，重跑 s2a/s2c 两个脚本即可复现 chem_log_noNAN.csv。  │
+#  │                                                                          │
+#  │ Q1 是 50 维逐维回归（不是单目标），底座的单 target 跑不了；              │
+#  │ 本文件按「无监督聚类」配置（227 维化学特征），Q1 由专用脚本按          │
+#  │ --target 逐维调用同一份 config 读取路径与预处理约定。                   │
+#  └──────────────────────────────────────────────────────────────────────────┘
+
+# --------------------------- 全局运行设置 ---------------------------
+project:
+  name: "2026-MathorCup-A"
+  seed: 42                      # 全局随机种子，保证结果可复现（比赛必须）
+  theme: "paper"                # 绘图风格: paper(论文白底) | dark(暗色)
+  verbose: true                 # 是否在控制台打印详细过程
+  save_intermediate: true       # 是否把预处理后的中间数据落盘到 data/processed/
+
+# --------------------------- 数据读取与预处理 ---------------------------
+data:
+  # --- 数据源 ---
+  source:
+    path: "data/processed/chem_log_noNAN.csv"   # 227 个化学单体，已是 log10 域、零缺失
+    sheet_name: 0               # 仅 Excel 生效：sheet 名或序号
+    encoding: "utf-8"           # 本矩阵由 s2c 脚本以 utf-8-sig 写出，读入用 utf-8
+    sep: ","                    # auto(自动推断 , ; \t) | "," | ";" | "\t"
+    na_values: ["", "NA", "N/A", "null", "NULL", "NaN", "nan", "-", "--", "?", "无", "缺失"]
+    drop_duplicates: true       # 是否去除完全重复行
+
+  # --- 列角色声明（比赛换数据后：这里必须改） ---
+  columns:
+    target: null                # 目标列名；无监督任务(聚类)填 null。Q1 的 50 个目标在 附件4
+    time: null                  # 时间列名（时间序列任务必填，其他填 null）
+    id_like: ["beer"]           # 需要从特征中剔除的 ID/编号类列（beer 是 1–250 的主键）
+    drop: []                    # 直接丢弃的列，如 ["备注"]
+    categorical: []             # 强制声明为类别型的列；留空则自动推断
+    numeric: []                 # 强制声明为数值型的列；留空则自动推断
+
+  # --- 缺失值处理 ---
+  missing:
+    # 策略: drop_rows | drop_cols | mean | median | mode | constant
+    #       | ffill | bfill | linear | knn | mice(迭代填充)
+    # 说明：源矩阵已零缺失，这里只作守卫；一旦出现缺失说明上游 s2c 没跑对，直接报错更安全。
+    strategy: "drop_rows"
+    constant_value: 0           # strategy=constant 时使用
+    knn_neighbors: 5            # strategy=knn 时使用
+    mice_max_iter: 10           # strategy=mice 时使用
+    col_threshold: 0.6          # 单列缺失率 > 该值则整列删除（0~1）
+    row_threshold: null         # 单行缺失率 > 该值则整行删除；null 表示不按行删
+
+  # --- 异常值处理 ---
+  outlier:
+    # 本项目取 none：对数域的极值是真实的低丰度化合物（含检出限代填值），
+    # 缩尾/删行会抹掉「某化合物在某款酒里几乎不存在」这一物理事实。
+    method: "none"              # none | iqr | zscore | quantile | iforest
+    action: "clip"              # keep | clip(缩尾) | remove(删行) | nan(转缺失后回填)
+    iqr_k: 1.5                  # IQR 系数（1.5 常规 / 3.0 宽松）
+    zscore_threshold: 3.0       # 3σ 法则阈值
+    quantile_range: [0.01, 0.99]  # 分位数法上下界
+    iforest_contamination: 0.05 # 孤立森林预估异常比例
+    columns: []                 # 只对指定列做异常值处理；留空=全部数值列
+
+  # --- 标准化 / 归一化 ---
+  scaling:
+    # 必做：227 列跨越 18 个数量级（log 值域 -9.3 ~ 9.6），不标准化则 PCA 被极差最大的列绑架
+    method: "standard"          # none | standard(Z-score) | minmax | robust | maxabs
+    columns: []                 # 留空=全部数值特征列
+
+  # --- 类别特征编码 ---
+  encoding:
+    method: "onehot"            # none | onehot | label | ordinal
+    max_categories: 20          # 类别数超过该值则改用 label 编码（防维度爆炸）
+    ordinal_order: {}           # ordinal 编码时的顺序，如 {"等级": ["低","中","高"]}
+
+  # --- 特征工程（可组合，按顺序执行） ---
+  feature_engineering:
+    polynomial_degree: 0        # >1 时生成多项式特征（0/1 表示关闭）
+    log_transform: []           # 需做 log1p 变换的列名
+    interactions: []            # 交互项，如 [["x1","x2"]] 生成 x1*x2
+    bins: {}                    # 分箱，如 {"年龄": 5} 等宽分 5 箱
+    drop_low_variance: false    # 是否剔除方差近似为 0 的列
+
+# --------------------------- 数据划分 ---------------------------
+split:
+  method: "holdout"             # holdout | kfold | stratified_kfold | timeseries
+  test_size: 0.2
+  valid_size: 0.0               # 从训练集中再切出的验证集比例；0 表示不切
+  n_splits: 5                   # kfold / timeseries 的折数
+  shuffle: true                 # 时序划分请设为 false
+  stratify: true                # 分类任务按 y 分层抽样
+
+# --------------------------- 建模配置 ---------------------------
+model:
+  # 任务类型: regression | classification | clustering | timeseries | optimization
+  # 本文件跑「化学特征的聚类/降维」（Q2 共表达结构、Q3 的 d 选取）；
+  # Q1 的 50 维逐维回归由 证据/S2-建模 下的专用脚本按 --target 逐维执行。
+  task: "clustering"
+  name: "kmeans"                # 具体模型名，见 mmbase/models/*.py 中 @register 注册的名字
+                                # 2026-10-24 11:22 修正：原值 "linear" 属 regression 任务，
+                                # 在 clustering 下 build_model 直接报 ValueError（mmrun rc=6）。
+                                # 可选聚类模型：kmeans / hierarchical / dbscan / gmm
+  params: {}                    # 传给模型的超参数，如 {alpha: 1.0, fit_intercept: true}
+  auto_select: false            # 是否自动遍历候选模型做初筛对比
+  candidates: ["linear", "ridge", "random_forest"]   # auto_select=true 时的候选池
+  save_model: true              # 是否把训练好的模型序列化到 outputs/models/
+
+# --------------------------- 评估配置 ---------------------------
+evaluation:
+  cv_folds: 5
+  # 【本场比赛的主判据不在下面这张表里】见 SY-2 锁定的事实 primary_metric：
+  #   Q1 主判据 = 逐维 Spearman ρ（对 0–6 标尺重建方案 III vs I 的不确定性免疫）
+  #              + 相邻一档准确率（允许 1 档误差，规避方案间 37.8% 完全一致的风险）
+  #   Q1 参考量 = RMSE / R²（仅报告，不参与判定：标尺本身有 ±1 档不确定度）
+  #   Q2 = 共表达边集 Jaccard（基准为附件2 官方 231×231）
+  #   Q3 = 生成分布与真实分布的距离（MMD / 能量距离）
+  # 底座内置的 r2/rmse/mae 这套指标是连续回归口径，与上述主判据不同源，
+  # 故 Q1 的评估由专用脚本实现，不在本文件的 scoring 表内。
+  scoring:                      # 留空则在下面按任务类型取默认指标
+    regression:     ["r2", "rmse", "mae", "mape"]
+    classification: ["accuracy", "precision", "recall", "f1", "auc"]
+    clustering:     ["silhouette", "calinski_harabasz", "davies_bouldin"]
+    timeseries:     ["rmse", "mae", "mape", "smape"]
+  confusion_matrix: true        # 分类任务是否输出混淆矩阵
+  classification_report: true   # 分类任务是否输出详细分类报告
+  residual_analysis: true       # 回归任务是否输出残差分析
+
+# --------------------------- 聚类专属 ---------------------------
+clustering:
+  n_clusters: null              # null 则用肘部法+轮廓系数自动选 K（在 k_range 内搜索）
+  k_range: [2, 10]
+  auto_select_k: true
+
+# --------------------------- 时间序列专属 ---------------------------
+timeseries:
+  order: [1, 1, 1]              # ARIMA(p,d,q)，auto_arima=true 时忽略
+  seasonal_order: [0, 0, 0, 0]  # SARIMA(P,D,Q,s)
+  auto_arima: false             # 简易网格搜索自动定阶
+  auto_arima_range: {p: [0,3], d: [0,2], q: [0,3]}
+  forecast_steps: 12            # 向后预测步数
+  method: "auto"                # auto | arima | exp_smoothing | moving_average | grey
+
+# --------------------------- 优化规划专属 ---------------------------
+optimization:
+  problem: "lp"                 # lp(线性规划) | milp(整数/0-1规划) | nlp(非线性) | assignment(指派) | knapsack(背包)
+  sense: "max"                  # max | min
+  bounds: null                  # 变量上下界，如 [[0,null],[0,10]]
+  integer_vars: []              # 整数变量下标
+  binary_vars: []               # 0-1 变量下标
+  # 以下为具体问题的数据（示例：生产计划问题）
+  c: [3, 5]                     # 目标函数系数
+  A_ub: [[1, 0], [0, 2], [3, 2]]   # 不等式约束左侧
+  b_ub: [4, 12, 18]             # 不等式约束右侧
+  A_eq: null                    # 等式约束左侧
+  b_eq: null                    # 等式约束右侧
+  cost_matrix: null             # assignment 问题的成本矩阵
+  items: null                   # knapsack 问题的 {weight, value, capacity}
+
+# --------------------------- 可视化配置 ---------------------------
+visualization:
+  figsize: [8, 5]
+  dpi: 300                      # 论文投稿建议 300
+  fmt: "png"                    # png | pdf | svg
+  font: "auto"                  # auto 自动选系统中文字体
+  palette: "deep"
+  show_grid: true
+  save: true
+  show: false                   # 批量脚本建议 false，避免阻塞
+
+# --------------------------- 结果输出 ---------------------------
+output:
+  results_dir: "outputs/results"
+  figures_dir: "outputs/figures"
+  logs_dir: "outputs/logs"
+  models_dir: "outputs/models"
+  formats: ["json", "csv"]      # 指标表同时输出这些格式
+  append_summary: true          # 是否把每次运行追加到 outputs/results/summary.csv 汇总台账

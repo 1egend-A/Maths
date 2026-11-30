@@ -1,0 +1,54 @@
+图号,字面量,类别,量名,护照id,备注
+F4_1,50,结构,s_q1_dims,,Q1 交付面维度数＝逐维结论行数
+F4_1,95%,口径,c_ci,,bootstrap 置信水平
+F4_1,0.3825,实测,f41_rho_med,q1_rho_median,50 维 ρ 中位
+F4_3,6,结构,s_q1_scales,,离散化标尺数＝标尺敏感性去重标尺数
+F4_3,0.6260,实测,f43_iii_full_acc,t43_f43_iii_full_acc,III_full 的 acc 中位（全表最高；源＝标尺敏感性，与主口径分级层汇总差见交叉核对）
+F4_3,0.2280,实测,f43_iii_full_qwk,t43_f43_iii_full_qwk,III_full 的 QWK 中位（源＝标尺敏感性）
+F4_3,0.2793,实测,f43_ii_fold_qwk,t43_f43_ii_qwk,II_fold 的 QWK 中位（全表最高）
+F4_3,0.3420,实测,f43_ii_fold_acc,t43_f43_ii_acc,II_fold 的 acc 中位
+F5_1,218,结构,s_q2_nodes,,共表达图节点数
+F5_1,0.4648,实测,f51_density,t43_f51_density,边密度
+F5_1,46.5%,实测,f51_density,t43_f51_sig_share,显著节点对占比＝k_reject/m_tests＝边密度（同一量的百分比表述）
+F5_1,0.1213,实测,f51_modularity,t43_f51_modularity,模块度（Louvain 20 seeds 均值）
+F5_1,250,结构,s_q2_nsamples,,共表达分析的样本数
+F5_1,0.05,口径,c_fdr_q,,BH-FDR 的 q 水平
+F5_1,0.143,实测,f51_absr,t43_f51_absr,FDR q=0.05 对应的临界 |ρ|
+F5_2,1000,结构,s_q2_boot,,bootstrap 重采样次数 B
+F5_2,0.0000,实测,f52_freq_lo,t43_f52_freq_lo,入选频率下界
+F5_2,1.0000,实测,f52_freq_hi,t43_f52_freq_hi,入选频率上界
+F5_2,3,代号,k_top3,,Top-3 的位置编号（非数值）
+F5_2,1,代号,k_top1,,第 1 位的位置编号（非数值）
+F5_3,29,实测,f53_nonzero_p1p2,t43_f53_nonzero_p1p2,P1 与 P2 交集非零的维数
+F5_3,49,结构,s_q2_def_p1p2,,P1 与 X 配对的可定义维数（P1-P2 与 P1-P3 均为 49）
+F5_3,0.2,实测,f53_jac_med_p1p2,t43_f53_jac_med_p1p2,P1 与 P2 的逐维 Jaccard 中位
+F5_3,46,实测,f53_zero_p1p3,t43_f53_zero_p1p3,P1 与 P3 零重合的维数
+F5_3,44,实测,f53_zero_p2p3,t43_f53_zero_p2p3,P2 与 P3 零重合的维数
+F5_3,48,结构,s_q2_def_p2p3,,P2 与 P3 的可定义维数
+F5_3,0.001,口径,c_fdr_q001,,P3 敏感性口径的 BH-FDR q（主口径 q=0.05）
+F6_1,5,结构,s_q3_folds,,交叉验证折数
+F6_1,0.990,实测,f61_c14_min,t43_f61_c14_min,C1-C4 的 p_mig 最小值
+F6_1,1.0,实测,f61_pmig_top,t43_f61_pmig_top,p_mig 的上界（C2/C4 恒取此值）
+F6_1,0.30,口径,c_pmig,,主判据 A 的 p_mig 下限（§3.3.6(e)）
+F6_1,0,实测,f61_c0_pmig,t43_f61_c0_pmig,C0 不迁移基线的 p_mig 恒值
+F6_1,0.60,口径,c_disp,,主判据 B 的离散度比下限（§3.3.6(e)）
+F6_1,0.971154,实测,f61_pmig_r1,t40c_pmig_r1,C5 的 p_mig 中位（单线程 R1 现役口径）
+F6_1,0.988918,实测,f61_disp_r1,t40c_dis_r1,C5 的离散度比中位（单线程 R1）
+F6_1,0.966346,实测,f61_pmig_r0,t40c_pmig_r0,C5 的 p_mig 中位（默认线程 R0）
+F6_1,0.985443,实测,f61_disp_r0,t40c_dis_r0,C5 的离散度比中位（默认线程 R0）
+F6_2,5,结构,s_q3_folds,,5 折均值
+F6_2,0.384059,实测,f62_dia_r1,t40c_c5_dia_r1,C5 的 Diacetyl 超阈比例（R1）
+F6_2,0.417639,实测,f62_dia_r0,t40c_c5_dia_r0,C5 的 Diacetyl 超阈比例（R0）
+F6_2,0.033580,实测,f62_disp,t40c_anchor_abs,该格的跨线程位移（=R0-R1）
+F6_3,95%,口径,c_ci,,CI 置信水平
+F6_3,13,结构,s_q3_styles,,Track A 逐风格条目数＝可用风格数（亦为 CI 总条数）
+F6_3,0,口径,c_zero,,判据参照零线（CI 是否含 0）
+F6_3,-0.0329,实测,f63_dt,q35b_dT_r1,Track B 五折 Δ 的均值（单线程）
+F6_4,13,结构,s_q3_styles,,可用风格数
+F6_4,0,口径,c_zero,,基准面参照零线（不是与 0 对照）
+F6_5,50,结构,s_q1_dims,,维度数（亦为档位全中的分母）
+F6_5,0,实测,f65_dmax,t43_f65_dmax,档位差的最大绝对值（全 0 即全中）
+F6_5,0.161,实测,f65_ymax,t43_f65_ymax,标准化连续偏差的最大值
+F6_5,0.048,实测,f65_ymed,t43_f65_ymed,标准化连续偏差的中位
+F6_5,-0.0024,实测,f65_rho,t43_f65_rho,|Δ|/σ_j 与可预测性的 Spearman 秩相关（≈0，证伪放大说）
+F6_5,0.99,实测,f65_p,t43_f65_p,上述秩相关的双侧 p（渐近 t 近似 df=48）

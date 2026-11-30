@@ -1,0 +1,16 @@
+# 环境快照：产出本支撑材料全部数值所用的 Python 依赖
+# 生成口径：扫描入包脚本的第三方 import，逐项取 importlib.metadata.version()（非手抄）
+# 生成时间：2026-10-25　｜　解释器：CPython 3.13.14（requirements.txt 不约束解释器，见 state/复现性声明.json）
+# 用法：python -m venv .venv && .venv/Scripts/pip install -r config/requirements.txt
+# 核验：python 证据/Q4/q5l_依赖清单核验.py   （缺项/版本不符会以非零退出码退出）
+numpy==2.5.3
+pandas==3.0.5
+scikit-learn==1.9.1
+scipy==1.18.1
+torch==2.14.0
+matplotlib==3.11.2
+openpyxl==3.1.5
+joblib==1.6.0
+networkx==3.7
+xgboost==3.4.1
+pypdf==6.19.0

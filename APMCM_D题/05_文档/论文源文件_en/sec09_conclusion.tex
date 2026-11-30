@@ -1,0 +1,34 @@
+\section{Conclusions}
+\label{sec:conclusion}
+
+\textbf{A falsifiable screening chain was delivered, not a single perfect
+material.} P1 delivers a ranked candidate list from the non-encodable arm
+(seven-family median OOF $\rho=0.9289$ as a pooled upper bound, $0.9165$ under
+the strict \code{02-only} caliber). P2 and P3 build canonical upper-triangular
+QUBO matrices from the rank-16 bilinear surrogate (manifold deviation of order
+$10^{-15}$; critical penalties $\lamstar=1.4024$ and $2.2447$) and, by the
+pre-registered criteria, deliver candidate sets rather than unique answers:
+$3$ or $8$ pairs headed by \pair{La}{Si} for P2, and $5$ or $14$ pairs headed
+by $\xO$/\pair{Ca}{Te} for P3. The same chain also discloses that
+$\xO$/\pair{Ca}{Te} ranks only $52$nd inside its own family against a true
+$V=2.3798$, which shows that the family choice is not physically identifiable.
+
+\textbf{The hardware and solver bottlenecks were quantified and attributed.}
+Under the official Kaiwu SDK Ising $A$ matrix and $\lam=2\lamstar$, the in-block
+gauge makes P3 order-preserving from $8$ bits onward but allows only one pair to
+be delivered, while P2 still needs $11$ bits ($\mathrm{maxDeliverableK}=3$ at
+$8$ bits). On the v2 instance actually submitted to the Qboson hardware, $0$ of
+$14$ returned samples were feasible; the cause is not quantisation noise but
+the off-manifold fixed point $k^{*}=26$ produced by field centring, confirmed by
+a mean of $25.8$ ones per block in the returned samples, and the conventional
+bit-flip sampler is independently blocked by the barrier ratio
+$\lam/\dtyp=1945.03$.
+
+\textbf{The claims interlock, so that falsifying one downgrades the rest.} The
+accuracy--encodability trade-off, the $\lam$ safety margin and the $86.3\times$
+upper-bound counterexample, the pair-level leave-out with its bootstrap grading,
+and the $k^{*}=26$ hardware attribution form a system of mutual constraints. If
+a later experiment refutes any single link---a stable P2 optimum under
+leave-out, a feasible $8$-bit sample, or an identifiable family choice---the
+corresponding claim strength must be reduced, and the paper says in advance
+which claim that would be.

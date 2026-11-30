@@ -1,0 +1,487 @@
+{
+ "schema": "apmcm-d/audit@1",
+ "raw_dir": "data/raw/2026 APMCM Problem D/date (working tree)",
+ "files": {
+  "train": {
+   "name": "02_castelli_train.csv",
+   "rows": 11256,
+   "cols": [
+    "id",
+    "formula",
+    "A",
+    "B",
+    "X",
+    "a_eq_b",
+    "a_lat",
+    "volume",
+    "e_form",
+    "gap",
+    "gap_is_direct",
+    "vbm",
+    "cbm",
+    "mu_b",
+    "fermi_level",
+    "fermi_width",
+    "v_form",
+    "v_gap_low",
+    "v_gap_high",
+    "v_vbm",
+    "v_cbm",
+    "V"
+   ],
+   "sha256": "973e6a6d39e1846338f4df8870b0e223d573849d38b10eeddc70f11e6e5918f3",
+   "bytes": 1861154
+  },
+  "val": {
+   "name": "03_castelli_val.csv",
+   "rows": 3969,
+   "cols": [
+    "id",
+    "formula",
+    "A",
+    "B",
+    "X",
+    "a_eq_b",
+    "a_lat",
+    "volume",
+    "e_form",
+    "gap",
+    "gap_is_direct",
+    "vbm",
+    "cbm",
+    "mu_b",
+    "fermi_level",
+    "fermi_width",
+    "v_form",
+    "v_gap_low",
+    "v_gap_high",
+    "v_vbm",
+    "v_cbm",
+    "V"
+   ],
+   "sha256": "42a62b0fa114a736ea5003ad48615359d8d1046bf73286c8ccefc5a386df2d3d",
+   "bytes": 656072
+  },
+  "holdout": {
+   "name": "04_castelli_test_holdout.csv",
+   "rows": 3703,
+   "cols": [
+    "id",
+    "formula",
+    "A",
+    "B",
+    "X",
+    "a_eq_b"
+   ],
+   "sha256": "8ed9d46b8c134ce55a633df768acbd0ce2beff4e49df4ee5bc41f06d71c58d52",
+   "bytes": 94175
+  },
+  "no_physics": {
+   "name": "06_castelli_no_physics.csv",
+   "rows": 15225,
+   "cols": [
+    "id",
+    "formula",
+    "A",
+    "B",
+    "X",
+    "a_eq_b"
+   ],
+   "sha256": "73bfe2c23cc5a8248137492beeae63e39f56dc8c0bf5df679792db424de8edeb",
+   "bytes": 387725
+  },
+  "q2_pool": {
+   "name": "07_castelli_q2_pool.csv",
+   "rows": 2704,
+   "cols": [
+    "id",
+    "formula",
+    "A",
+    "B",
+    "X",
+    "a_eq_b"
+   ],
+   "sha256": "a0cd72b4b0ca52269277d4e8287da92d8d8751a291733586fba8a08d8d3f91fe",
+   "bytes": 70389
+  },
+  "q3_pool": {
+   "name": "08_castelli_q3_pool.csv",
+   "rows": 8112,
+   "cols": [
+    "id",
+    "formula",
+    "A",
+    "B",
+    "X",
+    "a_eq_b"
+   ],
+   "sha256": "d09da16984ab90b110c934bdd51e129818d5d527d75854f74acf8c98d73b941b",
+   "bytes": 205778
+  },
+  "q2_blind": {
+   "name": "11_castelli_q2_pool_blind.csv",
+   "rows": 529,
+   "cols": [
+    "id",
+    "formula",
+    "A",
+    "B",
+    "X",
+    "a_eq_b"
+   ],
+   "sha256": "8227db4320dd5a435e993a261ede446ee2068382ee8e4648152fd42a593c0721",
+   "bytes": 13759
+  },
+  "q3_blind": {
+   "name": "12_castelli_q3_pool_blind.csv",
+   "rows": 1587,
+   "cols": [
+    "id",
+    "formula",
+    "A",
+    "B",
+    "X",
+    "a_eq_b"
+   ],
+   "sha256": "321cef2c4fafcf66b7141360e7dc247b9f6f71ac60c6206c0f910303a3f67868",
+   "bytes": 40221
+  }
+ },
+ "checks": {
+  "grid": {
+   "n_A": 52,
+   "n_B": 52,
+   "n_X": 7,
+   "product": 18928,
+   "rows": 15225,
+   "unique_triples": 15225,
+   "max_dupe": 1,
+   "id_min": 0,
+   "id_max": 18926,
+   "xA_same_set": true,
+   "a_eq_b_rows": 294,
+   "a_eq_b_consistent": true
+  },
+  "split": {
+   "pairs": {
+    "train": 1608,
+    "val": 567,
+    "holdout": 529
+   },
+   "pair_overlap": {
+    "train_val": 0,
+    "train_holdout": 0,
+    "val_holdout": 0
+   },
+   "rows_per_split": {
+    "train": 11256,
+    "val": 3969,
+    "holdout": 3703
+   },
+   "rows_sum": 18928,
+   "ids_disjoint": {
+    "train_val": 0,
+    "train_holdout": 0,
+    "val_holdout": 0
+   },
+   "no_physics_eq_train_union_val": true,
+   "holdout_eq_complement": true,
+   "pool_q2_eq_all_NO2": true,
+   "pool_q3_eq_all_three": true,
+   "q2_blind_eq_pool_intersect_holdout": true,
+   "q3_blind_eq_pool_intersect_holdout": true
+  },
+  "missing": {
+   "train": {
+    "id": 0,
+    "formula": 0,
+    "A": 0,
+    "B": 0,
+    "X": 0,
+    "a_eq_b": 0,
+    "a_lat": 0,
+    "volume": 0,
+    "e_form": 0,
+    "gap": 0,
+    "gap_is_direct": 0,
+    "vbm": 0,
+    "cbm": 0,
+    "mu_b": 0,
+    "fermi_level": 0,
+    "fermi_width": 0,
+    "v_form": 0,
+    "v_gap_low": 0,
+    "v_gap_high": 0,
+    "v_vbm": 0,
+    "v_cbm": 0,
+    "V": 0
+   },
+   "val": {
+    "id": 0,
+    "formula": 0,
+    "A": 0,
+    "B": 0,
+    "X": 0,
+    "a_eq_b": 0,
+    "a_lat": 0,
+    "volume": 0,
+    "e_form": 0,
+    "gap": 0,
+    "gap_is_direct": 0,
+    "vbm": 0,
+    "cbm": 0,
+    "mu_b": 0,
+    "fermi_level": 0,
+    "fermi_width": 0,
+    "v_form": 0,
+    "v_gap_low": 0,
+    "v_gap_high": 0,
+    "v_vbm": 0,
+    "v_cbm": 0,
+    "V": 0
+   }
+  },
+  "duplicates": {
+   "train": 0,
+   "val": 0,
+   "holdout": 0,
+   "no_physics": 0,
+   "q2_pool": 0,
+   "q3_pool": 0,
+   "q2_blind": 0,
+   "q3_blind": 0
+  },
+  "V_recompute": {
+   "train": {
+    "max_abs_diff_V": 1.018944400499322e-05,
+    "p99_abs_diff_V": 7.493940005787181e-06,
+    "n_V_mismatch_gt_1e-4": 0,
+    "max_abs_diff_each": {
+     "v_form": 1.4210854715202004e-14,
+     "v_gap_low": 8.881784197001252e-16,
+     "v_gap_high": 7.105427357601002e-15,
+     "v_vbm": 5.872955994412621e-06,
+     "v_cbm": 1.0189444008545934e-05,
+     "V": 1.018944400499322e-05
+    }
+   },
+   "val": {
+    "max_abs_diff_V": 1.0189444012098647e-05,
+    "p99_abs_diff_V": 7.585183842451223e-06,
+    "n_V_mismatch_gt_1e-4": 0,
+    "max_abs_diff_each": {
+     "v_form": 1.4210854715202004e-14,
+     "v_gap_low": 8.881784197001252e-16,
+     "v_gap_high": 1.4210854715202004e-14,
+     "v_vbm": 4.985104005150731e-06,
+     "v_cbm": 1.0189444008545934e-05,
+     "V": 1.0189444012098647e-05
+    }
+   }
+  },
+  "rarity": {
+   "train_val": {
+    "train": {
+     "n": 11256,
+     "V0": 0,
+     "V_lt_0.1": 20,
+     "V_lt_0.5": 49,
+     "V_lt_1": 83,
+     "V_lt_2": 128,
+     "V_lt_5": 222,
+     "V_min": 0.0004,
+     "V_q01": 1.6129078,
+     "V_median": 22.313827,
+     "V_mean": 24.21954548516347,
+     "V_max": 108.955819
+    },
+    "val": {
+     "n": 3969,
+     "V0": 0,
+     "V_lt_0.1": 4,
+     "V_lt_0.5": 18,
+     "V_lt_1": 27,
+     "V_lt_2": 41,
+     "V_lt_5": 70,
+     "V_min": 0.0196,
+     "V_q01": 1.98784768,
+     "V_median": 22.420024,
+     "V_mean": 24.472819798437893,
+     "V_max": 90.800731
+    }
+   },
+   "train_val_physics_feasible_count": 0,
+   "train_val_near_feasible_relaxed_count": 16,
+   "x_family_counts": {
+    "FNO": 2175,
+    "FO2": 2175,
+    "N2O": 2175,
+    "N3": 2175,
+    "NO2": 2175,
+    "O2S": 2175,
+    "O3": 2175
+   },
+   "gap_zero_fraction": 0.9623645320197044,
+   "gap_zero_rows": 14652,
+   "V_lt_0.5_by_X": {
+    "FNO": 9,
+    "FO2": 11,
+    "N2O": 7,
+    "NO2": 10,
+    "O2S": 15,
+    "O3": 15
+   },
+   "V_lt_1_by_X": {
+    "FNO": 13,
+    "FO2": 19,
+    "N2O": 10,
+    "NO2": 14,
+    "O2S": 26,
+    "O3": 28
+   }
+  },
+  "ranges": {
+   "a_lat": {
+    "min": 3.298508,
+    "max": 5.649884,
+    "mean": 4.142216444597701,
+    "std": 0.3057214062774973
+   },
+   "volume": {
+    "min": 35.888271,
+    "max": 180.351026,
+    "mean": 72.25017719737274,
+    "std": 16.645476943560215
+   },
+   "e_form": {
+    "min": -0.58,
+    "max": 5.16,
+    "mean": 1.477334646962233,
+    "std": 0.7372146276695696
+   },
+   "gap": {
+    "min": 0.0,
+    "max": 7.0,
+    "mean": 0.06811822660098521,
+    "std": 0.4499930363208577
+   },
+   "vbm": {
+    "min": 4.264696,
+    "max": 9.410918,
+    "mean": 5.859671309293925,
+    "std": 0.5027171003789628
+   },
+   "cbm": {
+    "min": 1.474852,
+    "max": 7.222349,
+    "mean": 5.791520241970444,
+    "std": 0.5232411676662602
+   },
+   "mu_b": {
+    "min": -5.763449,
+    "max": 9.253079,
+    "mean": 0.8838186718555008,
+    "std": 1.71293511948129
+   },
+   "fermi_level": {
+    "min": -0.095782,
+    "max": 0.524917,
+    "mean": 0.21418865307060758,
+    "std": 0.08267179646125918
+   },
+   "fermi_width": {
+    "min": 0.001837,
+    "max": 0.003675,
+    "mean": 0.0023621428571428565,
+    "std": 0.0008303510325455467
+   }
+  },
+  "condition_counts": {
+   "e_form_lt_0.21": 231,
+   "gap_in_1.4_3.1": 162,
+   "vbm_gt_5.73": 9247,
+   "cbm_lt_4.50": 183
+  },
+  "pair_level": {
+   "n_pairs": 2175,
+   "pair_min_V_median": 16.438022,
+   "pair_min_V_lt_1": 97,
+   "pair_min_V_lt_5": 230,
+   "pair_min_V_min": 0.0004
+  }
+ },
+ "sha256_public_raw": {
+  "02_castelli_train.csv": "973e6a6d39e1846338f4df8870b0e223d573849d38b10eeddc70f11e6e5918f3",
+  "03_castelli_val.csv": "42a62b0fa114a736ea5003ad48615359d8d1046bf73286c8ccefc5a386df2d3d",
+  "04_castelli_test_holdout.csv": "8ed9d46b8c134ce55a633df768acbd0ce2beff4e49df4ee5bc41f06d71c58d52",
+  "06_castelli_no_physics.csv": "73bfe2c23cc5a8248137492beeae63e39f56dc8c0bf5df679792db424de8edeb",
+  "07_castelli_q2_pool.csv": "a0cd72b4b0ca52269277d4e8287da92d8d8751a291733586fba8a08d8d3f91fe",
+  "08_castelli_q3_pool.csv": "d09da16984ab90b110c934bdd51e129818d5d527d75854f74acf8c98d73b941b",
+  "11_castelli_q2_pool_blind.csv": "8227db4320dd5a435e993a261ede446ee2068382ee8e4648152fd42a593c0721",
+  "12_castelli_q3_pool_blind.csv": "321cef2c4fafcf66b7141360e7dc247b9f6f71ac60c6206c0f910303a3f67868",
+  "README_数据集说明.md": "d55948388b81522ebb9cbb6b2b16493c0a2d19fe005075d84e56853e5487f79e"
+ },
+ "elements": [
+  "Ag",
+  "Al",
+  "As",
+  "Au",
+  "B",
+  "Ba",
+  "Be",
+  "Bi",
+  "Ca",
+  "Cd",
+  "Co",
+  "Cr",
+  "Cs",
+  "Cu",
+  "Fe",
+  "Ga",
+  "Ge",
+  "Hf",
+  "Hg",
+  "In",
+  "Ir",
+  "K",
+  "La",
+  "Li",
+  "Mg",
+  "Mn",
+  "Mo",
+  "Na",
+  "Nb",
+  "Ni",
+  "Os",
+  "Pb",
+  "Pd",
+  "Pt",
+  "Rb",
+  "Re",
+  "Rh",
+  "Ru",
+  "Sb",
+  "Sc",
+  "Si",
+  "Sn",
+  "Sr",
+  "Ta",
+  "Te",
+  "Ti",
+  "Tl",
+  "V",
+  "W",
+  "Y",
+  "Zn",
+  "Zr"
+ ],
+ "x_families": [
+  "FNO",
+  "FO2",
+  "N2O",
+  "N3",
+  "NO2",
+  "O2S",
+  "O3"
+ ]
+}

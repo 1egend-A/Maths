@@ -1,0 +1,219 @@
+序号,列名,化学名,单位,量纲组,量纲域,origin_paper,name_2csv,池,边界项,判定依据,在官方6csv
+1,acetaldehyde,Acetaldehyde,mg/L,A,log10,Yeast,Acetaldehyde,香气池,,单一化合物实测,是
+2,CS2,Carbon disulfide,ug/L,A,log10,Yeast,Carbon disulfide,香气池,,单一化合物实测,是
+3,DES,Diethyl sulfide,ug/L,A,log10,Yeast,Diethyl sulfide,香气池,,单一化合物实测,是
+4,DMS,Dimethyl sulfide,ug/L,A,log10,Malt,Dimethyl sulfide,香气池,,单一化合物实测,是
+5,ethyl_2.methyl_butyrate,Ethyl 2-methylbutyrate,mg/L,A,log10,Others,Ethyl 2-methylbutyrate,香气池,,单一化合物实测,是
+6,ethyl_acetate,Ethyl acetate,mg/L,A,log10,Yeast,Ethyl acetate,香气池,,单一化合物实测,是
+7,ethyl_decanoate,Ethyl decanoate,mg/L,A,log10,Yeast,Ethyl decanoate,香气池,,单一化合物实测,是
+8,ethyl_hexanoate,Ethyl hexanoate,mg/L,A,log10,Yeast,Ethyl hexanoate,香气池,,单一化合物实测,是
+9,ethyl_isovalerate,Ethyl 3-methylbutyrate,mg/L,A,log10,Others,Ethyl 3-methylbutyrate,香气池,,单一化合物实测,是
+10,ethyl_octanoate,Ethyl octanoate,mg/L,A,log10,Yeast,Ethyl octanoate,香气池,,单一化合物实测,是
+11,ethyl_propionate,Ethyl propionate,mg/L,A,log10,Yeast,Ethyl propionate,香气池,,单一化合物实测,是
+12,H2S,Hydrogen sulfide,ug/L,A,log10,Yeast,Hydrogen sulfide,香气池,,单一化合物实测,是
+13,isoamyl_alcohol,Isoamyl alcohol,mg/L,A,log10,Yeast,Isoamyl alcohol,香气池,,单一化合物实测,是
+14,isobutanol,Isobutanol,mg/L,A,log10,Yeast,Isobutanol,香气池,,单一化合物实测,是
+15,isobutyl_acetate,Isobutyl acetate,mg/L,A,log10,Yeast,Isobutyl acetate,香气池,,单一化合物实测,是
+16,isopentyl_acetate,Isoamyl acetate,mg/L,A,log10,Yeast,Isoamyl acetate,香气池,,单一化合物实测,是
+17,MeSH,Methanethiol,ug/L,A,log10,Yeast,Methanethiol,香气池,,单一化合物实测,是
+18,octyl_acetate,Octyl acetate,mg/L,A,log10,Yeast,Octyl acetate,香气池,,单一化合物实测,是
+19,phenethyl_acetate,Phenethyl acetate,mg/L,A,log10,Yeast,Phenethyl acetate,香气池,,单一化合物实测,是
+20,phenethyl_alcohol,Phenethyl alcohol,mg/L,A,log10,Yeast,Phenethyl alcohol,香气池,,单一化合物实测,是
+21,X4VG,4-vinylguaiacol,mg/L,A,log10,Yeast,4-vinylguaiacol,香气池,,单一化合物实测,是
+22,SO2.mg.L.,Sulfur dioxide,mg/L,A,log10,Yeast,Sulfur dioxide,香气池,,单一化合物实测,是
+23,acetic_acid.g.L.,Acetic acid,g/L,A,log10,Wild flora,Acetic acid,香气池,,单一化合物实测,是
+24,ammonia.mg.L.,Ammonia,mg/L,A,log10,Malt,Ammonia,香气池,,单一化合物实测,是
+25,lactic_acid.mg.L.,Lactic acid,mg/L,A,log10,Wild flora,Lactic acid,香气池,,单一化合物实测,是
+26,glycerol,Glycerol,g/L,A,log10,Yeast,Glycerol,香气池,,单一化合物实测,是
+27,ethanol..v.v.,Ethanol,v/v,A,log10,Yeast,Ethanol,香气池,,单一化合物实测,是
+28,CO2.PSI.,Carbon dioxide,PSI,A,log10,Others,Carbon dioxide,香气池,CO2 边界项（非呈香，PSI）,单一化合物实测,是
+29,X1.propanol,1-propanol,,C,log10,Yeast,1-propanol,香气池,,单一化合物实测,否
+30,X2.3.butanedione,Diacetyl,mg/L,B,linear,Yeast,Diacetyl,香气池,,单一化合物实测,是
+31,X3.methylbutanal,3-methylbutanal,A.U.,B,linear,Malt,3-methylbutanal,香气池,,单一化合物实测,否
+32,propylene.glycol,Propylene glycol,,C,log10,Others,Propylene glycol,香气池,,单一化合物实测,否
+33,propyl.acetate,N-propyl acetate,,C,log10,Yeast,N-propyl acetate,香气池,,单一化合物实测,否
+34,n.pentanol,N-pentanol,,C,log10,Yeast,N-pentanol,香气池,,单一化合物实测,否
+35,X2.methyl.1.butanol,2-methyl-1-butanol,,C,log10,Yeast,2-methyl-1-butanol,香气池,,单一化合物实测,否
+36,isopentyl.formate,Isopentyl formate,,C,log10,Yeast,Isopentyl formate,香气池,,单一化合物实测,否
+37,ethyl.isobutyrate,Ethyl isobutyrate,mg/L,B,linear,Yeast,Ethyl isobutyrate,香气池,,单一化合物实测,否
+38,X3.methyl.2.butenal,3-methyl-2-butenal,,C,log10,Internal standard solution,3-methyl-2-butenal,香气池,,单一化合物实测,否
+39,X2.methyltetrahydrofuran.3.one,2-methyltetrahydrofuran-3-one,mg/L,B,linear,Malt,2-methyltetrahydrofuran-3-one,香气池,,单一化合物实测,否
+40,ethyl.butyrate,Ethyl butyrate,mg/L,B,linear,Yeast,Ethyl butyrate,香气池,,单一化合物实测,否
+41,butyl.acetate,Butyl acetate,,C,log10,Yeast,Butyl acetate,香气池,,单一化合物实测,否
+42,methylpyrazine,Methylpyrazine,mg/L,B,linear,Malt,Methylpyrazine,香气池,,单一化合物实测,否
+43,furfural,Furfural,mg/L,B,linear,Malt,Furfural,香气池,,单一化合物实测,否
+44,ethyl.lactate,Ethyl lactate,,C,log10,Others,Ethyl lactate,香气池,,单一化合物实测,否
+45,X3Z.hexenol,Cis-3-hexenol,mg/L,B,linear,Hops,Cis-3-hexenol,香气池,,单一化合物实测,否
+46,n.hexanol,N-hexanol,mg/L,B,linear,Yeast,N-hexanol,香气池,,单一化合物实测,否
+47,styrene,Styrene,mg/L,B,linear,Yeast,Styrene,香气池,,单一化合物实测,否
+48,X2.furanmethanol,Furfuryl alcohol,,C,log10,Others,Furfuryl alcohol,香气池,,单一化合物实测,否
+49,X3.methyl.2.hexanol,3-methyl-2-hexanol,,C,log10,Yeast,3-methyl-2-hexanol,香气池,,单一化合物实测,否
+50,X3.furanmethanol,3-furanmethanol,,C,log10,Malt,3-furanmethanol,香气池,,单一化合物实测,否
+51,X2.acetylfuran,2-acetylfuran,,C,log10,Malt,2-acetylfuran,香气池,,单一化合物实测,否
+52,X2.6.dimethyl.pyrazine,"2,6-dimethylpyrazine",A.U.,C,log10,Malt,"2,6-dimethylpyrazine",香气池,,单一化合物实测,否
+53,amyl.acetate,Amyl acetate,mg/L,B,linear,Yeast,Amyl acetate,香气池,,单一化合物实测,否
+54,ethyl.tiglate,Ethyl tiglate,,C,log10,Yeast,Ethyl tiglate,香气池,,单一化合物实测,否
+55,benzaldehyde,Benzaldehyde,mg/L,B,linear,Yeast,Benzaldehyde,香气池,,单一化合物实测,否
+56,X5.methylfurfural,5-methylfurfural,mg/L,B,linear,Malt,5-methylfurfural,香气池,,单一化合物实测,否
+57,n.heptanol,N-heptanol,,C,log10,Yeast,N-heptanol,香气池,,单一化合物实测,否
+58,X1.octen.3.ol,1-octen-3-ol,,C,log10,Yeast,1-octen-3-ol,香气池,,单一化合物实测,否
+59,X3.methylthio.propanol,Methionol,,C,log10,Others,Methionol,香气池,,单一化合物实测,否
+60,isomaltol,Isomaltol,,C,log10,Malt,Isomaltol,香气池,,单一化合物实测,否
+61,X6.methyl.5.hepten.2.one,Methyl heptenone,,C,log10,Yeast,Methyl heptenone,香气池,,单一化合物实测,否
+62,X2.pentyl.furan,2-pentyl furan,,C,log10,Malt,2-pentyl furan,香气池,,单一化合物实测,否
+63,ethyl.hex..3E..enoate,Ethyl 3-hexanoate,,C,log10,Yeast,Ethyl 3-hexanoate,香气池,,单一化合物实测,否
+64,alpha.phellandrene,α-phellandrene,A.U.,C,log10,Hops,α-phellandrene,香气池,,单一化合物实测,否
+65,dehydroxy.cis.linalool.oxide,Dehydroxy-cis-linalool oxide,,C,log10,Hops,Dehydroxy-cis-linalool oxide,香气池,,单一化合物实测,否
+66,hexyl.acetate,Hexyl acetate,mg/L,B,linear,Yeast,Hexyl acetate,香气池,,单一化合物实测,否
+67,isopentyl.butanoate,Isopentyl butanoate,,C,log10,Yeast,Isopentyl butanoate,香气池,,单一化合物实测,否
+68,X2.ethyl.1.hexanol,2-ethyl-1-hexanol,,C,log10,Yeast,2-ethyl-1-hexanol,香气池,,单一化合物实测,否
+69,beta.phellandrene,Beta-phellandrene,,C,log10,Hops,Beta-phellandrene,香气池,,单一化合物实测,否
+70,limonene,Limonene,,C,log10,Hops,Limonene,香气池,,单一化合物实测,否
+71,eucalyptol,Eucalyptol,,C,log10,Hops,Eucalyptol,香气池,,单一化合物实测,否
+72,benzyl.alcohol,Benzyl alcohol,mg/L,B,linear,Hops,Benzyl alcohol,香气池,,单一化合物实测,否
+73,ethyl.hex..2E..enoate,Ethyl 2-hexenoate,,C,log10,Yeast,Ethyl 2-hexenoate,香气池,,单一化合物实测,否
+74,phenylacetaldehyde,Phenylacetaldehyde,mg/L,B,linear,Others,Phenylacetaldehyde,香气池,,单一化合物实测,否
+75,X.E..beta.ocimene,E-β-ocimene,mg/L,B,linear,Hops,E-β-ocimene,香气池,,单一化合物实测,否
+76,prenyl.isobutyrate,Prenyl isobutyrate,,C,log10,Yeast,Prenyl isobutyrate,香气池,,单一化合物实测,否
+77,ethyl.furoate,Ethyl furoate,,C,log10,Malt,Ethyl furoate,香气池,,单一化合物实测,否
+78,ortho.cresol,O-cresol,,C,log10,Yeast,O-cresol,香气池,,单一化合物实测,否
+79,ethyl.5.methylhexanoate,Ethyl 5-methylhexanoate,,C,log10,Yeast,Ethyl 5-methylhexanoate,香气池,,单一化合物实测,否
+80,X2.acetylpyrrole,2-acetylpyrrole,A.U.,C,log10,Malt,2-acetylpyrrole,香气池,,单一化合物实测,否
+81,isoamyl.lactate,Isoamyl lactate,,C,log10,Wild flora,Isoamyl lactate,香气池,,单一化合物实测,否
+82,n.octanol,N-octanol,,C,log10,Yeast,N-octanol,香气池,,单一化合物实测,否
+83,cis.linalool.oxide,Cis-linalool oxide,,C,log10,Hops,Cis-linalool oxide,香气池,,单一化合物实测,否
+84,meta.cymenene,Meta-cymenene,,C,log10,Hops,Meta-cymenene,香气池,,单一化合物实测,否
+85,terpinolene,Terpinolene,,C,log10,Spices,Terpinolene,香气池,,单一化合物实测,否
+86,linalool,Linalool,mg/L,B,linear,Hops,Linalool,香气池,,单一化合物实测,是
+87,nonan.2.ol,2-nonanol,,C,log10,Hops,2-nonanol,香气池,,单一化合物实测,否
+88,n.nonanal,N-nonanal,,C,log10,Yeast,N-nonanal,香气池,,单一化合物实测,否
+89,X2.methyl.benzofuran,2-methyl-benzofuran,,C,log10,Malt,2-methyl-benzofuran,香气池,,单一化合物实测,否
+90,heptyl.acetate,Heptyl acetate,,C,log10,Yeast,Heptyl acetate,香气池,,单一化合物实测,否
+91,X4.methyl.1.pentanol,4-methyl-1-pentanol,,C,log10,Yeast,4-methyl-1-pentanol,香气池,,单一化合物实测,否
+92,neo.allo.ocimene,Neo-allo-ocimene,,C,log10,Hops,Neo-allo-ocimene,香气池,,单一化合物实测,否
+93,x.methyl.1.octanol,X-methyl-1-octanol,,C,log10,Yeast,X-methyl-1-octanol,香气池,,单一化合物实测,否
+94,trans.dihydro.beta.terpineol,Trans-dihydro-β-terpineol,,C,log10,Spices,Trans-dihydro-β-terpineol,香气池,,单一化合物实测,否
+95,cis.beta.terpineol,Cis-β-terpineol,,C,log10,Hops,Cis-β-terpineol,香气池,,单一化合物实测,否
+96,y.methyl.1.octanol,Y-methyl-1-octanol,,C,log10,Yeast,Y-methyl-1-octanol,香气池,,单一化合物实测,否
+97,camphor,Camphor,,C,log10,Spices,Camphor,香气池,,单一化合物实测,否
+98,isobutyl.hexanoate,Isobutyl hexanoate,,C,log10,Yeast,Isobutyl hexanoate,香气池,,单一化合物实测,否
+99,nerol.oxide,Nerol oxide,,C,log10,Hops,Nerol oxide,香气池,,单一化合物实测,否
+100,X.E..2.nonenal,E-2-nonenal,mg/L,B,linear,Others,E-2-nonenal,香气池,,单一化合物实测,否
+101,cis.dihydro.beta.terpineol,Cis-dihydro-β-terpineol,,C,log10,Hops,Cis-dihydro-β-terpineol,香气池,,单一化合物实测,否
+102,X4.ethyl.phenol,4-ethyl-phenol,A.U.,C,log10,Wild flora,4-ethyl-phenol,香气池,,单一化合物实测,否
+103,isoborneol,Isoborneol,,C,log10,Others,Isoborneol,香气池,,单一化合物实测,否
+104,ethyl.benzoate,Ethyl benzoate,,C,log10,Yeast,Ethyl benzoate,香气池,,单一化合物实测,否
+105,n.nonanol,N-nonanol,,C,log10,Yeast,N-nonanol,香气池,,单一化合物实测,否
+106,terpinen.4.ol,Terpinen-4-ol,,C,log10,Spices,Terpinen-4-ol,香气池,,单一化合物实测,否
+107,diethyl.succinate,Diethyl succinate,mg/L,B,linear,Yeast,Diethyl succinate,香气池,,单一化合物实测,否
+108,vinyl.caprylate,Vinyl caprylate,,C,log10,Yeast,Vinyl caprylate,香气池,,单一化合物实测,否
+109,X1.alpha.terpineol,Alpha-terpineol,mg/L,B,linear,Hops,Alpha-terpineol,香气池,,单一化合物实测,是
+110,ethyl..E..linalool,Ethyl linalool,,C,log10,Hops,Ethyl linalool,香气池,,单一化合物实测,否
+111,ethyl.nicotinate,Ethyl nicotinate,mg/L,B,linear,Others,Ethyl nicotinate,香气池,,单一化合物实测,否
+112,citronellol,Citronellol,mg/L,B,linear,Hops,Citronellol,香气池,,单一化合物实测,是
+113,nerol,Nerol,,C,log10,Hops,Nerol,香气池,,单一化合物实测,否
+114,hydroxy.methyl.furfural,5-hydroxymethylfurfural,,C,log10,Malt,5-hydroxymethylfurfural,香气池,,单一化合物实测,否
+115,E.ocimenone,Ocimenone,,C,log10,Hops,Ocimenone,香气池,,单一化合物实测,否
+116,cumin.aldehyde,Cumin aldehyde,,C,log10,Spices,Cumin aldehyde,香气池,,单一化合物实测,否
+117,ethyl.phenylacetate,Ethyl phenylacetate,,C,log10,Yeast,Ethyl phenylacetate,香气池,,单一化合物实测,否
+118,isopentyl.hexanoate,Isopentyl hexanoate,,C,log10,Yeast,Isopentyl hexanoate,香气池,,单一化合物实测,否
+119,geraniol,Geraniol,mg/L,B,linear,Hops,Geraniol,香气池,,单一化合物实测,是
+120,beta.cyclohomocitral,β-cyclohomocitral,,C,log10,Hops,β-cyclohomocitral,香气池,,单一化合物实测,否
+121,E.cinnamaldehyde,Cinnamaldehyde,,C,log10,Spices,Cinnamaldehyde,香气池,,单一化合物实测,否
+122,n.decanol,N-decanol,,C,log10,Yeast,N-decanol,香气池,,单一化合物实测,否
+123,neryl.formate,Neryl formate,,C,log10,Hops,Neryl formate,香气池,,单一化合物实测,否
+124,X4.ethyl.guaiacol,4-ethyl-guaiacol,A.U.,C,log10,Wild flora,4-ethyl-guaiacol,香气池,,单一化合物实测,否
+125,X2.undecanone,2-undecanone,A.U.,C,log10,Hops,2-undecanone,香气池,,单一化合物实测,否
+126,trans.dihydro.alpha.terpinyl.acetate,Trans-dihydro-α-terpinyl acetate,,C,log10,Hops,Trans-dihydro-α-terpinyl acetate,香气池,,单一化合物实测,否
+127,terpinen.4.ol.acetate,Terpinen-4-ol acetate,,C,log10,Hops,Terpinen-4-ol acetate,香气池,,单一化合物实测,否
+128,X2.undecanol,2-undecanol,,C,log10,Hops,2-undecanol,香气池,,单一化合物实测,否
+129,delta.terpinyl.acetate,Terpiryl acetate,,C,log10,Hops,Terpiryl acetate,香气池,,单一化合物实测,否
+130,X.E.E..2.4.decadienal,"E,E-2,4-decadienal",mg/L,B,linear,Others,"E,E-2,4-decadienal",香气池,,单一化合物实测,否
+131,methyl.geranate,Methyl geranate,,C,log10,Hops,Methyl geranate,香气池,,单一化合物实测,否
+132,car.3.en.2.one,Car-3-en-2-one,,C,log10,Hops,Car-3-en-2-one,香气池,,单一化合物实测,否
+133,dimethoxy..E..citral,Dimethoxy-E-citral,,C,log10,Hops,Dimethoxy-E-citral,香气池,,单一化合物实测,否
+134,X2.butyloctanoate,2-butyl octanoate,,C,log10,Yeast,2-butyl octanoate,香气池,,单一化合物实测,否
+135,X4.methoxysalicylaldehyde,4-methoxysalicylaldehyde,,C,log10,Spices,4-methoxysalicylaldehyde,香气池,,单一化合物实测,否
+136,ethyl.hydrocinnamate,Ethyl hydrocinnamate,,C,log10,Spices,Ethyl hydrocinnamate,香气池,,单一化合物实测,否
+137,eugenol,Eugenol,mg/L,B,linear,Spices,Eugenol,香气池,,单一化合物实测,否
+138,gamma.nonalactone,Gamma-nonalactone,mg/L,B,linear,Yeast,Gamma-nonalactone,香气池,,单一化合物实测,否
+139,methyl.para.anisate,Methyl para-anisate,,C,log10,Spices,Methyl para-anisate,香气池,,单一化合物实测,否
+140,X.E..beta.damascenone,E-β-damascenone,mg/L,B,linear,Hops,E-β-damascenone,香气池,,单一化合物实测,否
+141,ethyl..9..decenoate,Ethyl 9-decenoate,,C,log10,Yeast,Ethyl 9-decenoate,香气池,,单一化合物实测,否
+142,vanillin,Vanillin,,C,log10,Others,Vanillin,香气池,,单一化合物实测,否
+143,geosmin,Geosmin,,C,log10,Wild flora,Geosmin,香气池,,单一化合物实测,否
+144,dodecanal,Dodecanal,,C,log10,Spices,Dodecanal,香气池,,单一化合物实测,否
+145,X4.8.alpha.epoxy.caryophyllane,"4,8-α-epoxy-caryophyllane",,C,log10,Hops,"4,8-α-epoxy-caryophyllane",香气池,,单一化合物实测,否
+146,E.caryophyllene,Caryophyllene,mg/L,B,linear,Hops,Caryophyllene,香气池,,单一化合物实测,是
+147,X.E..alpha.ionone,E-α-ionone,,C,log10,Hops,E-α-ionone,香气池,,单一化合物实测,否
+148,perillyl.acetate,Perillyl acetate,,C,log10,Spices,Perillyl acetate,香气池,,单一化合物实测,否
+149,beta.humulene,β-humulene,,C,log10,Hops,β-humulene,香气池,,单一化合物实测,否
+150,X2.phenyl.ethyl.butyrate,2-phenyl ethyl butyrate,,C,log10,Yeast,2-phenyl ethyl butyrate,香气池,,单一化合物实测,否
+151,X.Z..beta.farnesene,Z-β-farnesene,,C,log10,Hops,Z-β-farnesene,香气池,,单一化合物实测,否
+152,pentyl.octanoate,Pentyl octanoate,,C,log10,Yeast,Pentyl octanoate,香气池,,单一化合物实测,否
+153,X.E..beta.farnesene,E-β-farnesene,,C,log10,Hops,E-β-farnesene,香气池,,单一化合物实测,否
+154,X2.methylbutyl.octanoate,2-methylbutyl octanoate,,C,log10,Yeast,2-methylbutyl octanoate,香气池,,单一化合物实测,否
+155,alpha.humulene,Alpha-humulene,mg/L,B,linear,Hops,Alpha-humulene,香气池,,单一化合物实测,是
+156,neryl.propanoate,Neryl propanoate,,C,log10,Hops,Neryl propanoate,香气池,,单一化合物实测,否
+157,X9.epi..E..caryophyllene,9-epi-E-caryophyllene,,C,log10,Hops,9-epi-E-caryophyllene,香气池,,单一化合物实测,否
+158,ethyl..E..cinnamate,Ethyl cinnamate,,C,log10,Others,Ethyl cinnamate,香气池,,单一化合物实测,否
+159,linalool.isovalerate,Linalool isovalerate,,C,log10,Hops,Linalool isovalerate,香气池,,单一化合物实测,否
+160,alpha.terpinyl.isobutanoate,α-terpinyl isobutanoate,,C,log10,Hops,α-terpinyl isobutanoate,香气池,,单一化合物实测,否
+161,n.dodecanol,N-dodecanol,,C,log10,Yeast,N-dodecanol,香气池,,单一化合物实测,否
+162,germacrene.D,Germacrene D,,C,log10,Hops,Germacrene D,香气池,,单一化合物实测,否
+163,X.E..beta.ionone,E-β-ionone,,C,log10,Hops,E-β-ionone,香气池,,单一化合物实测,否
+164,valencene,Valencene,,C,log10,Spices,Valencene,香气池,,单一化合物实测,否
+165,neryl.isobutanoate,Neryl isobutanoate,,C,log10,Hops,Neryl isobutanoate,香气池,,单一化合物实测,否
+166,E.methyl.isoeugenol,Methyl isoeugenol,,C,log10,Spices,Methyl isoeugenol,香气池,,单一化合物实测,否
+167,X.Z..dihydro.apofarnesal,Z-dihydro-apofarnesal,,C,log10,Hops,Z-dihydro-apofarnesal,香气池,,单一化合物实测,否
+168,butylated.hydroxytoluene,Butylated hydroxytoluene,,C,log10,Others,Butylated hydroxytoluene,香气池,,单一化合物实测,否
+169,X.E..dihydro.apofarnesal,E-dihydro-apofarnesal,,C,log10,Hops,E-dihydro-apofarnesal,香气池,,单一化合物实测,否
+170,Z.nerolidol,Z-nerolidol,mg/L,B,linear,Hops,Z-nerolidol,香气池,,单一化合物实测,是
+171,X.E..ortho.methoxy.cinnamaldehyde,E-ortho-methoxy cinnamaldehyde,,C,log10,Spices,E-ortho-methoxy cinnamaldehyde,香气池,,单一化合物实测,否
+172,alpha.calacorene,α-calacorene,,C,log10,Hops,α-calacorene,香气池,,单一化合物实测,否
+173,E.nerolidol,E-nerolidol,,C,log10,Hops,E-nerolidol,香气池,,单一化合物实测,否
+174,dihydroisocaryophyllene.epoxide,Tobacarol,,C,log10,Hops,Tobacarol,香气池,,单一化合物实测,否
+175,caryophyllene.alcohol,Caryophyllene alcohol,,C,log10,Hops,Caryophyllene alcohol,香气池,,单一化合物实测,否
+176,neryl.isovalerate,Neryl isovalerate,,C,log10,Hops,Neryl isovalerate,香气池,,单一化合物实测,否
+177,spathulenol,Spathulenol,,C,log10,Spices,Spathulenol,香气池,,单一化合物实测,否
+178,caryophyllene.oxide,Caryophyllene oxide,,C,log10,Hops,Caryophyllene oxide,香气池,,单一化合物实测,否
+179,humulene.epoxide.II,Humulene epoxide II,,C,log10,Hops,Humulene epoxide II,香气池,,单一化合物实测,否
+180,alloaromadendrene.epoxide,Allo-aromadendrene epoxide,,C,log10,Hops,Allo-aromadendrene epoxide,香气池,,单一化合物实测,否
+181,X1.10.di.epi.cubenol,Epicubenol,,C,log10,Hops,Epicubenol,香气池,,单一化合物实测,否
+182,isopropyl.laurate,Isopropyl laurate,,C,log10,Yeast,Isopropyl laurate,香气池,,单一化合物实测,否
+183,caryophylla.4.12..8.13..dien.5.alpha.ol,"Caryophylla-4,8-dien-5-ol",,C,log10,Hops,"Caryophylla-4,8-dien-5-ol",香气池,,单一化合物实测,否
+184,gamma.eudesmol,Gamma-eudesmol,,C,log10,Spices,Gamma-eudesmol,香气池,,单一化合物实测,否
+185,alpha.muurolol,α-muurolol,A.U.,C,log10,Hops,α-muurolol,香气池,,单一化合物实测,否
+186,X1.2.dihydro.8.hydroxy..2E..linalool,"1,2-dihydro-8-hydroxy-2E-linalool",,C,log10,Hops,"1,2-dihydro-8-hydroxy-2E-linalool",香气池,,单一化合物实测,否
+187,tau.cadinol,Tau-cadinol,,C,log10,Hops,Tau-cadinol,香气池,,单一化合物实测,否
+188,selin.11.en.4.alpha.ol,Kongol,,C,log10,Hops,Kongol,香气池,,单一化合物实测,否
+189,alpha.eudesmol,α-eudesmol,,C,log10,Spices,α-eudesmol,香气池,,单一化合物实测,否
+190,X14.hydroxy.9.epi..E..caryophyllene,14-hydroxy-9-epi-(E)-caryophyllene,,C,log10,Hops,14-hydroxy-9-epi-(E)-caryophyllene,香气池,,单一化合物实测,否
+191,tau.muurolol,Tau-muurolol,,C,log10,Hops,Tau-muurolol,香气池,,单一化合物实测,否
+192,n.tetradecanol,N-tetradecanol,,C,log10,Yeast,N-tetradecanol,香气池,,单一化合物实测,否
+193,foeniculin,Eoeniculin,,C,log10,Spices,Eoeniculin,香气池,,单一化合物实测,否
+194,cadalene,Cadalene,,C,log10,Hops,Cadalene,香气池,,单一化合物实测,否
+195,X2.3.dihydro.farnesol,"2,3-dihydro-farnesol",,C,log10,Hops,"2,3-dihydro-farnesol",香气池,,单一化合物实测,否
+196,X2E.6Z.farnesal,"E,Z-farnesal",,C,log10,Hops,"E,Z-farnesal",香气池,,单一化合物实测,否
+197,caryophyllene.acetate,Caryophyllene acetate,,C,log10,Hops,Caryophyllene acetate,香气池,,单一化合物实测,否
+198,X14.hydroxy.alpha.humulene,14-hydroxy-α-humulene,,C,log10,Hops,14-hydroxy-α-humulene,香气池,,单一化合物实测,否
+199,X2Z.6E.farnesal,"Z,E-farnesal",,C,log10,Hops,"Z,E-farnesal",香气池,,单一化合物实测,否
+200,X2Z.6Z.farnesol,"Z,Z-farnesol",,C,log10,Hops,"Z,Z-farnesol",香气池,,单一化合物实测,否
+201,X2Z.6E.farnesol,"Z,E-farnesol",,C,log10,Hops,"Z,E-farnesol",香气池,,单一化合物实测,否
+202,ambroxide,Ambroxide,,C,log10,Spices,Ambroxide,香气池,,单一化合物实测,否
+203,benzyl.benzoate,Benzyl benzoate,,C,log10,Others,Benzyl benzoate,香气池,,单一化合物实测,否
+204,X2E.6E.methyl.farnesoate,"2E,6E-methyl farnesoate",,C,log10,Hops,"2E,6E-methyl farnesoate",香气池,,单一化合物实测,否
+205,ethyl.tetradecanoate,Ethyl tetradecanoate,,C,log10,Yeast,Ethyl tetradecanoate,香气池,,单一化合物实测,否
+206,X2.ethylhexylsalicylate,2-ethylhexyl acrylate,,C,log10,Others,2-ethylhexyl acrylate,香气池,,单一化合物实测,否
+207,isopropyl.tetradecanoate,Isopropyl tetradecanoate,,C,log10,Yeast,Isopropyl tetradecanoate,香气池,,单一化合物实测,否
+208,ethyl.pentadecanoate,Ethyl pentadecanoate,,C,log10,Yeast,Ethyl pentadecanoate,香气池,,单一化合物实测,否
+209,methyl.hexadecanoate,Methyl hexadecanoate,,C,log10,Yeast,Methyl hexadecanoate,香气池,,单一化合物实测,否
+210,Z.Z.geranyl.linalool,"Z,Z-geranyl linalool",,C,log10,Hops,"Z,Z-geranyl linalool",香气池,,单一化合物实测,否
+211,ethyl.hexadecanoate,Ethyl hexadecanoate,,C,log10,Yeast,Ethyl hexadecanoate,香气池,,单一化合物实测,否
+212,manool.oxide,Manool oxide,,C,log10,Spices,Manool oxide,香气池,,单一化合物实测,否
+213,X13.epi.manool.oxide,13-epi manool oxide,,C,log10,Spices,13-epi manool oxide,香气池,,单一化合物实测,否
+214,isopropyl.hexadecanoate,Isopropyl hexadecanoate,,C,log10,Yeast,Isopropyl hexadecanoate,香气池,,单一化合物实测,否
+215,manool,Manool,,C,log10,Spices,Manool,香气池,,单一化合物实测,否
+216,ethyl.octadecanoate,Ethyl octadecanoate,,C,log10,Yeast,Ethyl octadecanoate,香气池,,单一化合物实测,否
+217,ethyl.pentanoate,Ethyl pentanoate,,B,linear,Yeast,Ethyl pentanoate,香气池,,单一化合物实测,否
+218,X2.ethyl.3.methylpyrazine,2-ethyl-3-methylpyrazine,A.U.,B,linear,Malt,2-ethyl-3-methylpyrazine,香气池,,单一化合物实测,否

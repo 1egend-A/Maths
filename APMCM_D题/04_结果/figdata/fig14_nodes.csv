@@ -1,0 +1,7 @@
+Grid data|18,928 cells / 15,225 labeled|C01
+QUBOSurrogate|expm1(c+u+v+W), log1p target|C16,C27
+Rank ablation|d=4..52, params 153..2809|C25,C33
+QUBO build|W 52x52; Q 5460 nonzeros|C45,C96
+Lambda feasibility|lam*=1.40, use 2lam*|C41,C42
+SPQC encoding|gauge: Q3 8 bits; Q2 fragile|C109,C110
+Answer + confidence|La-Si in a 3-pair set|C73,C48

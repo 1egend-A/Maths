@@ -147,3 +147,18 @@
 - **代价/边界**：图片版不能复制文字，AI 需读图；2000px 全篇约 14–22 MB/篇，四篇约 76 MB。官方页面可能改版，资源目录里要留原始 URL。
 
 相关：`projects/digital-tech-practice.md`。
+
+## 19. Word 论文公式：LaTeX→MathML→OMML，可编辑；公式段落行距要留足
+
+- **背景**：课程论文要求“符号和公式用 LaTeX 形式写”，原稿是纯文本/贴图，公式丑且不可编辑；固定 20 磅行距还会把分段函数、积分的下半截裁掉。
+- **决定**：用 `latex2mathml` 把 LaTeX 转 MathML，再用 Office 自带 `MML2OMML.XSL` 转 OMML，插入 docx；公式为 Word 原生对象，双击可编辑。公式段落单独设固定 36 磅行距 + 段前/段后 3 磅，首行缩进 0、居中。
+- **依据/效果**：OMML 比“Word 线性格式 BuildUp”稳，`||...||` 范数与分式不会排歪；36 磅行距能完整容纳 cases/积分；用户明确认可“不是贴图，是可编写的公式”。
+- **坑**：
+  1. 固定 20 磅行距裁公式；auto 行距在本文档上会让 Word 打开卡死；36 磅固定可用。
+  2. 内联符号要按整段文本解析，不能逐 run：Word 会把 `M`/`m0` 拆成两个 run。
+  3. 设了 `subscript=True` 就不要再设 `superscript=False`，后者会清掉前者。
+  4. 同一段（1）（2）（3）先拆段再格式化；只匹配全角 `（n）`，避免误拆“式 (5)—(7)”。
+  5. 页脚文本框里的 PAGE 域不随 `Fields.Update()` 更新，会出现“第 23 页显示 2”；这是独立问题。
+- **可复用**：脚本 `mathify_paper.py`（LaTeX→OMML + 内联符号）、`split_points.py`（分点拆段）；先 PDF 渲染检查含 cases/积分的页面，再交付。
+
+相关：`projects/digital-tech-practice.md`。

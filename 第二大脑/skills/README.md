@@ -8,7 +8,7 @@
 
 | Skill | 用途 | 版本 | 最近更新 |
 | --- | --- | --- | --- |
-| [`figure-beautify/`](figure-beautify/SKILL.md) | 学术论文图表美化：柱状图配色、网格减法、统一色板、期刊级多面板图（Nature/Science 风格）、MATLAB/matplotlib 配方 | v1.1.0 | 2026-12-13 |
+| [`figure-beautify/`](figure-beautify/SKILL.md) | 学术论文图表编撰：选型矩阵、精准呈现、柱状图配色、网格减法、统一色板、期刊级多面板图、MATLAB/matplotlib 配方 | v1.2.0 | 2026-12-13 |
 | [`math-typesetting/`](math-typesetting/SKILL.md) | 公式与行内符号排版：LaTeX→OMML、符号表、函数名正体、验收清单，消灭 `μ_j` 式写法 | v1.0.1 | 2026-12-12 |
 
 ## 外部 skill（上游原样副本，可直接拷进 `~/.claude/skills/`）

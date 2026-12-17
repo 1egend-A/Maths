@@ -44,3 +44,12 @@
 - 插图：`<figure>` + base64 内嵌 + `page-break-inside: avoid`，实测稳定。
 - 伪代码用 `<pre>` + 等宽字体；希腊字母直接用 Unicode（α、ε、η、Σ、←），比 ASCII 记号可读得多。
 - 段落在页尾只剩一两个字时，Chrome 不一定遵守 `orphans/widows`；必要时要手工拆句或调整分页。
+
+## 2026-12-17 补：Markdown 源直接写 LaTeX（MathJax 离线）+ 两遍法目录页码
+
+- **新做法**（比早先 `tex2uni` 手写宏转换省事）：md 源直接写 `$...$` / `$$...$$`。转换器先把公式整段换成占位符（`@@I0@@` / `@@D0@@`）再解析 markdown——占位符里没有 `|`、`<`、`*`，表格竖线、HTML 转义、粗体正则都不会误伤公式；最后把占位符还原为 `\(...\)` / `\[...\]` 并转义 `< > &`，交给离线 MathJax 3 `tex-svg.js` 渲染。
+- Chrome headless 打印要加 `--virtual-time-budget=30000`（否则可能在 MathJax 排版完成前出 PDF）；`file://` 加载同目录脚本需 `--allow-file-access-from-files`。
+- **目录页码两遍法**：第一遍 TOC 每项页码占位写 `00`；用 PyMuPDF `get_text()`（去空白后）逐页匹配各 h1/h2 标题定位页码，回填 HTML 再渲染第二遍。两个坑：① **搜索必须跳过封面和目录页**，否则所有标题先在目录页命中、页码全变 1；② 让目录固定独占一页（封面后强制 `page-break`），两遍之间页码才不变。
+- 每章 h1 用 `page-break-before: always` 时，章末不要再插强制换页 `<div class="pb">`，否则该 div 落到新页顶部再 break 一次，会在章间多出整页空白。
+- 体检判据同旧：正文不得残留 `$`/`@@`/`**`/`:::` 等标记；用 PyMuPDF blocks 检查 x 坐标越界；按最后着墨 y 算每页填充率找空白页（图/公式是矢量路径，要同时扫 `get_drawings()` 的 bbox）。
+- 解析细节：HTML 有序列表会从 1 自动重编号，列表被 display 公式打断后要按 md 源编号输出 `<ol start="N">`；长 callout 的 `page-break-inside` 设 auto，避免大块留白。

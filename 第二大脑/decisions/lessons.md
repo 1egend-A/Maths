@@ -171,3 +171,10 @@
 - **铁律**：**要清晰公式，PDF 必须从含 OMML 的 `.docx` 导出，不能从 `.doc` 导。** `.doc` 只能当兼容副本；只要再存一次 `.doc`，公式就会再次栅格化。判断是否被栅格化，不要只看 Word 里“像不像”，要看 PDF 公式页的 `get_images()` 数量和 docx 的 `oMath` 数量。
 
 相关：`projects/digital-tech-practice.md`。
+
+### 19.2 后续：页脚页码“两位数被裁成十位”（2026-12-20）
+
+- **症状**：Word 导出的 PDF 第 10—19 页页码显示 1、20—29 显示 2、30 显示 3，单页数字正常；曾被误判为“第二节页码从 1 重启”。
+- **根因**：`PAGE` 域位于页脚 VML 文本框内，文本框带 `mso-fit-shape-to-text:t`（随文字自动调整大小）；Word 按缓存结果 “1” 把框宽收成约 4.6 pt，两位数页码被裁掉末位。检查 `.docx` 时 Word COM 里文本框 `Width=4.6 pt` 即可确认。
+- **修法**：页脚别用 VML 文本框装页码；直接写居中段落 + `PAGE` 域（`w:fldChar begin / instrText " PAGE  \* MERGEFORMAT " / separate / end`）。同时清掉末节多余的 `<w:pgNumType w:start="1"/>`。
+- **验收**：导出后用 PyMuPDF 逐页抽页脚 `words`，断言等于 `1..N`；正文用 y<780 区域文本逐页比对，确认除页脚外零改动。

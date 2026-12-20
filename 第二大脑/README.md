@@ -31,6 +31,7 @@
 │  ├─ gvmarker.md
 │  ├─ apmcm-2026-d.md
 │  ├─ internship-futures.md
+│  ├─ aliyun-ai-training.md
 │  └─ coursework.md
 ├─ decisions/
 │  └─ lessons.md          关键决策与教训（背景 / 决定 / 依据 / 代价）

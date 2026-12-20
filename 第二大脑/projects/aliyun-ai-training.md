@@ -57,8 +57,10 @@
 
 - 【待补】
 
-## 简历映射（结项后同步）
+## 简历映射（2026-12-20 已回填）
 
-- `resume/achievements.md`：一行「成果 / 关键数字 / 证据 → 本文件」
-- `resume/bullets.md`：2–4 条中文条目 + 英文速写
-- `resume/skills-and-gaps.md`：有新技能证据就补进矩阵
+- `resume/achievements.md`：已填两行——调研报告（36 页、113 条样本、6 份 JD、301 页年报）与职业测评/方向定位。
+- `resume/bullets.md`：已填 3 条中文条目 + 1 条英文速写。
+- `resume/skills-and-gaps.md`：新增「行业研究与财报分析」一行（自评中）。
+- `resume/targets.md`：新增「2026-12-20 方向定位」——AI 应用主攻 + 量化兼顾，AI 应用工程投递优先级第 1。
+- 本地正式 Word 简历（`桌面\简历\` 下 2026-06 版）尚未改，等本人确认是否新做一版。

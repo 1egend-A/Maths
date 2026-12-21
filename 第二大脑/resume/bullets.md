@@ -4,7 +4,7 @@
 
 用法：每个岗位挑 3–5 条，宁少勿多；同一项目在不同岗位下换侧重（研究岗突出验证方法，工程岗突出实现与交付）。
 
-- 荣誉速查（2026-12-21 补）：**2024–2025 学年校级一等奖学金**（学院获奖率 2%）；2025 广发证券 × 高顿第三届全国大学生模拟投资大赛**二等奖**（前 10%，2025-12-13）；腾讯校园 AI 智能体大赛三等奖（校内第 1，约前 6 / 1,200）；MathorCup 大数据挑战赛省级二等奖（前 15%）；全国大学生数学建模竞赛省级三等奖。
+- 荣誉速查（2026-12-21 补）：**2024–2025 学年校级一等奖学金**（学院获奖率 2%）；2025 广发证券 × 高顿第三届全国大学生模拟投资大赛**二等奖**（前 10%，2025-12-13）；腾讯校园 AI 智能体大赛三等奖（校内第 1，约前 0.5%）；MathorCup 大数据挑战赛省级二等奖（前 15%）；全国大学生数学建模竞赛省级三等奖。
 
 ## 数学建模竞赛（2026 国赛 C 题）
 
@@ -31,7 +31,7 @@
 - 设计「三角色并行审稿 + 主编仲裁 + QC 门禁」的七阶段流水线，规则版 3 ms 出结果、模型版 8–10 秒出 9 条意见。
 - 用 978 篇论文做有效性评测，发现主指标无分辨力（0.1911 vs 打乱配对零模型 0.1935），主动停用并改为报告零模型对照。
 - 建立 52 篇 / 27 刊校准语料，实测暴露评分尺子的体裁偏差（中位 59、30/52 被假 desk-reject 封顶、T1/T2 无区分），据此补出第六个评分维度。
-- 获腾讯校园 AI 智能体大赛**三等奖**：奖金 3,000 元，获奖比例约前 6 / 1,200；作品在华南理工大学校内排名第 1（本校约 110 支队伍）。
+- 获腾讯校园 AI 智能体大赛**三等奖**：奖金 3,000 元，获奖比例约前 0.5%；作品在华南理工大学校内排名第 1（本校约 110 支队伍）。
 
 ## 阿里云 AI 实训（2026-12 起，进行中）
 
@@ -63,7 +63,7 @@
 - Built an end-to-end paper-review agent (3 reviewer roles + editor arbitration, 7-stage pipeline); rule-based path returns in 3 ms, model path in 8–10 s.
 - Ran a 978-paper validity evaluation and retired the primary metric after finding it no better than a shuffled-pairing null (0.1911 vs 0.1935).
 - Calibrated the scoring rubric against 52 papers from 27 journals, exposing a genre bias (median 59; 30/52 capped by a false desk-reject rule).
-- Won Third Prize in the Tencent Campus AI Agent Competition (top ~6 of 1,200, ¥3,000).
+- Won Third Prize in the Tencent Campus AI Agent Competition (top ~0.5%, ¥3,000).
 - Optimized a microgrid day-ahead purchase plan (LP + rolling two-stage + CVaR), total cost ¥14.57M with storage value and forecast-error cost quantified separately.
 - Iterated 7 strategy versions with 11,883-sample rolling validation, overturning two of my own hypotheses when they failed out-of-window.
 - Authored a 36-page career research report for an Alibaba Cloud AI training program: cleaned 113 job postings across LLM-application and quant-research tracks (three experience bands), separated headhunter-anonymized listings from named employers when reporting salary medians, and analyzed iFlytek's FY2025 annual report (301 pages) alongside CAICT AI industry data.

@@ -27,6 +27,7 @@
 - 设计「三角色并行审稿 + 主编仲裁 + QC 门禁」的七阶段流水线，规则版 3 ms 出结果、模型版 8–10 秒出 9 条意见。
 - 用 978 篇论文做有效性评测，发现主指标无分辨力（0.1911 vs 打乱配对零模型 0.1935），主动停用并改为报告零模型对照。
 - 建立 52 篇 / 27 刊校准语料，实测暴露评分尺子的体裁偏差（中位 59、30/52 被假 desk-reject 封顶、T1/T2 无区分），据此补出第六个评分维度。
+- 获腾讯校园 AI 智能体大赛**三等奖**：奖金 3,000 元，获奖比例约前 6 / 1,200。
 
 ## 阿里云 AI 实训（2026-12 起，进行中）
 
@@ -58,6 +59,7 @@
 - Built an end-to-end paper-review agent (3 reviewer roles + editor arbitration, 7-stage pipeline); rule-based path returns in 3 ms, model path in 8–10 s.
 - Ran a 978-paper validity evaluation and retired the primary metric after finding it no better than a shuffled-pairing null (0.1911 vs 0.1935).
 - Calibrated the scoring rubric against 52 papers from 27 journals, exposing a genre bias (median 59; 30/52 capped by a false desk-reject rule).
+- Won Third Prize in the Tencent Campus AI Agent Competition (top ~6 of 1,200, ¥3,000).
 - Optimized a microgrid day-ahead purchase plan (LP + rolling two-stage + CVaR), total cost ¥14.57M with storage value and forecast-error cost quantified separately.
 - Iterated 7 strategy versions with 11,883-sample rolling validation, overturning two of my own hypotheses when they failed out-of-window.
 - Authored a 36-page career research report for an Alibaba Cloud AI training program: cleaned 113 job postings across LLM-application and quant-research tracks (three experience bands), separated headhunter-anonymized listings from named employers when reporting salary medians, and analyzed iFlytek's FY2025 annual report (301 pages) alongside CAICT AI industry data.

@@ -33,3 +33,18 @@ powershell -File Maths\第二大脑\skills\agent-skill-pack\install.ps1    # 方
 ## 升级
 
 不要在这个副本上改。要改就改上游、发 PR，或者在本仓库另建自己的 skill；升级统一走 `install.ps1` 重新拉。
+
+## 2026-12-21 增补：简历技能包（resume-skill pack）
+
+抓取时间：2026-12-21。来源 `Paramchoudhary/ResumeSkills`（3708★，MIT），上游 `main` head = `74ae19e7c6`（2026-06-19）。该仓库共 20 个 skill，这里只挑与"简历编写"直接相关、实用性最高的 6 个原样入库（每个目录含 `SKILL.md` + 上游 `LICENSE`）；其余未装：封面信 / LinkedIn / 面试 / 谈薪 / 高管 / 学术 CV / 创意作品集等方向不匹配。
+
+| 本地文件夹 | 上游仓库 | 上游路径 | commit | 许可 | 复制范围 |
+| --- | --- | --- | --- | --- | --- |
+| `resume-bullet-writer/` | `Paramchoudhary/ResumeSkills` | `skills/resume-bullet-writer/` | `74ae19e7c6` | MIT | `SKILL.md` + `LICENSE` |
+| `resume-quantifier/` | `Paramchoudhary/ResumeSkills` | `skills/resume-quantifier/` | `74ae19e7c6` | MIT | `SKILL.md` + `LICENSE` |
+| `resume-tailor/` | `Paramchoudhary/ResumeSkills` | `skills/resume-tailor/` | `74ae19e7c6` | MIT | `SKILL.md` + `LICENSE` |
+| `job-description-analyzer/` | `Paramchoudhary/ResumeSkills` | `skills/job-description-analyzer/` | `74ae19e7c6` | MIT | `SKILL.md` + `LICENSE` |
+| `resume-ats-optimizer/` | `Paramchoudhary/ResumeSkills` | `skills/resume-ats-optimizer/` | `74ae19e7c6` | MIT | `SKILL.md` + `LICENSE` |
+| `resume-formatter/` | `Paramchoudhary/ResumeSkills` | `skills/resume-formatter/` | `74ae19e7c6` | MIT | `SKILL.md` + `LICENSE` |
+
+注意：这套 skill 的示例偏英文/美式简历（1 页、ATS 安全版式等）；中文简历可借鉴其方法，但版式仍以本地 `桌面\简历\github\` 的两页 A4 HTML 模板为准。升级：上游有更新时按上表路径重新拉取覆盖即可。

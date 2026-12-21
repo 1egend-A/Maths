@@ -25,6 +25,12 @@
 | [`design-taste-frontend/`](design-taste-frontend/SKILL.md) | 网页/前端审美升级，去 AI 模板感（39MB 素材库） | `Leonxlnx/taste-skill` | 2026-11-30 |
 | [`agent-browser/`](agent-browser/SKILL.md) | 真开浏览器点击/填表/截图/抓数据 | `vercel-labs/agent-browser` | 2026-11-30 |
 | [`agent-reach/`](agent-reach/SKILL.md) | 只读抓多平台内容（网页/字幕/帖子/行情/职位） | `Panniantong/Agent-Reach` | 2026-11-30 |
+| [`resume-bullet-writer/`](resume-bullet-writer/SKILL.md) | 简历条目改写：X-Y-Z / STAR、动词、量化、常见错误 | `Paramchoudhary/ResumeSkills` | 2026-12-21 |
+| [`resume-quantifier/`](resume-quantifier/SKILL.md) | 给缺数字的经历找指标、估算与前后对比 | `Paramchoudhary/ResumeSkills` | 2026-12-21 |
+| [`resume-tailor/`](resume-tailor/SKILL.md) | 按目标 JD 定制简历（真实前提下重排/强调） | `Paramchoudhary/ResumeSkills` | 2026-12-21 |
+| [`job-description-analyzer/`](job-description-analyzer/SKILL.md) | 拆 JD、算匹配分、找差距与投递策略 | `Paramchoudhary/ResumeSkills` | 2026-12-21 |
+| [`resume-ats-optimizer/`](resume-ats-optimizer/SKILL.md) | ATS 兼容性检查与关键词匹配评分 | `Paramchoudhary/ResumeSkills` | 2026-12-21 |
+| [`resume-formatter/`](resume-formatter/SKILL.md) | 简历版式与可扫读性规范（偏 ATS 安全版式） | `Paramchoudhary/ResumeSkills` | 2026-12-21 |
 
 ## 维护规则
 

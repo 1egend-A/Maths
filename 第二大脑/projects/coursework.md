@@ -128,3 +128,10 @@
 - 方法经验：`$...$`→OMML 走 math-typesetting；图用 figure-beautify 色板重绘（原版/改进版=深靛蓝/深青，train/test=深靛蓝/暗金）；表与图不拆页靠显式分页+内容微调（不用 keepNext），先流式排版后按每页 fill% 与孤行检查迭代；OMML 在固定行距单元格会撑高行，表格给小一号字号+line_pt。
 
 - **订正/补充（2026-12-22，用户要求）**：参考文献和附录都必须另起一页。上面课程设计作业报告的「参考文献」已改为独立起页（p27）；以后 Word 报告类交付件默认在参考文献、各附录前插显式分页符（加在上一段末尾，不新建空段；不用 pageBreakBefore 属性，避免小黑点）。
+
+## 《大数据应用课程设计》课程论文（2026-12-22 完成）
+
+- 题目：《稀疏线性模型与梯度提升树的特征选择与泛化对比——基于 scikit-learn 两个官方实例的复现与改进》。两个官方实例：Gradient Boosting regression（实例 A，diabetes 442×10，课程作业同款）与 Lasso model selection: AIC-BIC / cross-validation（实例 B，同一 diabetes + RandomState(42) 14 个随机噪声特征 → 442×24）；同数据集、同回归任务、同 MSE 口径，主线为噪声特征下稀疏线性模型 vs 树集成的特征选择与泛化。
+- 交付：67 页 PDF（正文=基本信息+1–7 节共 27 页；第 8 章 AI 互动 3 页；参考文献 13 条；附录 A 完整代码 22 页；附录 B 三次互动提示词原文+21 张截图 13 页），A4/2.5cm/宋体小四/固定 20 磅/题目三号加粗/标题小四加粗/参考文献五号，26 个编号 OMML 公式（309 个 oMath），无 keepNext 等分页属性，参考文献与附录 A/B 各自另起页。工作区 `课设论文\工作区\`（code/results/figures/ai_interaction/docx）。
+- 关键数字：GBRT 原例 6 次无种子 3019.87–3048.64（均值 3033.30±11.97）、留档 3044.5264、训练 957.4452；Lasso 原例全数据 AIC α=0.5868/21 非零（14 噪声全选）、BIC α=4.3060/6 非零（1 噪声）、LassoCV α=0.6864/21、LassoLarsCV α=0.6731/21。统一口径 seed=13：24 维单次 Lasso-BIC 3317.26（0 噪声）≈ GBRT-CV 3315.72（MDI 噪声 .054）< Lasso-AIC 3440.84 < Lasso-CV 3457.34 < GBRT-orig 3504.92；30 次重复划分（种子 100–129）24 维：Lasso-CV 3012.1、AIC 3021.1 优于 BIC 3103.6、GBRT-CV 3205.4、GBRT-orig 3574.2。GBRT MDI 噪声占比 .253（原）/ .054（改进）vs 测试集置换 .053/.010，噪声特征 20 次重复区间全部跨 0。
+- 方法论收获：① AI 互动做真实可证伪预测，结果推翻预测（BIC 预测/对照 A 单调性）如实写入“AI 错误与修正验证”反而成为论文亮点；② 查 sklearn 源码与数值核验脚本（LassoLarsIC 的 AIC/BIC 公式、train_score_=MSE、Gram="auto" 对齐自由度）；③ 排版经验：模板封面以 template.docx 为底稿并保留带 sectPr 的段落；页脚 VML 文本框会裁两位页码，改成普通居中 PAGE 域；OMML 中含 sum 上下限+分式的公式要 90 磅行距否则压字；附录截图用 cell cantSplit 的 1×1 不可见表格包住图注；公式避免 \_、\text{中文}、\texttt。

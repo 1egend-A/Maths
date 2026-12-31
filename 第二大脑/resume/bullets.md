@@ -70,3 +70,11 @@
 - Authored a 36-page career research report for an Alibaba Cloud AI training program: cleaned 113 job postings across LLM-application and quant-research tracks (three experience bands), separated headhunter-anonymized listings from named employers when reporting salary medians, and analyzed iFlytek's FY2025 annual report (301 pages) alongside CAICT AI industry data.
 
 > 英文条目只是素材，正式使用时按岗位改写，别直译。
+
+
+## 方法论论文（B1 跨窗口一致率阈值校准，2026-12）
+
+- 把"跨窗口一致率 ≥80% 才保留信号"的经验规则改造成可校准的检验：推导精确二项零分布，证明同一阈值在 W=8 vs W=52 时对应 p 值相差四个数量级。
+- 用 25 个设定 × 20,000 次模拟量化依赖结构下的 size 失真：重叠窗口（L=60，步长 5 日）下 80% 规则的实际第一类错误是名义值的 87.6 倍，步长 1 日达 174.5 倍；厚尾与 GARCH 仅 1.1–1.4 倍。
+- 比较 AR(1) 有效窗口数、AR(1) 参数自助与循环块自助三种修正：中等依赖下 size 恢复至 0.02–0.06，重度重叠下全部失效（0.083–0.375）——给出"何时不该用一致率判据"的边界。
+- 在 60 个 A 股价量因子 × 8 个 22 月窗口（480 个检验单元）上证明：80% 规则无一通过（二项期望 2.08），BH 校正后全部判据零发现，说明 22 月粒度下该规则功效极低。

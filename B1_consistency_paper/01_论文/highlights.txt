@@ -1,0 +1,5 @@
+- The 80% consistency threshold is an uncalibrated test: p depends on W
+- Overlapping windows inflate its type-I error by up to 174-fold
+- A closed-form null variance explains the inflation, no simulation needed
+- Randomized p rescues the bootstrap but not effective-window correction
+- With 8 blocks a large effect is detected 18% of the time; 160 windows for 80%

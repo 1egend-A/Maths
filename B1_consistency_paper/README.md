@@ -1,0 +1,27 @@
+# B1_跨窗口一致率的阈值校准（工作区）
+
+论文《跨窗口一致率的阈值校准：一个过拟合判据的模拟与实证》/ *Calibrating the Cross-Window Consistency Criterion* 的全部产出。
+
+| 目录 | 内容 |
+|---|---|
+| `01_论文/` | `paper_en_csda.tex/pdf`（**投稿版，CSDA / Elsevier elsarticle，29 页**，英文图集）、`paper_zh.tex/pdf`（中文主稿，21 页）、`paper_en.tex/pdf`（英文通用版，19 页）、`refs.bib`（26 条，全部带 DOI）、`highlights.txt`（Elsevier Highlights，5 条 ≤85 字符）、`B1_实验方案.html`（v1.0 预注册草案）、`patch_papers_v{2..5}.py`（各轮改稿脚本，可复现文本改动） |
+| `02_代码/` | `config/params.yaml`（口径冻结 + `addendum_v2` 追加记录）、`sim/`（`criteria.py`、`run_sim.py`、`run_sim_s3.py`、`theory.py`、`power_plan.py`、`run_cscv.py`、`pilot_v1.py`）、`empirical/`（`fetch_data.py`、`fetch_data_all.py`、`run_empirical.py`、`run_empirical_all.py`）、`figures/make_figures.py`（中英双语一套代码）、`run_all.py`、`requirements.txt`、`README.md` |
+| `03_结果/` | `sim/`：s1/s2（含 20,000 次零分布）、s2b、s3（216 行，含随机化判据）、s4（CSCV/PBO）、s5（命题 1 校验）、s6（功效规划）、pilot；`empirical/`：top-1000 主实证（`factor_*`）与全 A 稳健性（`factor_block_all_W*`、`empirical_all_summary.json`）、月线（`monthly_raw*.csv.gz`）、股票池（`universe*.csv`） |
+| `04_图表/` | `figures/`（中文标签，PDF+PNG 300 dpi）、`figures_en/`（英文标签，同一脚本 `B1_FIG_LANG=en` 生成）、`figdata/`（每张图的数据 CSV） |
+| `05_记录/` | `preregistration.md`（+ 追加分析附记）、`数字护照.json`（220 条）、`审稿人预演.md`、`参考文献_核验表.md`（26 条）、`Ledger.md`、`verify_numbers.py`（63 项校验）、`sources.md`（在根目录） |
+| `sources.md` | 外部资源与数据源登记（含第二轮新增：ifzq.gtimg.cn、OpenAlex、Sheppard 1899 DOI） |
+
+复现：`python 02_代码/run_all.py`（`--nofetch` 跳过联网抓数）。
+
+**图号与文件名的对应**（正文图号由 LaTeX 自动编号，文件名沿用早期命名）：
+图 1 = `fig1_threshold_p`，图 2 = `fig2_overlap_ar1`，图 3 = `fig6_heatmap`，图 4 = `fig7_theory`，图 5 = `fig3_corrections`，图 6 = `fig4_mixture`，图 7 = `fig5_empirical_cwc`。
+
+目标期刊：**Computational Statistics & Data Analysis**（Elsevier）；投稿版 `01_论文/paper_en_csda.pdf`；作者：**林楷烽**（华南理工大学统计学；通讯作者，2631334366@qq.com）；COI / Funding / Data availability / CRediT 均已写入 CSDA 投稿版。
+
+## 相对上一版（2026-12-31 首版）的增量
+
+1. **命题 1**：相关高斯窗口下 CWC⁺ 零方差闭式（Sheppard 符号相关，附录 A 证明），12 设定 + W 扫描与模拟一致（偏差 < 0.5%）；给出 VIF、$W^\star_{\rm eff}$，并说明 AR(1) 代入式对重叠窗口过度修正（$s=5$: 0.96 vs 2.99）。
+2. **随机化 p 值**：$W_{\rm eff}$ 随机化反而更差（FDR 0.075/0.277/0.674/0.325）；AR(1) 自助随机化在独立/中等依赖下 FDR 0.068/0.107、TPR 0.010/0.005。
+3. **功效表**：W=8 时 δ=0.25 功率 0.105；W=22 为 0.155；50% 功率需 W=71（5.9 年），80% 需 W=160（13.3 年）。
+4. **全 A 股稳健性**（4,574 只）：更强的 IC（41/60 因子 |t|≥3），W=22 下 5 个单元达 18/22、22 个朴素 BH 发现、依赖稳健 p 全部为 0；W=12/36 与前后半段见 §6.5 表 9。
+5. **呈现**：表 2 增 MCSE 列、表 3 增 $W_{\rm eff}$ 随机化列（六种 p 值）、表 4 增至 11 判据、图 4 增至 11 组、图 7（命题 1 校验）；英文稿改用英文图集；Highlights 文件。

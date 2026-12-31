@@ -1,0 +1,78 @@
+# B1 参数中心（冻结版 v1.0 · 2026-12-31）
+# 约定：分析前先注册；运行后不改本文件中的数值（改动记入 changelog，只追加）。
+meta:
+  study: "B1 跨窗口一致率的阈值校准：一个抗过拟合判据的模拟与实证"
+  version: "v1.0"
+  frozen_at: "2026-12-31 21:05 +08:00"
+  status: "full_grid_done"
+  seed_root: 20261231
+
+definitions:
+  theta: "窗口统计量（多空日均收益或月频 IC）"
+  cwc_pos: "CWC+ = #{theta_w > 0} / W（方向预先指定为正）"
+  cwc_abs: "CWC_abs = max(CWC+, 1 - CWC+)（方向未知，双侧映射）"
+  p_exact: "P(Bin(W, 0.5) >= ceil(c*W))，单侧精确；双侧时乘 2 并截断到 1"
+  rho_bias_correction: "rho_c = clip(rho_hat + (1+3*rho_hat)/W, 0, 0.95)（Kendall 型去均值偏差校正）"
+  weff: "W_eff = max(1, W*(1-rho_c)/(1+rho_c))，取整后用二项尾概率"
+  ar1_boot: "以 rho_c 为系数的零均值高斯 AR(1) 参数自助，B=199，p=(1+#{CWC*>=obs})/(B+1)"
+  block_boot: "对去均值序列做循环块自助，块长 b=ceil(W^(1/3))=3，B=199"
+  bh: "Benjamini–Hochberg，q=0.10（主）、0.05（敏感）"
+  t_test: "单侧池化 t 检验（精确 t 分布，df=W-1）；双侧时报 2*sf(|t|)"
+  mcse: "FDR / TPR 的蒙特卡洛标准误 = 跨重复的样本标准差 / sqrt(reps)"
+
+simulation:
+  W: [12, 22, 36, 52]
+  L_overlap: 60
+  step: [60, 20, 10, 5, 1]
+  ar1_rho: [0.2, 0.4, 0.6]
+  dist: [normal, t5_unit_variance, garch11(0.05,0.10,0.85)]
+  delta: [0.15, 0.25, 0.40]
+  K: 100
+  pi1: 0.10
+  c_grid: [0.60, 0.70, 0.75, 0.80, 0.85, 0.90]
+  reps_null: 20000
+  reps_mix: 1000
+  reps_size_corrections: 2000
+  B_boot: 199
+  block_b: 3
+
+empirical:
+  data_source: "新浪行情列表（universe）+ 腾讯月K（hfq 后复权）"
+  universe: "2026-12-31 流通市值前 1000 只 A 股（成功抓取 985 只）"
+  sample_ic: "2012-01 .. 2026-11（T=179 个月）"
+  n_factors: 60
+  factor_families: ["动量趋势", "反转与风险", "流动性与量能", "振幅与形态", "市场关联"]
+  block: 22
+  n_blocks: 8
+  blocks_span: ["2012-01", "2026-08"]
+  min_stocks_per_month: 30
+  direction: "实证使用 CWC_abs（方向未知），模拟使用 CWC+（方向预指定）"
+  no_lookahead: "因子只用 t 月末及之前信息；收益为 t+1 月；财报类因子未纳入（纯价量）"
+
+pilot_v1:
+  note: "pilot（2026-12-31 早先，W=22，单种子）只用于设定网格；数字存 03_结果/sim/pilot_v1.json，不进入正文结果表"
+
+changelog:
+  - "2026-12-31 21:05 初版冻结（含全部网格与实证口径）"
+  - "2026-12-31 21:20 实证方向改为 CWC_abs（原计划写 CWC+，因 60 因子方向事先不可确知，统一用双侧）；仅影响实证，模拟不变"
+
+# ---------------------------------------------------------------------------
+# 2026-12-31 晚（第二轮优化；均为预注册之后追加的分析，已在正文"Deviations from the pre-registration"与 Ledger 记录）
+addendum_v2:
+  proposition_1:
+    source: "02_代码/sim/theory.py"
+    statement: "Var(CWC+) = 1/(4W) * [1 + (4/(pi W)) * sum_{k=1}^{W-1} (W-k) arcsin(rho_k)]"
+    validation: "50,000 reps × 12 settings at W=22 + W sweep {12,22,36,52} at AR(1) 0.6 and s=5; max |sim/analytic - 1| = 0.0044"
+  randomized_p:
+    weff: "p* = P(Bin(we,.5) > k) + U * P(Bin(we,.5) = k), U ~ U(0,1), separate rng (seed 20261231+9000+si*10+di)"
+    arboot: "p* = (G + U*(E+1))/(B+1), separate rng (seed 20261231+9500+si*10+di)"
+    invariance: "old rules' RNG streams untouched → 168 old rows of s3_mixture.csv reproduced bit-identically (checked)"
+  power_plan:
+    source: "02_代码/sim/power_plan.py"
+    spec: "exact binomial enumeration, one- and two-sided, alpha=0.05, delta in {0.10,...,0.50}, W in {8,12,22,36,52}; min W for 50%/80% power; MDE"
+  empirical_full:
+    source: "02_代码/empirical/fetch_data_all.py + run_empirical_all.py"
+    universe: "Sina hs_a snapshot, 5,225 symbols (all A-share boards), Tencent hfq monthly via ifzq.gtimg.cn (web.ifzq host hit WAF at ~3,200 requests), access 2026-12-31"
+    design: "same 60 factors, IC from 2012-01; blocks W in {12,22,36}; half-sample split (blocks 1-4 vs 5-8 at W=22); subset recheck on the original 985 symbols"
+    caveat: "still a current-listing pool (no delisted stocks) → survivorship bias remains; documented in Limitations"
+  figures: "bilingual set: 04_图表/figures (zh) and 04_图表/figures_en (en); EN submission uses figures_en"

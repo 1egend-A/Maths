@@ -1,0 +1,50 @@
+# B1 参数中心（冻结于 2026-12-31；任何改动追加到 changelog，不改旧行）
+meta:
+  study: "B1 跨窗口一致率的阈值校准"
+  version: "v1.0-prereg-draft"
+  frozen_at: "2026-12-31"
+  status: "pilot_only"          # pilot_only -> full_grid -> empirical -> paper
+
+definitions:
+  window_stat: "theta_w = 窗口内信号收益（多空日均收益或月频 IC），方向预先指定为正"
+  cwc_positive: "CWC+ = #{theta_w > 0} / W"
+  cwc_abs: "CWC_abs = max(CWC+, 1-CWC+)   # 方向未知时使用，须在图表标注"
+  null: "H0: theta_w 关于 0 对称且条件独立 -> CWC ~ Bin(W, 0.5)/W"
+  p_exact: "p(c) = P(Bin(W, 0.5) >= ceil(c*W))   # 单侧精确"
+  rho_hat: "窗口统计量一阶自相关；偏差校正 rho_c = rho_hat + (1+3*rho_hat)/W，截断到 [0, 0.95]"
+  w_eff: "W_eff = W*(1-rho_c)/(1+rho_c)，下界 1"
+  bootstrap: "块自助（block bootstrap）重抽窗口序列，块长 b = ceil(W^(1/3))，敏感性 b in {2,3,4}；B=2000"
+  multiple_testing: "BH q=0.10（主）/ 0.05（敏感）；报告 pi0（Storey, lambda=0.5）"
+  comparators: ["cwc_rule_c", "binomial_p_BH", "pooled_t_raw_05", "pooled_t_BH_q10", "t_gt_3"]
+
+simulation_grid:
+  W: [12, 22, 36, 52]
+  overlap:                 # (L=60, step s) -> theoretical rho = (L-s)/L
+    - {L: 60, step: 60}
+    - {L: 60, step: 20}
+    - {L: 60, step: 10}
+    - {L: 60, step: 5}
+    - {L: 60, step: 1}
+  window_ar1_rho: [0.0, 0.2, 0.4, 0.6]
+  dist: ["normal", "t5", "garch11"]
+  delta: [0.0, 0.15, 0.25, 0.40]
+  cwc_thresholds: [0.60, 0.70, 0.75, 0.80, 0.85, 0.90]
+  mixture: {K: 100, pi1: 0.10}
+  reps: 2000
+  seed_root: 20261231
+  pilot_reps: 20000   # 仅用于零分布 size 表
+
+empirical:
+  market: "A-share, 全A（剔除 ST/停牌/上市<12个月）"
+  sample: "2010-01 .. 2026-12（月度）"
+  n_factors_target: 60
+  window: "日历年月（非重叠），W=22；稳健性：12个月持有重叠窗口"
+  no_lookahead: "因子只用 t 月末及之前信息；财报类按披露日滞后；财报数据按披露日筛选"
+
+pilot_readout_2026-12-31:
+  caveat: "pilot: W=22, normal, single seed, 800-2000 reps; 不得直接引用"
+  naive_p_at_80pct_W22: 0.002171754837036133
+  overlap_size_c80: {step60: 0.0027, step20: 0.0307, step10: 0.0900, step5: 0.1891, step1: 0.37795}
+  ar1_size_c80_W22: {rho0: 0.00205, rho02: 0.00545, rho04: 0.0170, rho06: 0.0454}
+  mix_iid_delta025: {rule80_fdr: 0.152, rule80_tpr: 0.026, bhexact_fdr: 0.040, bhexact_tpr: 0.009, tbh_fdr: 0.088, tbh_tpr: 0.030}
+  mix_overlap_step5: {naive80_fdr: 0.8515, naive80_tpr: 0.2988, weff_bh_fdr: 0.4252, weff_bh_tpr: 0.0152}

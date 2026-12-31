@@ -1,0 +1,380 @@
+[
+ {
+  "key": "harvey2020false",
+  "query": "False (and Missed) Discoveries in Financial Economics",
+  "year_expected": 2020,
+  "doi": "10.1111/jofi.12951",
+  "title": "False (and Missed) Discoveries in Financial Economics",
+  "year": 2020,
+  "venue": "The Journal of Finance",
+  "biblio": {
+   "volume": "75",
+   "issue": "5",
+   "first_page": "2503",
+   "last_page": "2553"
+  },
+  "type": "article",
+  "sim": 1.0,
+  "cites": 154
+ },
+ {
+  "key": "feng2020taming",
+  "query": "Taming the Factor Zoo: A Test of New Factors",
+  "year_expected": 2020,
+  "doi": "10.1111/jofi.12883",
+  "title": "Taming the Factor Zoo: A Test of New Factors",
+  "year": 2020,
+  "venue": "The Journal of Finance",
+  "biblio": {
+   "volume": "75",
+   "issue": "3",
+   "first_page": "1327",
+   "last_page": "1370"
+  },
+  "type": "article",
+  "sim": 1.0,
+  "cites": 943
+ },
+ {
+  "key": "hou2020replicating",
+  "query": "Replicating Anomalies",
+  "year_expected": 2020,
+  "doi": "10.1093/rfs/hhy131",
+  "title": "Replicating Anomalies",
+  "year": 2018,
+  "venue": "Review of Financial Studies",
+  "biblio": {
+   "volume": "33",
+   "issue": "5",
+   "first_page": "2019",
+   "last_page": "2133"
+  },
+  "type": "article",
+  "sim": 0.96,
+  "cites": 1508
+ },
+ {
+  "key": "linnainmaa2018history",
+  "query": "The History of the Cross-Section of Stock Returns",
+  "year_expected": 2018,
+  "doi": "10.1093/rfs/hhy030",
+  "title": "The History of the Cross-Section of Stock Returns",
+  "year": 2018,
+  "venue": "Review of Financial Studies",
+  "biblio": {
+   "volume": "31",
+   "issue": "7",
+   "first_page": "2606",
+   "last_page": "2649"
+  },
+  "type": "article",
+  "sim": 1.0,
+  "cites": 319
+ },
+ {
+  "key": "jensen2023replication",
+  "query": "Is There a Replication Crisis in Finance?",
+  "year_expected": 2023,
+  "doi": "10.1111/jofi.13249",
+  "title": "Is There a Replication Crisis in Finance?",
+  "year": 2023,
+  "venue": "The Journal of Finance",
+  "biblio": {
+   "volume": "78",
+   "issue": "5",
+   "first_page": "2465",
+   "last_page": "2518"
+  },
+  "type": "article",
+  "sim": 1.0,
+  "cites": 861
+ },
+ {
+  "key": "white2000reality",
+  "query": "A Reality Check for Data Snooping",
+  "year_expected": 2000,
+  "doi": "10.1111/1468-0262.00152",
+  "title": "A Reality Check for Data Snooping",
+  "year": 2000,
+  "venue": "Econometrica",
+  "biblio": {
+   "volume": "68",
+   "issue": "5",
+   "first_page": "1097",
+   "last_page": "1126"
+  },
+  "type": "article",
+  "sim": 1.0,
+  "cites": 2367
+ },
+ {
+  "key": "romano2005stepwise",
+  "query": "Stepwise Multiple Testing as Formalized Data Snooping",
+  "year_expected": 2005,
+  "doi": "10.1111/j.1468-0262.2005.00615.x",
+  "title": "Stepwise Multiple Testing as Formalized Data Snooping",
+  "year": 2005,
+  "venue": "Econometrica",
+  "biblio": {
+   "volume": "73",
+   "issue": "4",
+   "first_page": "1237",
+   "last_page": "1282"
+  },
+  "type": "article",
+  "sim": 1.0,
+  "cites": 1424
+ },
+ {
+  "key": "benjamini1995controlling",
+  "query": "Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing",
+  "year_expected": 1995,
+  "doi": "10.1111/j.2517-6161.1995.tb02031.x",
+  "title": "Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing",
+  "year": 1995,
+  "venue": "Journal of the Royal Statistical Society Series B (Statistical Methodology)",
+  "biblio": {
+   "volume": "57",
+   "issue": "1",
+   "first_page": "289",
+   "last_page": "300"
+  },
+  "type": "article",
+  "sim": 1.0,
+  "cites": 129023
+ },
+ {
+  "key": "storey2002direct",
+  "query": "A Direct Approach to False Discovery Rates",
+  "year_expected": 2002,
+  "doi": "10.1111/1467-9868.00346",
+  "title": "A Direct Approach to False Discovery Rates",
+  "year": 2002,
+  "venue": "Journal of the Royal Statistical Society Series B (Statistical Methodology)",
+  "biblio": {
+   "volume": "64",
+   "issue": "3",
+   "first_page": "479",
+   "last_page": "498"
+  },
+  "type": "article",
+  "sim": 1.0,
+  "cites": 6086
+ },
+ {
+  "key": "storey2004strong",
+  "query": "Strong Control, Conservative Point Estimation and Simultaneous Conservative Consistency of False Discovery Rates",
+  "year_expected": 2004,
+  "doi": "10.1111/j.1467-9868.2004.00439.x",
+  "title": "Strong Control, Conservative Point Estimation and Simultaneous Conservative Consistency of False Discovery Rates: A Unified Approach",
+  "year": 2003,
+  "venue": "Journal of the Royal Statistical Society Series B (Statistical Methodology)",
+  "biblio": {
+   "volume": "66",
+   "issue": "1",
+   "first_page": "187",
+   "last_page": "205"
+  },
+  "type": "article",
+  "sim": 0.78,
+  "cites": 1546
+ },
+ {
+  "key": "bailey2017probability",
+  "query": "The Probability of Backtest Overfitting",
+  "year_expected": 2017,
+  "doi": "10.21314/jcf.2016.322",
+  "title": "The probability of backtest overfitting",
+  "year": 2016,
+  "venue": "The Journal of Computational Finance",
+  "biblio": {
+   "volume": "20",
+   "issue": "4",
+   "first_page": null,
+   "last_page": null
+  },
+  "type": "article",
+  "sim": 0.98,
+  "cites": 411
+ },
+ {
+  "key": "bailey2014deflated",
+  "query": "The Deflated Sharpe Ratio: Correcting for Selection Bias, Backtest Overfitting, and Non-Normality",
+  "year_expected": 2014,
+  "doi": "10.3905/jpm.2014.40.5.094",
+  "title": "The Deflated Sharpe Ratio: Correcting for Selection Bias, Backtest Overfitting, and Non-Normality",
+  "year": 2014,
+  "venue": "The Journal of Portfolio Management",
+  "biblio": {
+   "volume": "40",
+   "issue": "5",
+   "first_page": "94",
+   "last_page": "107"
+  },
+  "type": "article",
+  "sim": 1.0,
+  "cites": 543
+ },
+ {
+  "key": "arnott2019backtesting",
+  "query": "A Backtesting Protocol in the Era of Machine Learning",
+  "year_expected": 2019,
+  "doi": "10.3905/jfds.2019.1.064",
+  "title": "A Backtesting Protocol in the Era of Machine Learning",
+  "year": 2019,
+  "venue": "The Journal of Financial Data Science",
+  "biblio": {
+   "volume": "1",
+   "issue": "1",
+   "first_page": "64",
+   "last_page": "74"
+  },
+  "type": "article",
+  "sim": 1.0,
+  "cites": 163
+ },
+ {
+  "key": "simonsohn2020specification",
+  "query": "Specification Curve Analysis",
+  "year_expected": 2020,
+  "doi": "10.1038/s41562-020-0912-z",
+  "title": "Specification curve analysis",
+  "year": 2020,
+  "venue": "Nature Human Behaviour",
+  "biblio": {
+   "volume": "4",
+   "issue": "11",
+   "first_page": "1208",
+   "last_page": "1214"
+  },
+  "type": "article",
+  "sim": 1.0,
+  "cites": 1343
+ },
+ {
+  "key": "gelman2014beyond",
+  "query": "Beyond Power Calculations: Assessing Type S (Sign) and Type M (Magnitude) Errors",
+  "year_expected": 2014,
+  "doi": "10.1177/1745691614551642",
+  "title": "Beyond Power Calculations: Assessing Type S (Sign) and Type M (Magnitude) Errors",
+  "year": 2014,
+  "venue": "Perspectives on Psychological Science",
+  "biblio": {
+   "volume": "9",
+   "issue": "6",
+   "first_page": "641",
+   "last_page": "651"
+  },
+  "type": "article",
+  "sim": 1.0,
+  "cites": 1741
+ },
+ {
+  "key": "valkanov2003long",
+  "query": "Long-Horizon Regressions: Theoretical Results and Applications",
+  "year_expected": 2003,
+  "doi": "10.1016/s0304-405x(03)00065-5",
+  "title": "Long-horizon regressions: theoretical results and applications",
+  "year": 2003,
+  "venue": "Journal of Financial Economics",
+  "biblio": {
+   "volume": "68",
+   "issue": "2",
+   "first_page": "201",
+   "last_page": "232"
+  },
+  "type": "article",
+  "sim": 1.0,
+  "cites": 535
+ },
+ {
+  "key": "hansen1980forward",
+  "query": "Forward Exchange Rates as Optimal Predictors of Future Spot Rates: An Econometric Analysis",
+  "year_expected": 1980,
+  "doi": "10.1086/260910",
+  "title": "Forward Exchange Rates as Optimal Predictors of Future Spot Rates: An Econometric Analysis",
+  "year": 1980,
+  "venue": "Journal of Political Economy",
+  "biblio": {
+   "volume": "88",
+   "issue": "5",
+   "first_page": "829",
+   "last_page": "853"
+  },
+  "type": "article",
+  "sim": 1.0,
+  "cites": 2382
+ },
+ {
+  "key": "newey1987simple",
+  "query": "A Simple, Positive Semi-Definite, Heteroskedasticity and Autocorrelation Consistent Covariance Matrix",
+  "year_expected": 1987,
+  "doi": "10.2307/1913610",
+  "title": "A Simple, Positive Semi-Definite, Heteroskedasticity and Autocorrelation Consistent Covariance Matrix",
+  "year": 1987,
+  "venue": "Econometrica",
+  "biblio": {
+   "volume": "55",
+   "issue": "3",
+   "first_page": "703",
+   "last_page": null
+  },
+  "type": "article",
+  "sim": 1.0,
+  "cites": 23086
+ },
+ {
+  "key": "kunsch1989jackknife",
+  "query": "The Jackknife and the Bootstrap for General Stationary Observations",
+  "year_expected": 1989,
+  "doi": "10.1214/aos/1176347265",
+  "title": "The Jackknife and the Bootstrap for General Stationary Observations",
+  "year": 1989,
+  "venue": "The Annals of Statistics",
+  "biblio": {
+   "volume": "17",
+   "issue": "3",
+   "first_page": "1217",
+   "last_page": "1241"
+  },
+  "type": "article",
+  "sim": 1.0,
+  "cites": 4184
+ },
+ {
+  "key": "bessembinderTimeseries",
+  "query": "Time Series Variation in the Factor Zoo",
+  "year_expected": 2022,
+  "doi": "10.1111/jfir.12429",
+  "title": "Time‐Series Factor Modeling and Selection",
+  "year": 2024,
+  "venue": "The Journal of Financial Research",
+  "biblio": {
+   "volume": "48",
+   "issue": "2",
+   "first_page": "839",
+   "last_page": "875"
+  },
+  "type": "article",
+  "sim": 0.26,
+  "cites": 0
+ },
+ {
+  "key": "bryzgalovaForest",
+  "query": "Forest through the Trees: Building Cross-Sections of Stock Returns",
+  "year_expected": 2020,
+  "doi": "10.1111/jofi.13477",
+  "title": "Forest through the Trees: Building Cross‐Sections of Stock Returns",
+  "year": 2025,
+  "venue": "The Journal of Finance",
+  "biblio": {
+   "volume": "80",
+   "issue": "5",
+   "first_page": "2447",
+   "last_page": "2506"
+  },
+  "type": "article",
+  "sim": 0.9,
+  "cites": 194
+ }
+]

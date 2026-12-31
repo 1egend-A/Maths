@@ -1,0 +1,144 @@
+[
+ {
+  "query": "Harvey Liu Zhu 2016 and the cross-section of expected returns Review of Financial Studies",
+  "error": "nodata"
+ },
+ {
+  "query": "Harvey Liu 2020 False (and missed) discoveries in financial economics Journal of Finance",
+  "error": "nodata"
+ },
+ {
+  "query": "Feng Giglio Xiu 2020 Taming the factor zoo Journal of Finance",
+  "error": "nodata"
+ },
+ {
+  "query": "Hou Xue Zhang 2020 Replicating anomalies Review of Financial Studies",
+  "error": "nodata"
+ },
+ {
+  "query": "McLean Pontiff 2016 Does academic research destroy stock return predictability",
+  "doi": "10.1111/JOFI.12365",
+  "arxiv": null,
+  "title": "Does Academic Research Destroy Stock Return Predictability",
+  "year": 2016,
+  "venue": "",
+  "authors": [
+   "R. D. McLean",
+   "Jeffrey E. Pontiff"
+  ],
+  "cites": 944
+ },
+ {
+  "query": "Linnainmaa Roberts 2018 The history of the cross-section of stock returns",
+  "error": "nodata"
+ },
+ {
+  "query": "Jensen Kelly Pedersen 2023 Is there a replication crisis in finance",
+  "error": "nodata"
+ },
+ {
+  "query": "Sullivan Timmermann White 1999 Data-snooping technical trading rule performance bootstrap",
+  "doi": "10.1111/0022-1082.00163",
+  "arxiv": null,
+  "title": "Data‐Snooping, Technical Trading Rule Performance, and the Bootstrap",
+  "year": 1999,
+  "venue": "",
+  "authors": [
+   "Ryan Sullivan",
+   "A. Timmermann",
+   "H. White"
+  ],
+  "cites": 1141
+ },
+ {
+  "query": "White 2000 A reality check for data snooping Econometrica",
+  "error": "nodata"
+ },
+ {
+  "query": "Romano Wolf 2005 Stepwise multiple testing as formalized data snooping",
+  "error": "nodata"
+ },
+ {
+  "query": "Benjamini Hochberg 1995 Controlling the false discovery rate practical and powerful approach",
+  "error": "nodata"
+ },
+ {
+  "query": "Storey 2002 A direct approach to false discovery rates",
+  "error": "nodata"
+ },
+ {
+  "query": "Storey Taylor Siegmund 2004 Strong control conservative point estimation false discovery rates",
+  "error": "nodata"
+ },
+ {
+  "query": "Bailey Borwein Lopez de Prado Zhu 2017 The probability of backtest overfitting",
+  "error": "nodata"
+ },
+ {
+  "query": "Bailey Lopez de Prado 2014 The deflated Sharpe ratio",
+  "error": "nodata"
+ },
+ {
+  "query": "Arnott Harvey Markowitz 2019 A backtesting protocol in the era of machine learning",
+  "error": "nodata"
+ },
+ {
+  "query": "Simonsohn Simmons Nelson 2020 Specification curve analysis Nature Human Behaviour",
+  "error": "nodata"
+ },
+ {
+  "query": "Steegen 2016 Increasing transparency through a multiverse analysis",
+  "doi": "10.1177/1745691616658637",
+  "arxiv": null,
+  "title": "Increasing Transparency Through a Multiverse Analysis",
+  "year": 2016,
+  "venue": "Perspectives on Psychological Science",
+  "authors": [
+   "Sara Steegen",
+   "F. Tuerlinckx",
+   "A. Gelman"
+  ],
+  "cites": 1452
+ },
+ {
+  "query": "Gelman Carlin 2014 Beyond power calculations assessing type S type M errors",
+  "error": "nodata"
+ },
+ {
+  "query": "Valkanov 2003 Long-horizon regressions theoretical results and applications",
+  "error": "nodata"
+ },
+ {
+  "query": "Hansen Hodrick 1980 Forward exchange rates as optimal predictors of future spot rates",
+  "error": "nodata"
+ },
+ {
+  "query": "Newey West 1987 A simple positive semi-definite heteroskedasticity and autocorrelation consistent covariance matrix",
+  "error": "nodata"
+ },
+ {
+  "query": "Politis Romano 1994 The stationary bootstrap",
+  "doi": "10.1080/01621459.1994.10476870",
+  "arxiv": null,
+  "title": "The stationary bootstrap",
+  "year": 1994,
+  "venue": "",
+  "authors": [
+   "D. Politis",
+   "Joseph P. Romano"
+  ],
+  "cites": 3022
+ },
+ {
+  "query": "Kunsch 1989 The jackknife and the bootstrap for general stationary observations",
+  "error": "nodata"
+ },
+ {
+  "query": "Bessembinder Burt Hrdlicka Time series variation in the factor zoo",
+  "error": "nodata"
+ },
+ {
+  "query": "Bryzgalova Pelger Zhu Forest through the trees building cross-sections of stock returns",
+  "error": "nodata"
+ }
+]

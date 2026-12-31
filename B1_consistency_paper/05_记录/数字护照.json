@@ -1,0 +1,1945 @@
+[
+ {
+  "id": "exact_p_W22_080",
+  "label": "c=0.80, W=22 精确单侧p",
+  "value": 0.00217175,
+  "source": "03_结果/sim/s1_exact_binom.csv",
+  "locator": "W=22;c=0.80",
+  "cited_in": "摘要；表1注；§5.1；图1"
+ },
+ {
+  "id": "exact_p_W8_080",
+  "label": "c=0.80, W=8 精确单侧p",
+  "value": 0.0351562,
+  "source": "03_结果/sim/s1_exact_binom.csv",
+  "locator": "W=8;c=0.80",
+  "cited_in": "摘要；表1注；§5.1；图1"
+ },
+ {
+  "id": "exact_p_W12_080",
+  "label": "c=0.80, W=12 精确单侧p",
+  "value": 0.0192871,
+  "source": "03_结果/sim/s1_exact_binom.csv",
+  "locator": "W=12;c=0.80",
+  "cited_in": "摘要；表1注；§5.1；图1"
+ },
+ {
+  "id": "exact_p_W36_080",
+  "label": "c=0.80, W=36 精确单侧p",
+  "value": 0.000156276,
+  "source": "03_结果/sim/s1_exact_binom.csv",
+  "locator": "W=36;c=0.80",
+  "cited_in": "摘要；表1注；§5.1；图1"
+ },
+ {
+  "id": "exact_p_W52_080",
+  "label": "c=0.80, W=52 精确单侧p",
+  "value": 4.53164e-06,
+  "source": "03_结果/sim/s1_exact_binom.csv",
+  "locator": "W=52;c=0.80",
+  "cited_in": "摘要；表1注；§5.1；图1"
+ },
+ {
+  "id": "cstar05_W8",
+  "label": "α=0.05 临界阈值 c*, W=8",
+  "value": 0.875,
+  "source": "03_结果/sim/s1_critical_c.csv",
+  "locator": "W=8;alpha=0.05",
+  "cited_in": "表1；§5.1；表7/guide"
+ },
+ {
+  "id": "cstar05_W12",
+  "label": "α=0.05 临界阈值 c*, W=12",
+  "value": 0.8333,
+  "source": "03_结果/sim/s1_critical_c.csv",
+  "locator": "W=12;alpha=0.05",
+  "cited_in": "表1；§5.1；表7/guide"
+ },
+ {
+  "id": "cstar05_W22",
+  "label": "α=0.05 临界阈值 c*, W=22",
+  "value": 0.7273,
+  "source": "03_结果/sim/s1_critical_c.csv",
+  "locator": "W=22;alpha=0.05",
+  "cited_in": "表1；§5.1；表7/guide"
+ },
+ {
+  "id": "cstar05_W36",
+  "label": "α=0.05 临界阈值 c*, W=36",
+  "value": 0.6667,
+  "source": "03_结果/sim/s1_critical_c.csv",
+  "locator": "W=36;alpha=0.05",
+  "cited_in": "表1；§5.1；表7/guide"
+ },
+ {
+  "id": "cstar05_W52",
+  "label": "α=0.05 临界阈值 c*, W=52",
+  "value": 0.6346,
+  "source": "03_结果/sim/s1_critical_c.csv",
+  "locator": "W=52;alpha=0.05",
+  "cited_in": "表1；§5.1；表7/guide"
+ },
+ {
+  "id": "size_s60",
+  "label": "W=22,L=60,s=60 下 P(CWC≥0.80|H0)",
+  "value": 0.00245,
+  "source": "03_结果/sim/s2_null_size.csv",
+  "locator": "family=overlap;W=22;step=60",
+  "cited_in": "摘要；表2；图2(a)；图6"
+ },
+ {
+  "id": "infl_s60",
+  "label": "s=60 膨胀倍数",
+  "value": 1.1,
+  "source": "03_结果/sim/s2_null_size.csv",
+  "locator": "family=overlap;W=22;step=60;inflation",
+  "cited_in": "摘要；表2"
+ },
+ {
+  "id": "size_s20",
+  "label": "W=22,L=60,s=20 下 P(CWC≥0.80|H0)",
+  "value": 0.0331,
+  "source": "03_结果/sim/s2_null_size.csv",
+  "locator": "family=overlap;W=22;step=20",
+  "cited_in": "摘要；表2；图2(a)；图6"
+ },
+ {
+  "id": "infl_s20",
+  "label": "s=20 膨胀倍数",
+  "value": 15.2,
+  "source": "03_结果/sim/s2_null_size.csv",
+  "locator": "family=overlap;W=22;step=20;inflation",
+  "cited_in": "摘要；表2"
+ },
+ {
+  "id": "size_s10",
+  "label": "W=22,L=60,s=10 下 P(CWC≥0.80|H0)",
+  "value": 0.0904,
+  "source": "03_结果/sim/s2_null_size.csv",
+  "locator": "family=overlap;W=22;step=10",
+  "cited_in": "摘要；表2；图2(a)；图6"
+ },
+ {
+  "id": "infl_s10",
+  "label": "s=10 膨胀倍数",
+  "value": 41.6,
+  "source": "03_结果/sim/s2_null_size.csv",
+  "locator": "family=overlap;W=22;step=10;inflation",
+  "cited_in": "摘要；表2"
+ },
+ {
+  "id": "size_s5",
+  "label": "W=22,L=60,s=5 下 P(CWC≥0.80|H0)",
+  "value": 0.19015,
+  "source": "03_结果/sim/s2_null_size.csv",
+  "locator": "family=overlap;W=22;step=5",
+  "cited_in": "摘要；表2；图2(a)；图6"
+ },
+ {
+  "id": "infl_s5",
+  "label": "s=5 膨胀倍数",
+  "value": 87.6,
+  "source": "03_结果/sim/s2_null_size.csv",
+  "locator": "family=overlap;W=22;step=5;inflation",
+  "cited_in": "摘要；表2"
+ },
+ {
+  "id": "size_s1",
+  "label": "W=22,L=60,s=1 下 P(CWC≥0.80|H0)",
+  "value": 0.3789,
+  "source": "03_结果/sim/s2_null_size.csv",
+  "locator": "family=overlap;W=22;step=1",
+  "cited_in": "摘要；表2；图2(a)；图6"
+ },
+ {
+  "id": "infl_s1",
+  "label": "s=1 膨胀倍数",
+  "value": 174.5,
+  "source": "03_结果/sim/s2_null_size.csv",
+  "locator": "family=overlap;W=22;step=1;inflation",
+  "cited_in": "摘要；表2"
+ },
+ {
+  "id": "size_ar1_02",
+  "label": "AR1 rho=0.2 size",
+  "value": 0.0066,
+  "source": "03_结果/sim/s2_null_size.csv",
+  "locator": "family=ar1;W=22;rho=0.2",
+  "cited_in": "表2；图2(b)"
+ },
+ {
+  "id": "size_ar1_04",
+  "label": "AR1 rho=0.4 size",
+  "value": 0.01765,
+  "source": "03_结果/sim/s2_null_size.csv",
+  "locator": "family=ar1;W=22;rho=0.4",
+  "cited_in": "表2；图2(b)"
+ },
+ {
+  "id": "size_ar1_06",
+  "label": "AR1 rho=0.6 size",
+  "value": 0.04775,
+  "source": "03_结果/sim/s2_null_size.csv",
+  "locator": "family=ar1;W=22;rho=0.6",
+  "cited_in": "表2；图2(b)"
+ },
+ {
+  "id": "size_iid_t5",
+  "label": "iid/t5 size",
+  "value": 0.00235,
+  "source": "03_结果/sim/s2_null_size.csv",
+  "locator": "family=iid;dist=t5",
+  "cited_in": "表2；§5.2"
+ },
+ {
+  "id": "size_iid_garch11",
+  "label": "iid/garch11 size",
+  "value": 0.00295,
+  "source": "03_结果/sim/s2_null_size.csv",
+  "locator": "family=iid;dist=garch11",
+  "cited_in": "表2；§5.2"
+ },
+ {
+  "id": "size_overlap_t5",
+  "label": "overlap/t5 size",
+  "value": 0.1858,
+  "source": "03_结果/sim/s2_null_size.csv",
+  "locator": "family=overlap;dist=t5",
+  "cited_in": "表2；§5.2"
+ },
+ {
+  "id": "size_overlap_garch11",
+  "label": "overlap/garch11 size",
+  "value": 0.19245,
+  "source": "03_结果/sim/s2_null_size.csv",
+  "locator": "family=overlap;dist=garch11",
+  "cited_in": "表2；§5.2"
+ },
+ {
+  "id": "size_W52_s5",
+  "label": "W=52,s=5 size",
+  "value": 0.07205,
+  "source": "03_结果/sim/s2_null_size.csv",
+  "locator": "overlap;W=52;step=5",
+  "cited_in": "§5.2；图6"
+ },
+ {
+  "id": "corr_iid_x_x_size05_exact",
+  "label": "iid_x_x 修正size size05_exact",
+  "value": 0.021,
+  "source": "03_结果/sim/s2b_corrections.csv",
+  "locator": "iid_x_x;size05_exact",
+  "cited_in": "表3；图3"
+ },
+ {
+  "id": "corr_iid_x_x_size05_weff",
+  "label": "iid_x_x 修正size size05_weff",
+  "value": 0.024,
+  "source": "03_结果/sim/s2b_corrections.csv",
+  "locator": "iid_x_x;size05_weff",
+  "cited_in": "表3；图3"
+ },
+ {
+  "id": "corr_iid_x_x_size05_arboot",
+  "label": "iid_x_x 修正size size05_arboot",
+  "value": 0.018,
+  "source": "03_结果/sim/s2b_corrections.csv",
+  "locator": "iid_x_x;size05_arboot",
+  "cited_in": "表3；图3"
+ },
+ {
+  "id": "corr_iid_x_x_size05_block",
+  "label": "iid_x_x 修正size size05_block",
+  "value": 0.035,
+  "source": "03_结果/sim/s2b_corrections.csv",
+  "locator": "iid_x_x;size05_block",
+  "cited_in": "表3；图3"
+ },
+ {
+  "id": "corr_overlap_20_x_size05_exact",
+  "label": "overlap_20_x 修正size size05_exact",
+  "value": 0.113,
+  "source": "03_结果/sim/s2b_corrections.csv",
+  "locator": "overlap_20_x;size05_exact",
+  "cited_in": "表3；图3"
+ },
+ {
+  "id": "corr_overlap_20_x_size05_weff",
+  "label": "overlap_20_x 修正size size05_weff",
+  "value": 0.022,
+  "source": "03_结果/sim/s2b_corrections.csv",
+  "locator": "overlap_20_x;size05_weff",
+  "cited_in": "表3；图3"
+ },
+ {
+  "id": "corr_overlap_20_x_size05_arboot",
+  "label": "overlap_20_x 修正size size05_arboot",
+  "value": 0.026,
+  "source": "03_结果/sim/s2b_corrections.csv",
+  "locator": "overlap_20_x;size05_arboot",
+  "cited_in": "表3；图3"
+ },
+ {
+  "id": "corr_overlap_20_x_size05_block",
+  "label": "overlap_20_x 修正size size05_block",
+  "value": 0.075,
+  "source": "03_结果/sim/s2b_corrections.csv",
+  "locator": "overlap_20_x;size05_block",
+  "cited_in": "表3；图3"
+ },
+ {
+  "id": "corr_overlap_5_x_size05_exact",
+  "label": "overlap_5_x 修正size size05_exact",
+  "value": 0.275,
+  "source": "03_结果/sim/s2b_corrections.csv",
+  "locator": "overlap_5_x;size05_exact",
+  "cited_in": "表3；图3"
+ },
+ {
+  "id": "corr_overlap_5_x_size05_weff",
+  "label": "overlap_5_x 修正size size05_weff",
+  "value": 0.041,
+  "source": "03_结果/sim/s2b_corrections.csv",
+  "locator": "overlap_5_x;size05_weff",
+  "cited_in": "表3；图3"
+ },
+ {
+  "id": "corr_overlap_5_x_size05_arboot",
+  "label": "overlap_5_x 修正size size05_arboot",
+  "value": 0.083,
+  "source": "03_结果/sim/s2b_corrections.csv",
+  "locator": "overlap_5_x;size05_arboot",
+  "cited_in": "表3；图3"
+ },
+ {
+  "id": "corr_overlap_5_x_size05_block",
+  "label": "overlap_5_x 修正size size05_block",
+  "value": 0.197,
+  "source": "03_结果/sim/s2b_corrections.csv",
+  "locator": "overlap_5_x;size05_block",
+  "cited_in": "表3；图3"
+ },
+ {
+  "id": "corr_overlap_1_x_size05_exact",
+  "label": "overlap_1_x 修正size size05_exact",
+  "value": 0.419,
+  "source": "03_结果/sim/s2b_corrections.csv",
+  "locator": "overlap_1_x;size05_exact",
+  "cited_in": "表3；图3"
+ },
+ {
+  "id": "corr_overlap_1_x_size05_weff",
+  "label": "overlap_1_x 修正size size05_weff",
+  "value": 0.065,
+  "source": "03_结果/sim/s2b_corrections.csv",
+  "locator": "overlap_1_x;size05_weff",
+  "cited_in": "表3；图3"
+ },
+ {
+  "id": "corr_overlap_1_x_size05_arboot",
+  "label": "overlap_1_x 修正size size05_arboot",
+  "value": 0.15,
+  "source": "03_结果/sim/s2b_corrections.csv",
+  "locator": "overlap_1_x;size05_arboot",
+  "cited_in": "表3；图3"
+ },
+ {
+  "id": "corr_overlap_1_x_size05_block",
+  "label": "overlap_1_x 修正size size05_block",
+  "value": 0.375,
+  "source": "03_结果/sim/s2b_corrections.csv",
+  "locator": "overlap_1_x;size05_block",
+  "cited_in": "表3；图3"
+ },
+ {
+  "id": "corr_ar1_x_0.4_size05_exact",
+  "label": "ar1_x_0.4 修正size size05_exact",
+  "value": 0.066,
+  "source": "03_结果/sim/s2b_corrections.csv",
+  "locator": "ar1_x_0.4;size05_exact",
+  "cited_in": "表3；图3"
+ },
+ {
+  "id": "corr_ar1_x_0.4_size05_weff",
+  "label": "ar1_x_0.4 修正size size05_weff",
+  "value": 0.039,
+  "source": "03_结果/sim/s2b_corrections.csv",
+  "locator": "ar1_x_0.4;size05_weff",
+  "cited_in": "表3；图3"
+ },
+ {
+  "id": "corr_ar1_x_0.4_size05_arboot",
+  "label": "ar1_x_0.4 修正size size05_arboot",
+  "value": 0.036,
+  "source": "03_结果/sim/s2b_corrections.csv",
+  "locator": "ar1_x_0.4;size05_arboot",
+  "cited_in": "表3；图3"
+ },
+ {
+  "id": "corr_ar1_x_0.4_size05_block",
+  "label": "ar1_x_0.4 修正size size05_block",
+  "value": 0.061,
+  "source": "03_结果/sim/s2b_corrections.csv",
+  "locator": "ar1_x_0.4;size05_block",
+  "cited_in": "表3；图3"
+ },
+ {
+  "id": "corr_ar1_x_0.6_size05_exact",
+  "label": "ar1_x_0.6 修正size size05_exact",
+  "value": 0.141,
+  "source": "03_结果/sim/s2b_corrections.csv",
+  "locator": "ar1_x_0.6;size05_exact",
+  "cited_in": "表3；图3"
+ },
+ {
+  "id": "corr_ar1_x_0.6_size05_weff",
+  "label": "ar1_x_0.6 修正size size05_weff",
+  "value": 0.056,
+  "source": "03_结果/sim/s2b_corrections.csv",
+  "locator": "ar1_x_0.6;size05_weff",
+  "cited_in": "表3；图3"
+ },
+ {
+  "id": "corr_ar1_x_0.6_size05_arboot",
+  "label": "ar1_x_0.6 修正size size05_arboot",
+  "value": 0.057,
+  "source": "03_结果/sim/s2b_corrections.csv",
+  "locator": "ar1_x_0.6;size05_arboot",
+  "cited_in": "表3；图3"
+ },
+ {
+  "id": "corr_ar1_x_0.6_size05_block",
+  "label": "ar1_x_0.6 修正size size05_block",
+  "value": 0.096,
+  "source": "03_结果/sim/s2b_corrections.csv",
+  "locator": "ar1_x_0.6;size05_block",
+  "cited_in": "表3；图3"
+ },
+ {
+  "id": "mix_iid_x_cwc_0.80",
+  "label": "δ=.25 iid_x cwc_0.80",
+  "value": {
+   "fdr": 0.1627,
+   "tpr": 0.0278
+  },
+  "source": "03_结果/sim/s3_mixture.csv",
+  "locator": "iid_x;delta=0.25;rule=cwc_0.80",
+  "cited_in": "表4；图4"
+ },
+ {
+  "id": "mix_iid_x_cwc_0.85",
+  "label": "δ=.25 iid_x cwc_0.85",
+  "value": {
+   "fdr": 0.038,
+   "tpr": 0.0085
+  },
+  "source": "03_结果/sim/s3_mixture.csv",
+  "locator": "iid_x;delta=0.25;rule=cwc_0.85",
+  "cited_in": "表4；图4"
+ },
+ {
+  "id": "mix_iid_x_binom_bh",
+  "label": "δ=.25 iid_x binom_bh",
+  "value": {
+   "fdr": 0.0387,
+   "tpr": 0.0101
+  },
+  "source": "03_结果/sim/s3_mixture.csv",
+  "locator": "iid_x;delta=0.25;rule=binom_bh",
+  "cited_in": "表4；图4"
+ },
+ {
+  "id": "mix_iid_x_weff_bh",
+  "label": "δ=.25 iid_x weff_bh",
+  "value": {
+   "fdr": 0.0304,
+   "tpr": 0.0079
+  },
+  "source": "03_结果/sim/s3_mixture.csv",
+  "locator": "iid_x;delta=0.25;rule=weff_bh",
+  "cited_in": "表4；图4"
+ },
+ {
+  "id": "mix_iid_x_arboot_bh",
+  "label": "δ=.25 iid_x arboot_bh",
+  "value": {
+   "fdr": 0.0,
+   "tpr": 0.0
+  },
+  "source": "03_结果/sim/s3_mixture.csv",
+  "locator": "iid_x;delta=0.25;rule=arboot_bh",
+  "cited_in": "表4；图4"
+ },
+ {
+  "id": "mix_iid_x_block_bh",
+  "label": "δ=.25 iid_x block_bh",
+  "value": {
+   "fdr": 0.0117,
+   "tpr": 0.0033
+  },
+  "source": "03_结果/sim/s3_mixture.csv",
+  "locator": "iid_x;delta=0.25;rule=block_bh",
+  "cited_in": "表4；图4"
+ },
+ {
+  "id": "mix_iid_x_t_bh",
+  "label": "δ=.25 iid_x t_bh",
+  "value": {
+   "fdr": 0.0879,
+   "tpr": 0.0302
+  },
+  "source": "03_结果/sim/s3_mixture.csv",
+  "locator": "iid_x;delta=0.25;rule=t_bh",
+  "cited_in": "表4；图4"
+ },
+ {
+  "id": "mix_iid_x_t_gt3",
+  "label": "δ=.25 iid_x t_gt3",
+  "value": {
+   "fdr": 0.2039,
+   "tpr": 0.0534
+  },
+  "source": "03_结果/sim/s3_mixture.csv",
+  "locator": "iid_x;delta=0.25;rule=t_gt3",
+  "cited_in": "表4；图4"
+ },
+ {
+  "id": "mix_overlap_20.0_cwc_0.80",
+  "label": "δ=.25 overlap_20.0 cwc_0.80",
+  "value": {
+   "fdr": 0.7182,
+   "tpr": 0.1093
+  },
+  "source": "03_结果/sim/s3_mixture.csv",
+  "locator": "overlap_20.0;delta=0.25;rule=cwc_0.80",
+  "cited_in": "表4；图4"
+ },
+ {
+  "id": "mix_overlap_20.0_cwc_0.85",
+  "label": "δ=.25 overlap_20.0 cwc_0.85",
+  "value": {
+   "fdr": 0.5916,
+   "tpr": 0.0572
+  },
+  "source": "03_结果/sim/s3_mixture.csv",
+  "locator": "overlap_20.0;delta=0.25;rule=cwc_0.85",
+  "cited_in": "表4；图4"
+ },
+ {
+  "id": "mix_overlap_20.0_binom_bh",
+  "label": "δ=.25 overlap_20.0 binom_bh",
+  "value": {
+   "fdr": 0.6658,
+   "tpr": 0.1349
+  },
+  "source": "03_结果/sim/s3_mixture.csv",
+  "locator": "overlap_20.0;delta=0.25;rule=binom_bh",
+  "cited_in": "表4；图4"
+ },
+ {
+  "id": "mix_overlap_20.0_weff_bh",
+  "label": "δ=.25 overlap_20.0 weff_bh",
+  "value": {
+   "fdr": 0.1122,
+   "tpr": 0.0066
+  },
+  "source": "03_结果/sim/s3_mixture.csv",
+  "locator": "overlap_20.0;delta=0.25;rule=weff_bh",
+  "cited_in": "表4；图4"
+ },
+ {
+  "id": "mix_overlap_20.0_arboot_bh",
+  "label": "δ=.25 overlap_20.0 arboot_bh",
+  "value": {
+   "fdr": 0.0,
+   "tpr": 0.0
+  },
+  "source": "03_结果/sim/s3_mixture.csv",
+  "locator": "overlap_20.0;delta=0.25;rule=arboot_bh",
+  "cited_in": "表4；图4"
+ },
+ {
+  "id": "mix_overlap_20.0_block_bh",
+  "label": "δ=.25 overlap_20.0 block_bh",
+  "value": {
+   "fdr": 0.0691,
+   "tpr": 0.0153
+  },
+  "source": "03_结果/sim/s3_mixture.csv",
+  "locator": "overlap_20.0;delta=0.25;rule=block_bh",
+  "cited_in": "表4；图4"
+ },
+ {
+  "id": "mix_overlap_20.0_t_bh",
+  "label": "δ=.25 overlap_20.0 t_bh",
+  "value": {
+   "fdr": 0.7552,
+   "tpr": 0.2848
+  },
+  "source": "03_结果/sim/s3_mixture.csv",
+  "locator": "overlap_20.0;delta=0.25;rule=t_bh",
+  "cited_in": "表4；图4"
+ },
+ {
+  "id": "mix_overlap_20.0_t_gt3",
+  "label": "δ=.25 overlap_20.0 t_gt3",
+  "value": {
+   "fdr": 0.7325,
+   "tpr": 0.1951
+  },
+  "source": "03_结果/sim/s3_mixture.csv",
+  "locator": "overlap_20.0;delta=0.25;rule=t_gt3",
+  "cited_in": "表4；图4"
+ },
+ {
+  "id": "mix_overlap_5.0_cwc_0.80",
+  "label": "δ=.25 overlap_5.0 cwc_0.80",
+  "value": {
+   "fdr": 0.8522,
+   "tpr": 0.2924
+  },
+  "source": "03_结果/sim/s3_mixture.csv",
+  "locator": "overlap_5.0;delta=0.25;rule=cwc_0.80",
+  "cited_in": "表4；图4"
+ },
+ {
+  "id": "mix_overlap_5.0_cwc_0.85",
+  "label": "δ=.25 overlap_5.0 cwc_0.85",
+  "value": {
+   "fdr": 0.8476,
+   "tpr": 0.2436
+  },
+  "source": "03_结果/sim/s3_mixture.csv",
+  "locator": "overlap_5.0;delta=0.25;rule=cwc_0.85",
+  "cited_in": "表4；图4"
+ },
+ {
+  "id": "mix_overlap_5.0_binom_bh",
+  "label": "δ=.25 overlap_5.0 binom_bh",
+  "value": {
+   "fdr": 0.8602,
+   "tpr": 0.3746
+  },
+  "source": "03_结果/sim/s3_mixture.csv",
+  "locator": "overlap_5.0;delta=0.25;rule=binom_bh",
+  "cited_in": "表4；图4"
+ },
+ {
+  "id": "mix_overlap_5.0_weff_bh",
+  "label": "δ=.25 overlap_5.0 weff_bh",
+  "value": {
+   "fdr": 0.431,
+   "tpr": 0.0124
+  },
+  "source": "03_结果/sim/s3_mixture.csv",
+  "locator": "overlap_5.0;delta=0.25;rule=weff_bh",
+  "cited_in": "表4；图4"
+ },
+ {
+  "id": "mix_overlap_5.0_arboot_bh",
+  "label": "δ=.25 overlap_5.0 arboot_bh",
+  "value": {
+   "fdr": 0.1443,
+   "tpr": 0.0145
+  },
+  "source": "03_结果/sim/s3_mixture.csv",
+  "locator": "overlap_5.0;delta=0.25;rule=arboot_bh",
+  "cited_in": "表4；图4"
+ },
+ {
+  "id": "mix_overlap_5.0_block_bh",
+  "label": "δ=.25 overlap_5.0 block_bh",
+  "value": {
+   "fdr": 0.8438,
+   "tpr": 0.2221
+  },
+  "source": "03_结果/sim/s3_mixture.csv",
+  "locator": "overlap_5.0;delta=0.25;rule=block_bh",
+  "cited_in": "表4；图4"
+ },
+ {
+  "id": "mix_overlap_5.0_t_bh",
+  "label": "δ=.25 overlap_5.0 t_bh",
+  "value": {
+   "fdr": 0.8654,
+   "tpr": 0.4676
+  },
+  "source": "03_结果/sim/s3_mixture.csv",
+  "locator": "overlap_5.0;delta=0.25;rule=t_bh",
+  "cited_in": "表4；图4"
+ },
+ {
+  "id": "mix_overlap_5.0_t_gt3",
+  "label": "δ=.25 overlap_5.0 t_gt3",
+  "value": {
+   "fdr": 0.859,
+   "tpr": 0.3764
+  },
+  "source": "03_结果/sim/s3_mixture.csv",
+  "locator": "overlap_5.0;delta=0.25;rule=t_gt3",
+  "cited_in": "表4；图4"
+ },
+ {
+  "id": "mix_ar1_0.4_cwc_0.80",
+  "label": "δ=.25 ar1_0.4 cwc_0.80",
+  "value": {
+   "fdr": 0.582,
+   "tpr": 0.0774
+  },
+  "source": "03_结果/sim/s3_mixture.csv",
+  "locator": "ar1_0.4;delta=0.25;rule=cwc_0.80",
+  "cited_in": "表4；图4"
+ },
+ {
+  "id": "mix_ar1_0.4_cwc_0.85",
+  "label": "δ=.25 ar1_0.4 cwc_0.85",
+  "value": {
+   "fdr": 0.3502,
+   "tpr": 0.0358
+  },
+  "source": "03_结果/sim/s3_mixture.csv",
+  "locator": "ar1_0.4;delta=0.25;rule=cwc_0.85",
+  "cited_in": "表4；图4"
+ },
+ {
+  "id": "mix_ar1_0.4_binom_bh",
+  "label": "δ=.25 ar1_0.4 binom_bh",
+  "value": {
+   "fdr": 0.4214,
+   "tpr": 0.0725
+  },
+  "source": "03_结果/sim/s3_mixture.csv",
+  "locator": "ar1_0.4;delta=0.25;rule=binom_bh",
+  "cited_in": "表4；图4"
+ },
+ {
+  "id": "mix_ar1_0.4_weff_bh",
+  "label": "δ=.25 ar1_0.4 weff_bh",
+  "value": {
+   "fdr": 0.2064,
+   "tpr": 0.0174
+  },
+  "source": "03_结果/sim/s3_mixture.csv",
+  "locator": "ar1_0.4;delta=0.25;rule=weff_bh",
+  "cited_in": "表4；图4"
+ },
+ {
+  "id": "mix_ar1_0.4_arboot_bh",
+  "label": "δ=.25 ar1_0.4 arboot_bh",
+  "value": {
+   "fdr": 0.0044,
+   "tpr": 0.0003
+  },
+  "source": "03_结果/sim/s3_mixture.csv",
+  "locator": "ar1_0.4;delta=0.25;rule=arboot_bh",
+  "cited_in": "表4；图4"
+ },
+ {
+  "id": "mix_ar1_0.4_block_bh",
+  "label": "δ=.25 ar1_0.4 block_bh",
+  "value": {
+   "fdr": 0.0768,
+   "tpr": 0.0172
+  },
+  "source": "03_结果/sim/s3_mixture.csv",
+  "locator": "ar1_0.4;delta=0.25;rule=block_bh",
+  "cited_in": "表4；图4"
+ },
+ {
+  "id": "mix_ar1_0.4_t_bh",
+  "label": "δ=.25 ar1_0.4 t_bh",
+  "value": {
+   "fdr": 0.6584,
+   "tpr": 0.1915
+  },
+  "source": "03_结果/sim/s3_mixture.csv",
+  "locator": "ar1_0.4;delta=0.25;rule=t_bh",
+  "cited_in": "表4；图4"
+ },
+ {
+  "id": "mix_ar1_0.4_t_gt3",
+  "label": "δ=.25 ar1_0.4 t_gt3",
+  "value": {
+   "fdr": 0.661,
+   "tpr": 0.1428
+  },
+  "source": "03_结果/sim/s3_mixture.csv",
+  "locator": "ar1_0.4;delta=0.25;rule=t_gt3",
+  "cited_in": "表4；图4"
+ },
+ {
+  "id": "emp_n_stocks",
+  "label": "实证 n_stocks",
+  "value": 985,
+  "source": "03_结果/empirical/empirical_summary.json",
+  "locator": "n_stocks",
+  "cited_in": "§6/表5/表6"
+ },
+ {
+  "id": "emp_n_months",
+  "label": "实证 n_months",
+  "value": 180,
+  "source": "03_结果/empirical/empirical_summary.json",
+  "locator": "n_months",
+  "cited_in": "§6/表5/表6"
+ },
+ {
+  "id": "emp_n_tests",
+  "label": "实证 n_tests",
+  "value": 480,
+  "source": "03_结果/empirical/empirical_summary.json",
+  "locator": "n_tests",
+  "cited_in": "§6/表5/表6"
+ },
+ {
+  "id": "emp_cwc_abs_mean",
+  "label": "实证 cwc_abs_mean",
+  "value": 0.5953,
+  "source": "03_结果/empirical/empirical_summary.json",
+  "locator": "cwc_abs_mean",
+  "cited_in": "§6/表5/表6"
+ },
+ {
+  "id": "emp_cwc_abs_sd",
+  "label": "实证 cwc_abs_sd",
+  "value": 0.0676,
+  "source": "03_结果/empirical/empirical_summary.json",
+  "locator": "cwc_abs_sd",
+  "cited_in": "§6/表5/表6"
+ },
+ {
+  "id": "emp_n_cwc_ge_18",
+  "label": "实证 n_cwc_ge_18",
+  "value": 0,
+  "source": "03_结果/empirical/empirical_summary.json",
+  "locator": "n_cwc_ge_18",
+  "cited_in": "§6/表5/表6"
+ },
+ {
+  "id": "emp_n_expected_ge_18",
+  "label": "实证 n_expected_ge_18",
+  "value": 2.08,
+  "source": "03_结果/empirical/empirical_summary.json",
+  "locator": "n_expected_ge_18",
+  "cited_in": "§6/表5/表6"
+ },
+ {
+  "id": "emp_n_pbinom_05",
+  "label": "实证 n_pbinom_05",
+  "value": 6,
+  "source": "03_结果/empirical/empirical_summary.json",
+  "locator": "n_pbinom_05",
+  "cited_in": "§6/表5/表6"
+ },
+ {
+  "id": "emp_n_pweff_05",
+  "label": "实证 n_pweff_05",
+  "value": 11,
+  "source": "03_结果/empirical/empirical_summary.json",
+  "locator": "n_pweff_05",
+  "cited_in": "§6/表5/表6"
+ },
+ {
+  "id": "emp_n_pblock_05",
+  "label": "实证 n_pblock_05",
+  "value": 15,
+  "source": "03_结果/empirical/empirical_summary.json",
+  "locator": "n_pblock_05",
+  "cited_in": "§6/表5/表6"
+ },
+ {
+  "id": "emp_n_pt_05",
+  "label": "实证 n_pt_05",
+  "value": 26,
+  "source": "03_结果/empirical/empirical_summary.json",
+  "locator": "n_pt_05",
+  "cited_in": "§6/表5/表6"
+ },
+ {
+  "id": "emp_n_bh_binom",
+  "label": "实证 n_bh_binom",
+  "value": 0,
+  "source": "03_结果/empirical/empirical_summary.json",
+  "locator": "n_bh_binom",
+  "cited_in": "§6/表5/表6"
+ },
+ {
+  "id": "emp_ic_ac1_median",
+  "label": "实证 ic_ac1_median",
+  "value": -0.058,
+  "source": "03_结果/empirical/empirical_summary.json",
+  "locator": "ic_ac1_median",
+  "cited_in": "§6/表5/表6"
+ },
+ {
+  "id": "emp_n_factors_nwt_3",
+  "label": "实证 n_factors_nwt_3",
+  "value": 13,
+  "source": "03_结果/empirical/empirical_summary.json",
+  "locator": "n_factors_nwt_3",
+  "cited_in": "§6/表5/表6"
+ },
+ {
+  "id": "emp_med_abs_mean_ic",
+  "label": "实证 med_abs_mean_ic",
+  "value": 0.0185,
+  "source": "03_结果/empirical/empirical_summary.json",
+  "locator": "med_abs_mean_ic",
+  "cited_in": "§6/表5/表6"
+ },
+ {
+  "id": "emp_mean_n_per_month",
+  "label": "实证 mean_n_per_month",
+  "value": 720.3,
+  "source": "03_结果/empirical/empirical_summary.json",
+  "locator": "mean_n_per_month",
+  "cited_in": "§6/表5/表6"
+ },
+ {
+  "id": "emp_share_cwc_ge_18",
+  "label": "实证 share_cwc_ge_18",
+  "value": 0.0,
+  "source": "03_结果/empirical/empirical_summary.json",
+  "locator": "share_cwc_ge_18",
+  "cited_in": "§6/表5/表6"
+ },
+ {
+  "id": "emp_null_mean",
+  "label": "二项零分布 CWC_abs 均值(解析)",
+  "value": 0.5841,
+  "source": "02_代码/sim/criteria.py + 解析计算",
+  "locator": "Bin(22,.5) 双侧映射",
+  "cited_in": "§6.3"
+ },
+ {
+  "id": "emp_null_sd",
+  "label": "二项零分布 CWC_abs 标准差(解析)",
+  "value": 0.0655,
+  "source": "同上",
+  "locator": "同上",
+  "cited_in": "§6.3"
+ },
+ {
+  "id": "emp_null_p18",
+  "label": "P(CWC_abs≥18/22)(解析)",
+  "value": 0.00434,
+  "source": "同上",
+  "locator": "2*P(Bin(22,.5)≥18)",
+  "cited_in": "表6 脚注；§6.3"
+ },
+ {
+  "id": "mid_iid_x_x",
+  "label": "mid-p size iid_x_x",
+  "value": 0.034,
+  "source": "03_结果/sim/s2b_corrections.csv",
+  "locator": "iid_x_x;size05_arboot_mid",
+  "cited_in": "表3；图3；§5.3"
+ },
+ {
+  "id": "mid_overlap_20_x",
+  "label": "mid-p size overlap_20_x",
+  "value": 0.037,
+  "source": "03_结果/sim/s2b_corrections.csv",
+  "locator": "overlap_20_x;size05_arboot_mid",
+  "cited_in": "表3；图3；§5.3"
+ },
+ {
+  "id": "mid_overlap_5_x",
+  "label": "mid-p size overlap_5_x",
+  "value": 0.094,
+  "source": "03_结果/sim/s2b_corrections.csv",
+  "locator": "overlap_5_x;size05_arboot_mid",
+  "cited_in": "表3；图3；§5.3"
+ },
+ {
+  "id": "mid_overlap_1_x",
+  "label": "mid-p size overlap_1_x",
+  "value": 0.185,
+  "source": "03_结果/sim/s2b_corrections.csv",
+  "locator": "overlap_1_x;size05_arboot_mid",
+  "cited_in": "表3；图3；§5.3"
+ },
+ {
+  "id": "mid_ar1_x_0.4",
+  "label": "mid-p size ar1_x_0.4",
+  "value": 0.051,
+  "source": "03_结果/sim/s2b_corrections.csv",
+  "locator": "ar1_x_0.4;size05_arboot_mid",
+  "cited_in": "表3；图3；§5.3"
+ },
+ {
+  "id": "mid_ar1_x_0.6",
+  "label": "mid-p size ar1_x_0.6",
+  "value": 0.073,
+  "source": "03_结果/sim/s2b_corrections.csv",
+  "locator": "ar1_x_0.6;size05_arboot_mid",
+  "cited_in": "表3；图3；§5.3"
+ },
+ {
+  "id": "mixmid_iid_x",
+  "label": "δ=.25 mid-p BH iid_x",
+  "value": {
+   "fdr": 0.1546,
+   "tpr": 0.0267
+  },
+  "source": "03_结果/sim/s3_mixture.csv",
+  "locator": "iid_x;delta=0.25;rule=arboot_mid_bh",
+  "cited_in": "表4；§5.4"
+ },
+ {
+  "id": "mixmid_overlap_20.0",
+  "label": "δ=.25 mid-p BH overlap_20.0",
+  "value": {
+   "fdr": 0.2801,
+   "tpr": 0.0185
+  },
+  "source": "03_结果/sim/s3_mixture.csv",
+  "locator": "overlap_20.0;delta=0.25;rule=arboot_mid_bh",
+  "cited_in": "表4；§5.4"
+ },
+ {
+  "id": "mixmid_overlap_5.0",
+  "label": "δ=.25 mid-p BH overlap_5.0",
+  "value": {
+   "fdr": 0.8059,
+   "tpr": 0.0668
+  },
+  "source": "03_结果/sim/s3_mixture.csv",
+  "locator": "overlap_5.0;delta=0.25;rule=arboot_mid_bh",
+  "cited_in": "表4；§5.4"
+ },
+ {
+  "id": "mixmid_ar1_0.4",
+  "label": "δ=.25 mid-p BH ar1_0.4",
+  "value": {
+   "fdr": 0.3902,
+   "tpr": 0.0368
+  },
+  "source": "03_结果/sim/s3_mixture.csv",
+  "locator": "ar1_0.4;delta=0.25;rule=arboot_mid_bh",
+  "cited_in": "表4；§5.4"
+ },
+ {
+  "id": "cscv_iid_null",
+  "label": "PBO iid_null",
+  "value": {
+   "pbo": 0.4972,
+   "mcse": 0.0094,
+   "omega": 0.5029
+  },
+  "source": "03_结果/sim/s4_cscv_pbo.csv",
+  "locator": "scenario=iid_null",
+  "cited_in": "表7；§5.5"
+ },
+ {
+  "id": "cscv_iid_d25",
+  "label": "PBO iid_d25",
+  "value": {
+   "pbo": 0.0245,
+   "mcse": 0.0019,
+   "omega": 0.8942
+  },
+  "source": "03_结果/sim/s4_cscv_pbo.csv",
+  "locator": "scenario=iid_d25",
+  "cited_in": "表7；§5.5"
+ },
+ {
+  "id": "cscv_ar1_04_null",
+  "label": "PBO ar1_04_null",
+  "value": {
+   "pbo": 0.4818,
+   "mcse": 0.0097,
+   "omega": 0.5105
+  },
+  "source": "03_结果/sim/s4_cscv_pbo.csv",
+  "locator": "scenario=ar1_04_null",
+  "cited_in": "表7；§5.5"
+ },
+ {
+  "id": "cscv_ar1_04_d25",
+  "label": "PBO ar1_04_d25",
+  "value": {
+   "pbo": 0.1588,
+   "mcse": 0.0062,
+   "omega": 0.7583
+  },
+  "source": "03_结果/sim/s4_cscv_pbo.csv",
+  "locator": "scenario=ar1_04_d25",
+  "cited_in": "表7；§5.5"
+ },
+ {
+  "id": "cscv_ov_s5_null",
+  "label": "PBO ov_s5_null",
+  "value": {
+   "pbo": 0.4049,
+   "mcse": 0.0098,
+   "omega": 0.5685
+  },
+  "source": "03_结果/sim/s4_cscv_pbo.csv",
+  "locator": "scenario=ov_s5_null",
+  "cited_in": "表7；§5.5"
+ },
+ {
+  "id": "cscv_ov_s5_d25",
+  "label": "PBO ov_s5_d25",
+  "value": {
+   "pbo": 0.342,
+   "mcse": 0.0086,
+   "omega": 0.6109
+  },
+  "source": "03_结果/sim/s4_cscv_pbo.csv",
+  "locator": "scenario=ov_s5_d25",
+  "cited_in": "表7；§5.5"
+ },
+ {
+  "id": "cscv_ov_s20_null",
+  "label": "PBO ov_s20_null",
+  "value": {
+   "pbo": 0.466,
+   "mcse": 0.0098,
+   "omega": 0.5238
+  },
+  "source": "03_结果/sim/s4_cscv_pbo.csv",
+  "locator": "scenario=ov_s20_null",
+  "cited_in": "表7；§5.5"
+ },
+ {
+  "id": "cscv_emp",
+  "label": "A股实证 PBO",
+  "value": {
+   "pbo": 0.0,
+   "omega": 0.9232,
+   "T": 176,
+   "n_factors": 60
+  },
+  "source": "03_结果/sim/s4_cscv_empirical.json",
+  "locator": "pbo;mean_omega",
+  "cited_in": "表7；§5.5"
+ },
+ {
+  "id": "prop_sd_s5",
+  "label": "命题1 s=5 解析标准差",
+  "value": 0.289,
+  "source": "03_结果/sim/s5_theory_sdcheck.csv",
+  "locator": "setting=overlap s=5",
+  "cited_in": "摘要/§3.4/§5.2/图7"
+ },
+ {
+  "id": "prop_sd_s5_sim",
+  "label": "命题1 s=5 模拟标准差",
+  "value": 0.289,
+  "source": "03_结果/sim/s5_theory_sdcheck.csv",
+  "locator": "setting=overlap s=5",
+  "cited_in": "§5.2"
+ },
+ {
+  "id": "prop_vif_s5",
+  "label": "s=5 方差膨胀 VIF",
+  "value": 7.35,
+  "source": "03_结果/sim/s5_theory_sdcheck.csv",
+  "locator": "setting=overlap s=5",
+  "cited_in": "摘要/§5.2"
+ },
+ {
+  "id": "prop_iid_sd",
+  "label": "命题1 iid 解析标准差 1/(2√22)",
+  "value": 0.1066,
+  "source": "03_结果/sim/s5_theory_sdcheck.csv",
+  "locator": "setting=iid normal",
+  "cited_in": "§3.4/§5.2/图7"
+ },
+ {
+  "id": "prop_weffstar_s5",
+  "label": "s=5 方差一致有效窗口数 W*",
+  "value": 2.994,
+  "source": "03_结果/sim/s5_theory_curve_overlap.csv",
+  "locator": "step=5",
+  "cited_in": "摘要/§3.4/§5.2/§5.3"
+ },
+ {
+  "id": "prop_weff_paper_s5",
+  "label": "s=5 AR(1) 代入式有效窗口数",
+  "value": 0.957,
+  "source": "03_结果/sim/s5_theory_curve_overlap.csv",
+  "locator": "step=5;weff_paper_formula",
+  "cited_in": "§3.4/§5.3"
+ },
+ {
+  "id": "prop_sd_ar1rho_s5",
+  "label": "同一 ρ1=0.917 的 AR(1) 解析标准差",
+  "value": 0.32603,
+  "source": "03_结果/sim/s5_theory_curve_overlap.csv",
+  "locator": "step=5",
+  "cited_in": "§3.4/图7b"
+ },
+ {
+  "id": "prop_maxrel",
+  "label": "12 设定解析/模拟最大相对偏差",
+  "value": 0.0044,
+  "source": "03_结果/sim/s5_theory_sdcheck.csv",
+  "locator": "max|ratio-1|",
+  "cited_in": "摘要/§5.2"
+ },
+ {
+  "id": "prop_wcheck_maxrel",
+  "label": "W 扫描最大相对偏差",
+  "value": 0.0027,
+  "source": "03_结果/sim/s5_theory_Wcheck.csv",
+  "locator": "max|ratio-1|",
+  "cited_in": "§5.2"
+ },
+ {
+  "id": "prop_garch_s5",
+  "label": "GARCH/overlap s=5 模拟标准差",
+  "value": 0.2879,
+  "source": "03_结果/sim/s5_theory_sdcheck.csv",
+  "locator": "setting=GARCH overlap s=5",
+  "cited_in": "§5.2"
+ },
+ {
+  "id": "prop_z_iid",
+  "label": "80% 线在独立零分布下的 z",
+  "value": 2.98,
+  "source": "由 sd 与 18/22 计算",
+  "locator": "(0.8182-0.5)/sd",
+  "cited_in": "§5.2"
+ },
+ {
+  "id": "prop_z_s5",
+  "label": "80% 线在 s=5 零分布下的 z",
+  "value": 1.1,
+  "source": "同上",
+  "locator": "同上",
+  "cited_in": "§5.2"
+ },
+ {
+  "id": "prop_tail_normal",
+  "label": "正态近似 P(CWC≥18/22) | s=5",
+  "value": 0.136,
+  "source": "Φ 计算 (z=1.10)",
+  "locator": "1-Phi(1.10)",
+  "cited_in": "§5.2"
+ },
+ {
+  "id": "weffr_size_iid",
+  "label": "W_eff 随机化 p 单检验 size@.05 (iid)",
+  "value": 0.049,
+  "source": "03_结果/sim/s2b_corrections.csv",
+  "locator": "iid;size05_weff_rand",
+  "cited_in": "表3"
+ },
+ {
+  "id": "weffr_size_s20",
+  "label": "W_eff 随机化 p 单检验 size@.05 (s20)",
+  "value": 0.088,
+  "source": "03_结果/sim/s2b_corrections.csv",
+  "locator": "s20;size05_weff_rand",
+  "cited_in": "表3"
+ },
+ {
+  "id": "weffr_size_s5",
+  "label": "W_eff 随机化 p 单检验 size@.05 (s5)",
+  "value": 0.135,
+  "source": "03_结果/sim/s2b_corrections.csv",
+  "locator": "s5;size05_weff_rand",
+  "cited_in": "表3"
+ },
+ {
+  "id": "weffr_size_s1",
+  "label": "W_eff 随机化 p 单检验 size@.05 (s1)",
+  "value": 0.172,
+  "source": "03_结果/sim/s2b_corrections.csv",
+  "locator": "s1;size05_weff_rand",
+  "cited_in": "表3"
+ },
+ {
+  "id": "weffr_size_ar1.4",
+  "label": "W_eff 随机化 p 单检验 size@.05 (ar1.4)",
+  "value": 0.075,
+  "source": "03_结果/sim/s2b_corrections.csv",
+  "locator": "ar1.4;size05_weff_rand",
+  "cited_in": "表3"
+ },
+ {
+  "id": "weffr_size_ar1.6",
+  "label": "W_eff 随机化 p 单检验 size@.05 (ar1.6)",
+  "value": 0.109,
+  "source": "03_结果/sim/s2b_corrections.csv",
+  "locator": "ar1.6;size05_weff_rand",
+  "cited_in": "表3"
+ },
+ {
+  "id": "mix_iid_weff_rand_bh",
+  "label": "δ=.25 iid weff_rand_bh",
+  "value": {
+   "fdr": 0.0752,
+   "tpr": 0.0164
+  },
+  "source": "03_结果/sim/s3_mixture.csv",
+  "locator": "iid;delta=0.25;rule=weff_rand_bh",
+  "cited_in": "表4/§5.4/图4"
+ },
+ {
+  "id": "mix_iid_arboot_rand_bh",
+  "label": "δ=.25 iid arboot_rand_bh",
+  "value": {
+   "fdr": 0.0683,
+   "tpr": 0.0101
+  },
+  "source": "03_结果/sim/s3_mixture.csv",
+  "locator": "iid;delta=0.25;rule=arboot_rand_bh",
+  "cited_in": "表4/§5.4/图4"
+ },
+ {
+  "id": "mix_s20_weff_rand_bh",
+  "label": "δ=.25 s20 weff_rand_bh",
+  "value": {
+   "fdr": 0.2766,
+   "tpr": 0.017
+  },
+  "source": "03_结果/sim/s3_mixture.csv",
+  "locator": "s20;delta=0.25;rule=weff_rand_bh",
+  "cited_in": "表4/§5.4/图4"
+ },
+ {
+  "id": "mix_s20_arboot_rand_bh",
+  "label": "δ=.25 s20 arboot_rand_bh",
+  "value": {
+   "fdr": 0.1072,
+   "tpr": 0.0052
+  },
+  "source": "03_结果/sim/s3_mixture.csv",
+  "locator": "s20;delta=0.25;rule=arboot_rand_bh",
+  "cited_in": "表4/§5.4/图4"
+ },
+ {
+  "id": "mix_s5_weff_rand_bh",
+  "label": "δ=.25 s5 weff_rand_bh",
+  "value": {
+   "fdr": 0.6738,
+   "tpr": 0.0424
+  },
+  "source": "03_结果/sim/s3_mixture.csv",
+  "locator": "s5;delta=0.25;rule=weff_rand_bh",
+  "cited_in": "表4/§5.4/图4"
+ },
+ {
+  "id": "mix_s5_arboot_rand_bh",
+  "label": "δ=.25 s5 arboot_rand_bh",
+  "value": {
+   "fdr": 0.598,
+   "tpr": 0.051
+  },
+  "source": "03_结果/sim/s3_mixture.csv",
+  "locator": "s5;delta=0.25;rule=arboot_rand_bh",
+  "cited_in": "表4/§5.4/图4"
+ },
+ {
+  "id": "mix_ar1.4_weff_rand_bh",
+  "label": "δ=.25 ar1.4 weff_rand_bh",
+  "value": {
+   "fdr": 0.3252,
+   "tpr": 0.035
+  },
+  "source": "03_结果/sim/s3_mixture.csv",
+  "locator": "ar1.4;delta=0.25;rule=weff_rand_bh",
+  "cited_in": "表4/§5.4/图4"
+ },
+ {
+  "id": "mix_ar1.4_arboot_rand_bh",
+  "label": "δ=.25 ar1.4 arboot_rand_bh",
+  "value": {
+   "fdr": 0.1971,
+   "tpr": 0.0153
+  },
+  "source": "03_结果/sim/s3_mixture.csv",
+  "locator": "ar1.4;delta=0.25;rule=arboot_rand_bh",
+  "cited_in": "表4/§5.4/图4"
+ },
+ {
+  "id": "pow_d015_W8",
+  "label": "δ=0.15 W=8 单侧功效",
+  "value": 0.0702,
+  "source": "03_结果/sim/s6_power_plan.csv",
+  "locator": "delta=0.15;power_W8_one",
+  "cited_in": "表6/§5.6"
+ },
+ {
+  "id": "pow_d015_W12",
+  "label": "δ=0.15 W=12 单侧功效",
+  "value": 0.0484,
+  "source": "03_结果/sim/s6_power_plan.csv",
+  "locator": "delta=0.15;power_W12_one",
+  "cited_in": "表6/§5.6"
+ },
+ {
+  "id": "pow_d015_W22",
+  "label": "δ=0.15 W=22 单侧功效",
+  "value": 0.0835,
+  "source": "03_结果/sim/s6_power_plan.csv",
+  "locator": "delta=0.15;power_W22_one",
+  "cited_in": "表6/§5.6"
+ },
+ {
+  "id": "pow_d015_W36",
+  "label": "δ=0.15 W=36 单侧功效",
+  "value": 0.1296,
+  "source": "03_结果/sim/s6_power_plan.csv",
+  "locator": "delta=0.15;power_W36_one",
+  "cited_in": "表6/§5.6"
+ },
+ {
+  "id": "pow_d015_W52",
+  "label": "δ=0.15 W=52 单侧功效",
+  "value": 0.1713,
+  "source": "03_结果/sim/s6_power_plan.csv",
+  "locator": "delta=0.15;power_W52_one",
+  "cited_in": "表6/§5.6"
+ },
+ {
+  "id": "pow_d025_W8",
+  "label": "δ=0.25 W=8 单侧功效",
+  "value": 0.105,
+  "source": "03_结果/sim/s6_power_plan.csv",
+  "locator": "delta=0.25;power_W8_one",
+  "cited_in": "表6/§5.6"
+ },
+ {
+  "id": "pow_d025_W12",
+  "label": "δ=0.25 W=12 单侧功效",
+  "value": 0.0821,
+  "source": "03_结果/sim/s6_power_plan.csv",
+  "locator": "delta=0.25;power_W12_one",
+  "cited_in": "表6/§5.6"
+ },
+ {
+  "id": "pow_d025_W22",
+  "label": "δ=0.25 W=22 单侧功效",
+  "value": 0.1555,
+  "source": "03_结果/sim/s6_power_plan.csv",
+  "locator": "delta=0.25;power_W22_one",
+  "cited_in": "表6/§5.6"
+ },
+ {
+  "id": "pow_d025_W36",
+  "label": "δ=0.25 W=36 单侧功效",
+  "value": 0.2564,
+  "source": "03_结果/sim/s6_power_plan.csv",
+  "locator": "delta=0.25;power_W36_one",
+  "cited_in": "表6/§5.6"
+ },
+ {
+  "id": "pow_d025_W52",
+  "label": "δ=0.25 W=52 单侧功效",
+  "value": 0.3526,
+  "source": "03_结果/sim/s6_power_plan.csv",
+  "locator": "delta=0.25;power_W52_one",
+  "cited_in": "表6/§5.6"
+ },
+ {
+  "id": "pow_d04_W8",
+  "label": "δ=0.4 W=8 单侧功效",
+  "value": 0.1773,
+  "source": "03_结果/sim/s6_power_plan.csv",
+  "locator": "delta=0.4;power_W8_one",
+  "cited_in": "表6/§5.6"
+ },
+ {
+  "id": "pow_d04_W12",
+  "label": "δ=0.4 W=12 单侧功效",
+  "value": 0.1606,
+  "source": "03_结果/sim/s6_power_plan.csv",
+  "locator": "delta=0.4;power_W12_one",
+  "cited_in": "表6/§5.6"
+ },
+ {
+  "id": "pow_d04_W22",
+  "label": "δ=0.4 W=22 单侧功效",
+  "value": 0.321,
+  "source": "03_结果/sim/s6_power_plan.csv",
+  "locator": "delta=0.4;power_W22_one",
+  "cited_in": "表6/§5.6"
+ },
+ {
+  "id": "pow_d04_W36",
+  "label": "δ=0.4 W=36 单侧功效",
+  "value": 0.5206,
+  "source": "03_结果/sim/s6_power_plan.csv",
+  "locator": "delta=0.4;power_W36_one",
+  "cited_in": "表6/§5.6"
+ },
+ {
+  "id": "pow_d04_W52",
+  "label": "δ=0.4 W=52 单侧功效",
+  "value": 0.6819,
+  "source": "03_结果/sim/s6_power_plan.csv",
+  "locator": "delta=0.4;power_W52_one",
+  "cited_in": "表6/§5.6"
+ },
+ {
+  "id": "minW_d015_p50",
+  "label": "δ=0.15 达 50% 功效的最小 W",
+  "value": 194,
+  "source": "03_结果/sim/s6_minW.csv",
+  "locator": "delta=0.15;power_target=0.5;sided=one",
+  "cited_in": "§5.6"
+ },
+ {
+  "id": "minW_d015_p80",
+  "label": "δ=0.15 达 80% 功效的最小 W",
+  "value": 442,
+  "source": "03_结果/sim/s6_minW.csv",
+  "locator": "delta=0.15;power_target=0.8;sided=one",
+  "cited_in": "§5.6"
+ },
+ {
+  "id": "minW_d025_p50",
+  "label": "δ=0.25 达 50% 功效的最小 W",
+  "value": 71,
+  "source": "03_结果/sim/s6_minW.csv",
+  "locator": "delta=0.25;power_target=0.5;sided=one",
+  "cited_in": "§5.6"
+ },
+ {
+  "id": "minW_d025_p80",
+  "label": "δ=0.25 达 80% 功效的最小 W",
+  "value": 160,
+  "source": "03_结果/sim/s6_minW.csv",
+  "locator": "delta=0.25;power_target=0.8;sided=one",
+  "cited_in": "§5.6"
+ },
+ {
+  "id": "minW_d04_p50",
+  "label": "δ=0.4 达 50% 功效的最小 W",
+  "value": 30,
+  "source": "03_结果/sim/s6_minW.csv",
+  "locator": "delta=0.4;power_target=0.5;sided=one",
+  "cited_in": "§5.6"
+ },
+ {
+  "id": "minW_d04_p80",
+  "label": "δ=0.4 达 80% 功效的最小 W",
+  "value": 62,
+  "source": "03_结果/sim/s6_minW.csv",
+  "locator": "delta=0.4;power_target=0.8;sided=one",
+  "cited_in": "§5.6"
+ },
+ {
+  "id": "mde_W8_80",
+  "label": "W=8、80% 功效的最小可检 δ",
+  "value": 1.257,
+  "source": "03_结果/sim/s6_mde.csv",
+  "locator": "W=8;power_target=0.8",
+  "cited_in": "§5.6"
+ },
+ {
+  "id": "fullA_nstocks",
+  "label": "全A面板股票数",
+  "value": 4574,
+  "source": "03_结果/empirical/empirical_all_summary.json",
+  "locator": "n_stocks",
+  "cited_in": "摘要/§6.5/表9"
+ },
+ {
+  "id": "fullA_nwt3",
+  "label": "全A NW|t|>=3 因子数",
+  "value": 41,
+  "source": "empirical_all_summary.json",
+  "locator": "n_factors_nwt_3",
+  "cited_in": "摘要/§6.5"
+ },
+ {
+  "id": "top1000_nwt3",
+  "label": "前1000池 NW|t|>=3 因子数",
+  "value": 13,
+  "source": "empirical_summary.json",
+  "locator": "n_factors_nwt_3",
+  "cited_in": "§6.5"
+ },
+ {
+  "id": "fullA_med_ic",
+  "label": "全A 中位|均值IC|",
+  "value": 0.0394,
+  "source": "empirical_all_summary.json",
+  "locator": "med_abs_mean_ic",
+  "cited_in": "§6.5"
+ },
+ {
+  "id": "top1000_med_ic",
+  "label": "前1000 中位|均值IC|",
+  "value": 0.0185,
+  "source": "empirical_summary.json",
+  "locator": "med_abs_mean_ic",
+  "cited_in": "§6.5"
+ },
+ {
+  "id": "fullA_W12_n_cells",
+  "label": "全A W12 n_cells",
+  "value": 840,
+  "source": "empirical_all_summary.json",
+  "locator": "W12.n_cells",
+  "cited_in": "表9/§6.5"
+ },
+ {
+  "id": "fullA_W12_n_blocks",
+  "label": "全A W12 n_blocks",
+  "value": 14,
+  "source": "empirical_all_summary.json",
+  "locator": "W12.n_blocks",
+  "cited_in": "表9/§6.5"
+ },
+ {
+  "id": "fullA_W12_cwc_mean",
+  "label": "全A W12 cwc_mean",
+  "value": 0.6621,
+  "source": "empirical_all_summary.json",
+  "locator": "W12.cwc_mean",
+  "cited_in": "表9/§6.5"
+ },
+ {
+  "id": "fullA_W12_cwc_sd",
+  "label": "全A W12 cwc_sd",
+  "value": 0.1144,
+  "source": "empirical_all_summary.json",
+  "locator": "W12.cwc_sd",
+  "cited_in": "表9/§6.5"
+ },
+ {
+  "id": "fullA_W12_n_ge_80",
+  "label": "全A W12 n_ge_80",
+  "value": 34,
+  "source": "empirical_all_summary.json",
+  "locator": "W12.n_ge_80",
+  "cited_in": "表9/§6.5"
+ },
+ {
+  "id": "fullA_W12_exp_ge_80",
+  "label": "全A W12 exp_ge_80",
+  "value": 32.4,
+  "source": "empirical_all_summary.json",
+  "locator": "W12.exp_ge_80",
+  "cited_in": "表9/§6.5"
+ },
+ {
+  "id": "fullA_W12_n_pbinom_05",
+  "label": "全A W12 n_pbinom_05",
+  "value": 117,
+  "source": "empirical_all_summary.json",
+  "locator": "W12.n_pbinom_05",
+  "cited_in": "表9/§6.5"
+ },
+ {
+  "id": "fullA_W12_n_pweff_05",
+  "label": "全A W12 n_pweff_05",
+  "value": 80,
+  "source": "empirical_all_summary.json",
+  "locator": "W12.n_pweff_05",
+  "cited_in": "表9/§6.5"
+ },
+ {
+  "id": "fullA_W12_n_pblock_05",
+  "label": "全A W12 n_pblock_05",
+  "value": 85,
+  "source": "empirical_all_summary.json",
+  "locator": "W12.n_pblock_05",
+  "cited_in": "表9/§6.5"
+ },
+ {
+  "id": "fullA_W12_n_pt_05",
+  "label": "全A W12 n_pt_05",
+  "value": 171,
+  "source": "empirical_all_summary.json",
+  "locator": "W12.n_pt_05",
+  "cited_in": "表9/§6.5"
+ },
+ {
+  "id": "fullA_W12_n_bh_binom",
+  "label": "全A W12 n_bh_binom",
+  "value": 6,
+  "source": "empirical_all_summary.json",
+  "locator": "W12.n_bh_binom",
+  "cited_in": "表9/§6.5"
+ },
+ {
+  "id": "fullA_W12_n_bh_weff",
+  "label": "全A W12 n_bh_weff",
+  "value": 0,
+  "source": "empirical_all_summary.json",
+  "locator": "W12.n_bh_weff",
+  "cited_in": "表9/§6.5"
+ },
+ {
+  "id": "fullA_W12_n_bh_block",
+  "label": "全A W12 n_bh_block",
+  "value": 42,
+  "source": "empirical_all_summary.json",
+  "locator": "W12.n_bh_block",
+  "cited_in": "表9/§6.5"
+ },
+ {
+  "id": "fullA_W12_n_bh_t",
+  "label": "全A W12 n_bh_t",
+  "value": 41,
+  "source": "empirical_all_summary.json",
+  "locator": "W12.n_bh_t",
+  "cited_in": "表9/§6.5"
+ },
+ {
+  "id": "fullA_W22_n_cells",
+  "label": "全A W22 n_cells",
+  "value": 480,
+  "source": "empirical_all_summary.json",
+  "locator": "W22.n_cells",
+  "cited_in": "表9/§6.5"
+ },
+ {
+  "id": "fullA_W22_n_blocks",
+  "label": "全A W22 n_blocks",
+  "value": 8,
+  "source": "empirical_all_summary.json",
+  "locator": "W22.n_blocks",
+  "cited_in": "表9/§6.5"
+ },
+ {
+  "id": "fullA_W22_cwc_mean",
+  "label": "全A W22 cwc_mean",
+  "value": 0.6273,
+  "source": "empirical_all_summary.json",
+  "locator": "W22.cwc_mean",
+  "cited_in": "表9/§6.5"
+ },
+ {
+  "id": "fullA_W22_cwc_sd",
+  "label": "全A W22 cwc_sd",
+  "value": 0.0895,
+  "source": "empirical_all_summary.json",
+  "locator": "W22.cwc_sd",
+  "cited_in": "表9/§6.5"
+ },
+ {
+  "id": "fullA_W22_n_ge_80",
+  "label": "全A W22 n_ge_80",
+  "value": 5,
+  "source": "empirical_all_summary.json",
+  "locator": "W22.n_ge_80",
+  "cited_in": "表9/§6.5"
+ },
+ {
+  "id": "fullA_W22_exp_ge_80",
+  "label": "全A W22 exp_ge_80",
+  "value": 2.08,
+  "source": "empirical_all_summary.json",
+  "locator": "W22.exp_ge_80",
+  "cited_in": "表9/§6.5"
+ },
+ {
+  "id": "fullA_W22_n_pbinom_05",
+  "label": "全A W22 n_pbinom_05",
+  "value": 49,
+  "source": "empirical_all_summary.json",
+  "locator": "W22.n_pbinom_05",
+  "cited_in": "表9/§6.5"
+ },
+ {
+  "id": "fullA_W22_n_pweff_05",
+  "label": "全A W22 n_pweff_05",
+  "value": 62,
+  "source": "empirical_all_summary.json",
+  "locator": "W22.n_pweff_05",
+  "cited_in": "表9/§6.5"
+ },
+ {
+  "id": "fullA_W22_n_pblock_05",
+  "label": "全A W22 n_pblock_05",
+  "value": 61,
+  "source": "empirical_all_summary.json",
+  "locator": "W22.n_pblock_05",
+  "cited_in": "表9/§6.5"
+ },
+ {
+  "id": "fullA_W22_n_pt_05",
+  "label": "全A W22 n_pt_05",
+  "value": 124,
+  "source": "empirical_all_summary.json",
+  "locator": "W22.n_pt_05",
+  "cited_in": "表9/§6.5"
+ },
+ {
+  "id": "fullA_W22_n_bh_binom",
+  "label": "全A W22 n_bh_binom",
+  "value": 22,
+  "source": "empirical_all_summary.json",
+  "locator": "W22.n_bh_binom",
+  "cited_in": "表9/§6.5"
+ },
+ {
+  "id": "fullA_W22_n_bh_weff",
+  "label": "全A W22 n_bh_weff",
+  "value": 0,
+  "source": "empirical_all_summary.json",
+  "locator": "W22.n_bh_weff",
+  "cited_in": "表9/§6.5"
+ },
+ {
+  "id": "fullA_W22_n_bh_block",
+  "label": "全A W22 n_bh_block",
+  "value": 0,
+  "source": "empirical_all_summary.json",
+  "locator": "W22.n_bh_block",
+  "cited_in": "表9/§6.5"
+ },
+ {
+  "id": "fullA_W22_n_bh_t",
+  "label": "全A W22 n_bh_t",
+  "value": 49,
+  "source": "empirical_all_summary.json",
+  "locator": "W22.n_bh_t",
+  "cited_in": "表9/§6.5"
+ },
+ {
+  "id": "fullA_W36_n_cells",
+  "label": "全A W36 n_cells",
+  "value": 240,
+  "source": "empirical_all_summary.json",
+  "locator": "W36.n_cells",
+  "cited_in": "表9/§6.5"
+ },
+ {
+  "id": "fullA_W36_n_blocks",
+  "label": "全A W36 n_blocks",
+  "value": 4,
+  "source": "empirical_all_summary.json",
+  "locator": "W36.n_blocks",
+  "cited_in": "表9/§6.5"
+ },
+ {
+  "id": "fullA_W36_cwc_mean",
+  "label": "全A W36 cwc_mean",
+  "value": 0.6202,
+  "source": "empirical_all_summary.json",
+  "locator": "W36.cwc_mean",
+  "cited_in": "表9/§6.5"
+ },
+ {
+  "id": "fullA_W36_cwc_sd",
+  "label": "全A W36 cwc_sd",
+  "value": 0.0746,
+  "source": "empirical_all_summary.json",
+  "locator": "W36.cwc_sd",
+  "cited_in": "表9/§6.5"
+ },
+ {
+  "id": "fullA_W36_n_ge_80",
+  "label": "全A W36 n_ge_80",
+  "value": 3,
+  "source": "empirical_all_summary.json",
+  "locator": "W36.n_ge_80",
+  "cited_in": "表9/§6.5"
+ },
+ {
+  "id": "fullA_W36_exp_ge_80",
+  "label": "全A W36 exp_ge_80",
+  "value": 0.08,
+  "source": "empirical_all_summary.json",
+  "locator": "W36.exp_ge_80",
+  "cited_in": "表9/§6.5"
+ },
+ {
+  "id": "fullA_W36_n_pbinom_05",
+  "label": "全A W36 n_pbinom_05",
+  "value": 54,
+  "source": "empirical_all_summary.json",
+  "locator": "W36.n_pbinom_05",
+  "cited_in": "表9/§6.5"
+ },
+ {
+  "id": "fullA_W36_n_pweff_05",
+  "label": "全A W36 n_pweff_05",
+  "value": 54,
+  "source": "empirical_all_summary.json",
+  "locator": "W36.n_pweff_05",
+  "cited_in": "表9/§6.5"
+ },
+ {
+  "id": "fullA_W36_n_pblock_05",
+  "label": "全A W36 n_pblock_05",
+  "value": 36,
+  "source": "empirical_all_summary.json",
+  "locator": "W36.n_pblock_05",
+  "cited_in": "表9/§6.5"
+ },
+ {
+  "id": "fullA_W36_n_pt_05",
+  "label": "全A W36 n_pt_05",
+  "value": 103,
+  "source": "empirical_all_summary.json",
+  "locator": "W36.n_pt_05",
+  "cited_in": "表9/§6.5"
+ },
+ {
+  "id": "fullA_W36_n_bh_binom",
+  "label": "全A W36 n_bh_binom",
+  "value": 28,
+  "source": "empirical_all_summary.json",
+  "locator": "W36.n_bh_binom",
+  "cited_in": "表9/§6.5"
+ },
+ {
+  "id": "fullA_W36_n_bh_weff",
+  "label": "全A W36 n_bh_weff",
+  "value": 8,
+  "source": "empirical_all_summary.json",
+  "locator": "W36.n_bh_weff",
+  "cited_in": "表9/§6.5"
+ },
+ {
+  "id": "fullA_W36_n_bh_block",
+  "label": "全A W36 n_bh_block",
+  "value": 0,
+  "source": "empirical_all_summary.json",
+  "locator": "W36.n_bh_block",
+  "cited_in": "表9/§6.5"
+ },
+ {
+  "id": "fullA_W36_n_bh_t",
+  "label": "全A W36 n_bh_t",
+  "value": 97,
+  "source": "empirical_all_summary.json",
+  "locator": "W36.n_bh_t",
+  "cited_in": "表9/§6.5"
+ },
+ {
+  "id": "fullA_W22_first_half",
+  "label": "全A 分段 W22_first_half",
+  "value": {
+   "n_cells": 240,
+   "start": "2012-01",
+   "end": "2019-04",
+   "cwc_mean": 0.629,
+   "cwc_sd": 0.0905,
+   "n_ge_80": 1,
+   "n_pt_05": 63,
+   "n_pbinom_05": 25
+  },
+  "source": "empirical_all_summary.json",
+  "locator": "W22_first_half",
+  "cited_in": "§6.5"
+ },
+ {
+  "id": "fullA_W22_second_half",
+  "label": "全A 分段 W22_second_half",
+  "value": {
+   "n_cells": 240,
+   "start": "2019-05",
+   "end": "2026-08",
+   "cwc_mean": 0.6257,
+   "cwc_sd": 0.0887,
+   "n_ge_80": 4,
+   "n_pt_05": 61,
+   "n_pbinom_05": 24
+  },
+  "source": "empirical_all_summary.json",
+  "locator": "W22_second_half",
+  "cited_in": "§6.5"
+ }
+]

@@ -1,0 +1,9 @@
+_fetch_all_partial.jsonl
+__pycache__/
+*.aux
+*.log
+*.out
+*.toc
+*.blg
+*.bbl
+*.spl

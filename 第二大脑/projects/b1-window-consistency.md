@@ -84,3 +84,14 @@
 - 作者确定：林楷烽（华南理工大学统计学），通讯作者即本人（无导师），邮箱 2631334366@qq.com。CSDA 投稿版补齐 author/corref/ead/affiliation 与 CRediT；中英稿同步；三稿 0 undefined（21/19/29 页）。
 ### 2027-01-01 · 完整成果上传 GitHub
 - 论文工作区全文（01_论文 三稿与 PDF / 02_代码 / 03_结果 / 04_图表 双语图集 / 05_记录 / 06_复现包 zip，43.7 MB，119 文件）已作为 `B1_consistency_paper/` 上传至本仓库；Data availability 语句已加入该 GitHub 链接（CSDA 稿 30 页）。
+
+### 2027-01-01 · 数据可追溯性修缮（patch_papers_v6）
+- 作者指出：论文建立在自己的项目之上，外部读者无法知道数据从哪来。逐稿审计后修了五处：
+  1. §6.1「数据与因子池」从一段泛述改为四段：股票名单（新浪 Market_Center.getHQNodeData 快照 5,225 只→流通市值 nmc 前 1000；当前上市名单、未剔除 ST→幸存者偏差）；价格（腾讯 fqkline hfq 月线 260 根→日历月归并；985/1000 有 ≥24 月；173,074 条记录；IC 样本 2012-01..2026-11 共 179 月，前 24 月被回看期消耗、末 3 月未用因 8×22=176）；因子与 IC（60 因子只由 OHLCV 变换、附录逐条定义；Spearman IC 对 t+1；MIN_N=30、均值 720；NW 滞后 6）；"每个数字在哪里"（逐单元记录 factor_block22.csv / factor_block_all_W12/22/36.csv，汇总 empirical_*_summary.json）。
+  2. 新增附录 D《60 个因子的完整定义》longtable（五族 12+12+12+11+13，与 build_factors() 一致）——原文用省略号列举，外部读者无法知道 vratio/vpc/mdd 是什么。
+  3. §4 模拟设计补一句：每个模拟数字的产出脚本（run_sim/run_sim_s3/run_cscv/theory/power_plan）与结果文件 s1*–s6*.csv。
+  4. 复现附录改为指向公开 GitHub（B1_consistency_paper/），解释目录含义与数字护照 passport.json。
+  5. 目录名统一为仓库真实名（02_代码/ 等；英文稿首次出现加英文注释）——原来写的是翻译名 02_code/，读者按图索骥会找不到。
+- 附带修复：Data availability 补接口与访问日期；稳健性段补 WAF 501/镜像域名；局限段补"未剔除 ST"；\emergencystretch 修溢出（csda overfull 21→11）。
+- 坑：插入因子表时用 'app:factors' in s 做幂等检查，但数据段已引用该 label 导致判断为"已插入"——幂等检查必须查 label{...} 本身。
+- 三稿：中 23 / 英 21 / CSDA 33 页，0 undefined；verify_numbers 63/63 PASS。

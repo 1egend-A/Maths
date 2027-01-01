@@ -1,6 +1,7 @@
 % !TEX program = xelatex
 \documentclass[11pt,a4paper]{ctexart}
 \usepackage[margin=2.5cm]{geometry}
+\emergencystretch=1.5em
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{amsmath,amssymb}
@@ -8,6 +9,7 @@
 \usepackage{hyperref}
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage{float}
+\usepackage{longtable}
 \usepackage{xcolor}
 \graphicspath{{../04_图表/figures/}}
 \captionsetup{font=small,labelfont=bf,labelsep=quad}
@@ -133,7 +135,7 @@ W_{\rm eff}=W\frac{1-\rho}{1+\rho},
 \section{模拟设计}
 \label{sec:design}
 
-参数一次性冻结在 \texttt{02\_代码/config/params.yaml}，与预注册文档一致。设窗口统计量由 $L$ 日窗口均值构成（日收益独立同分布，标准化为单位方差；$L=1$ 即独立窗口）。网格：$W\in\{12,22,36,52\}$；重叠 $(L=60,\ s\in\{60,20,10,5,1\})$；窗口层面 AR(1) $\rho\in\{0.2,0.4,0.6\}$；分布为正态、标准化 $t_5$、GARCH(1,1)（$\omega=0.05,\alpha=0.10,\beta=0.85$）；效应 $\delta\in\{0.15,0.25,0.40\}$（窗口均值/标准差）。零分布 size 表每设定 20{,}000 次；混合设定 $K=100$、$\pi_1=0.10$（10 个真信号）、1{,}000 次重复；修正方法 size 2{,}000 次；自助 $B=199$、$b=3$。所有随机数由 \texttt{seed=20261231} 派生。
+参数一次性冻结在 \texttt{02\_代码/config/params.yaml}，与预注册文档一致。设窗口统计量由 $L$ 日窗口均值构成（日收益独立同分布，标准化为单位方差；$L=1$ 即独立窗口）。网格：$W\in\{12,22,36,52\}$；重叠 $(L=60,\ s\in\{60,20,10,5,1\})$；窗口层面 AR(1) $\rho\in\{0.2,0.4,0.6\}$；分布为正态、标准化 $t_5$、GARCH(1,1)（$\omega=0.05,\alpha=0.10,\beta=0.85$）；效应 $\delta\in\{0.15,0.25,0.40\}$（窗口均值/标准差）。零分布 size 表每设定 20{,}000 次；混合设定 $K=100$、$\pi_1=0.10$（10 个真信号）、1{,}000 次重复；修正方法 size 2{,}000 次；自助 $B=199$、$b=3$。所有随机数由 \texttt{seed=20261231} 派生。 本文每个模拟数字均由以下脚本产出：\texttt{run\_sim.py}（精确二项与零分布 size）、\texttt{run\_sim\_s3.py}（修正 size 与混合设定）、\texttt{run\_cscv.py}（CSCV/PBO）、\texttt{theory.py}（命题 1 校验）、\texttt{power\_plan.py}（功效表）；每张表背后的完整网格是仓库 \texttt{03\_结果/sim/} 下的 \texttt{s1*--s6*.csv} 文件。
 
 混合设定下比较十一种判据：一致率 $c\in\{0.60,0.70,0.75,0.80,0.85,0.90\}$；二项精确 $p$ 的 BH；$W_{\rm eff}$ 的 BH；$W_{\rm eff}$ 随机化的 BH；AR(1) 自助（保守版）的 BH；AR(1) 自助 mid-p 的 BH；AR(1) 自助随机化的 BH；块自助的 BH；池化 $t$ 原始 $p<0.05$；$t$ 的 BH（$q=0.10$）；$t>3$。BH 一律取 $q=0.10$。CSCV/PBO 对照另设 $S=8$、$T=176$、$K=100$、300 次重复（§5.5）。
 
@@ -322,8 +324,16 @@ $\delta$ & $W=8$ & $W=12$ & $W=22$ & $W=36$ & $W=52$ & 80\% 功效\\
 \section{A 股实证}
 \label{sec:empirical}
 
-\subsection{数据与因子池}
-样本为 2026-12-31 流通市值前 1{,}000 只 A 股中成功取得月线（后复权）的 985 只；月频 2012-01 至 2026-11 共 179 个月。因子为 60 个仅用月频 OHLCV 构造的价量因子，分五族各 12 个：动量趋势（$mom_{1m}$、$mom_{3m}$、$mom_{6m}$、$mom_{12m}$、$mom_{24m}$、$mom_{12\_1}$、$mom_{6\_1}$、$ret\_accel$、$ma\_dev_{6/12/24}$、$price\_pos_{12}$）、反转与风险（$rev_{1m}$、$rev_{3m}$、$vol_{3/6/12/24m}$、$downside\_vol_{12}$、$skew_{12}$、$kurt_{12}$、$max\_ret_{3/12m}$、$min\_ret_{12m}$）、流动性与量能（$vratio$、$logvol\_std$、$illiq$、$amt\_chg$、$obv$、$upvol$、$vpc$ 等 12 个）、振幅与形态（$hl\_range$、$gap$、$shadow$、$close\_pos$、$mdd$ 等 12 个）与市场关联（$beta$、$corr\_mkt$、$idio\_vol$、$rel\_str$、$ret\_ac1$、$winrate$、$high\_dist$、$low\_dist$、$mom\_voladj$、$vol\_ratio$ 等 12 个）。每个因子在月末 $t$ 只用 $t$ 及之前的信息，检验目标为 $t+1$ 月收益的横截面 Spearman 秩相关（$IC$）；每月有效标的均值 720 只。窗口为 22 个日历月一块，从 2012-01 起共 8 块（2012-01 至 2026-08），得到 $60\times8=480$ 个因子—窗口单元。方向未知，使用 $\CWC^{\mathrm{abs}}$ 与双侧 $p$ 值。
+\subsection{数据与因子池}\label{sec:data}
+全部原始数据来自两个公开接口，均于 2026-12-31 访问，URL 与参数登记在复现仓库的 \texttt{sources.md} 中。
+
+\paragraph{股票池。}候选名单来自新浪财经公开行情接口（\texttt{Market\_Center.getHQNodeData}，节点 \texttt{hs\_a}）的全 A 股快照（5{,}225 只，覆盖各板块），取其中流通市值（字段 \texttt{nmc}）前 1{,}000 只。该名单是当前上市名单——不含已退市股票，也\emph{未}剔除 ST——因此面板带有幸存者偏差；其影响在第~\ref{sec:robust} 节量化、在第~\ref{sec:discussion} 节说明。
+
+\paragraph{价格。}月线（开、高、低、收、量）来自腾讯公开 K 线接口（\texttt{fqkline}，后复权 \texttt{hfq} 模式），每只取 260 根；按日历月归并（取月内最后一根）。前 1{,}000 只中 985 只返回不少于 24 根月线、进入面板；原始文件共 173{,}074 条“股票—月”记录（1998-09 至 2026-12）。IC 样本使用 2012-01 至 2026-11（$T=179$ 个月）：前 24 个月被因子回看期消耗，末尾 3 个月未用，因为预注册的 8 块 $\times22$ 月 $=176$ 个月在 2026-08 结束。
+
+\paragraph{因子与 IC。}60 个因子只由上述月频 OHLCV 面板变换得到，定义与附录~\ref{app:factors} 逐条对应（五族分别为 12、12、12、11、13 个）。每个因子在月末 $t$ 只用 $t$ 及之前的信息；检验目标为因子值与 $t+1$ 月收益的横截面 Spearman 秩相关（$IC$）；每月有效标的少于 30 只的月份剔除（每月有效标的均值 720 只）。因子层 $t$ 统计量用固定滞后 6 的 Newey--West。窗口为 22 个日历月一块，从 2012-01 起共 8 块（2012-01 至 2026-08），得到 $60\times8=480$ 个因子—窗口单元。方向未知，使用 $\CWC^{\mathrm{abs}}$ 与双侧 $p$ 值。
+
+\paragraph{每个数字在哪里。}本节与第~\ref{sec:robust} 节的全部实证表格均由 \texttt{run\_empirical.py} 与 \texttt{run\_empirical\_all.py} 从原始价格文件计算；每个计数背后的逐单元记录在 \texttt{factor\_block22.csv} 与 \texttt{factor\_block\_all\_W12/22/36.csv}，正文引用的汇总数在 \texttt{empirical\_summary.json} 与 \texttt{empirical\_all\_summary.json}（均在仓库 \texttt{03\_结果/empirical/} 下）。
 
 \subsection{因子层的 IC 序列}
 60 个因子中 13 个的 Newey--West $t$（滞后 6）绝对值 $\ge3$，25 个（41.7\%）$\ge2$；$|\overline{IC}|$ 中位 0.0185。最强的几个是 $skew_{12}$（$\overline{IC}=-0.0284$，$t=-4.41$）、$illiq_3$（$0.0359$，$4.18$）、$illiq_{12}$（$0.0302$，$3.67$）、$vpc_6$（$-0.0218$，$-3.51$）、$rev_{1m}$（$0.0371$，$3.34$）与 $mom_{1m}$（$-0.0371$，$-3.34$）。方向与文献一致：短期反转、非流动性与偏度为负的股票获得更高收益（表~\ref{tab:factors}）。60 个月度 $IC$ 序列的一阶自相关中位数 $-0.058$，仅 8.3\% 为正——A 股月度 $IC$ 呈弱负相关而非正持续，这意味着在\emph{非重叠月度窗口}上二项零分布略微保守，而不是膨胀。这正是表~\ref{tab:size22}“AR(1) $\rho<0$ 或 $\rho=0$”与“$\rho>0$”两种情形在真实数据中的落点。
@@ -382,7 +392,7 @@ BH（$q=0.10$）发现数 & 0 & 0 & 0 & 0 & 0\\
 \subsection{稳健性：全 A 股、块长与子样本}
 \label{sec:robust}
 
-预注册的股票池是流通市值前 1000 中的 985 只，不能代表全截面。为此把全部口径原样搬到当前 A 股名单的全部个股上：5{,}225 只中有 4{,}574 只具备至少 24 个月月线（最小的 648 只因行情接口在约 4{,}600 次请求后限流而未能下载，故该池是流通市值最大的 4{,}574 只，占名单 88\%）。因子定义、IC 目标与估计窗口均不变。
+预注册的股票池是流通市值前 1000 中的 985 只，不能代表全截面。为此把全部口径原样搬到当前 A 股名单的全部个股上：5{,}225 只中有 4{,}574 只具备至少 24 个月月线（最小的 648 只未能下载：主域名 \texttt{web.ifzq.gtimg.cn} 的防火墙在第约 4{,}600 次请求后开始返回 HTTP 501，改用镜像 \texttt{ifzq.gtimg.cn} 抓取余下部分后亦被限流；故该池是流通市值最大的 4{,}574 只，占名单 88\%）。因子定义、IC 目标与估计窗口均不变。
 
 两处变化。第一，更宽的池子里信号强得多：$|\overline{IC}|$ 中位数从 0.0185 升到 0.0394，60 个因子中有 41 个 Newey--West $|t|\ge3$（前 1000 池为 13 个），面板确有结构。第二，一致率分布在每个块长下都高于二项零分布，均值与离散度同时上移（表~\ref{tab:robust}）：$W=22$ 时 480 个单元的均值 0.6273、标准差 0.0895（零分布 0.5841、0.0655），达到 18/22 的 5 个（期望 2.08）；$p<0.05$ 计数为二项 49、$W_{\rm eff}$ 62、块自助 61、$t$ 124。在朴素二项校准下，BH（$q=0.10$）会把 480 个单元中的 22 个判为发现（$t$ 的 BH 为 49 个），而依赖稳健 $p$ 值的 BH 全部为 0。
 
@@ -441,7 +451,7 @@ AR(1) $\rho=0.6$                   & -- & 0.818 (0.955) & --\\
 \end{tabular}
 \end{table}
 
-\paragraph{局限。} (1) 模拟只覆盖 $W\le52$、单一窗口长度 $L=60$ 与高斯 AR(1)/GARCH 依赖；真实数据的依赖结构可能更复杂（结构断点、机制切换），但方向一致：依赖越强，二项校准越不可信。(2) 实证为“当前在市、流通市值前 1000”的股票池，存在幸存者偏差与选择偏差；因子只含价量因子，未含财务因子，样本 985 只（原计划 1000）。(3) 实证用 $\CWC^{\mathrm{abs}}$ 而非 $\CWC^{+}$，两者零分布相差因子 2，结论方向不变。(4) 本文不对“一致率判据在文献中的流行程度”作任何断言——它是一个内部规范式的规则，我们只研究其统计性质。
+\paragraph{局限。} (1) 模拟只覆盖 $W\le52$、单一窗口长度 $L=60$ 与高斯 AR(1)/GARCH 依赖；真实数据的依赖结构可能更复杂（结构断点、机制切换），但方向一致：依赖越强，二项校准越不可信。(2) 实证为“当前在市、流通市值前 1000、未剔除 ST”的股票池，存在幸存者偏差与选择偏差（ST 未剔除一事与名单来源见第~\ref{sec:data} 节）；因子只含价量因子，未含财务因子，样本 985 只（原计划 1000）。(3) 实证用 $\CWC^{\mathrm{abs}}$ 而非 $\CWC^{+}$，两者零分布相差因子 2，结论方向不变。(4) 本文不对“一致率判据在文献中的流行程度”作任何断言——它是一个内部规范式的规则，我们只研究其统计性质。
 
 \paragraph{对预注册的偏离。} 预注册（\texttt{05\_记录/preregistration.md}）写于全网格运行前；实施中只做了一处口径修改：实证由计划中的 $\CWC^+$ 改为 $\CWC^{\mathrm{abs}}$（已记入 \texttt{params.yaml} changelog）。此外，原计划把 AR(1) 参数自助作为“主修正”，实际结果把它定位为“在中等依赖下可用、重度依赖下失效”，故文中只是并列报告，并未把某个单一方法推成推荐方案——推荐的是“先报告 $W$ 与依赖诊断，再按表查阈值”。此外，预注册之后追加了四项分析并如实标明：命题 1、表~\ref{tab:mix} 的随机化 $p$ 变体、功效表（表~\ref{tab:power}）以及全 A 股稳健性检验（\ref{sec:robust} 节）；均不改变预注册终点；全 A 股抓取因接口限流止于 5,225 只中的 4,574 只（\ref{sec:robust} 节），全部追加已记入 \texttt{params.yaml} 的 \texttt{addendum\_v2}。
 
@@ -523,8 +533,73 @@ garch & 22；$s=5$ & 0.00217 & 0.1925 & 88.6 & 1.000 & 1.000\\
 \end{tabular}
 \end{table}
 
+\section{60 个因子的完整定义}\label{app:factors}
+表~\ref{tab:factordef} 逐条列出 \texttt{run\_empirical.py}（\texttt{build\_factors()}）实际计算的 60 个因子；每个因子都只由第~\ref{sec:data} 节的月频 OHLCV 面板变换而来，不使用任何其他数据。
+
+\begin{longtable}{@{}p{0.30\textwidth}p{0.62\textwidth}@{}}
+\caption{60 个价量因子及其精确定义。}\label{tab:factordef}\\
+\toprule
+因子 & 定义\\
+\midrule
+\endfirsthead
+\toprule
+因子 & 定义\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\multicolumn{2}{l}{\textit{动量趋势}}\\
+\quad \texttt{mom$_{nm}$，$n\in\{1,3,6,12,24\}$} & $P_t/P_{t-n}-1$\\
+\quad \texttt{mom$_{12\_1}$} & $P_{t-1}/P_{t-13}-1$（跳过最近一月）\\
+\quad \texttt{mom$_{6\_1}$} & $P_{t-1}/P_{t-7}-1$\\
+\quad \texttt{ret\_accel} & mom$_{3m}-$mom$_{6m}$（动量加速度）\\
+\quad \texttt{ma\_dev$_n$，$n\in\{6,12,24\}$} & $P_t/\mathrm{MA}_n(P)-1$，$n$ 月均线偏离\\
+\quad \texttt{price\_pos$_{12}$} & $(P_t-\min_{12}\mathrm{Low})/(\max_{12}\mathrm{High}-\min_{12}\mathrm{Low})$\\
+\addlinespace[2pt]
+\multicolumn{2}{l}{\textit{反转与风险}}\\
+\quad \texttt{rev$_{nm}$，$n\in\{1,3\}$} & $-$mom$_{nm}$\\
+\quad \texttt{vol$_{nm}$，$n\in\{3,6,12,24\}$} & 近 $n$ 个月月收益的标准差\\
+\quad \texttt{downside\_vol$_{12}$} & 12 个月内 $\big(\overline{\min(r,0)^2}\big)^{1/2}$\\
+\quad \texttt{skew$_{12}$、kurt$_{12}$} & 12 个月月收益的偏度 / 超额峰度\\
+\quad \texttt{max\_ret$_{nm}$，$n\in\{3,12\}$} & 近 $n$ 个月的最大月收益\\
+\quad \texttt{min\_ret$_{12m}$} & 近 12 个月的最小月收益\\
+\addlinespace[2pt]
+\multicolumn{2}{l}{\textit{流动性与量能}}\\
+\quad \texttt{vratio$_{1\_12}$、vratio$_{3\_12}$} & $V_t/\overline{V}_{12}$；$\overline{V}_3/\overline{V}_{12}$（成交量均值比）\\
+\quad \texttt{logvol\_std$_{12}$} & 12 个月 $\log V$ 的标准差\\
+\quad \texttt{illiq$_{n}$，$n\in\{3,12\}$} & Amihud 非流动性：$|r_t|/(P_tV_t)$ 的 $n$ 月均值\\
+\quad \texttt{amt\_chg$_{n}$，$n\in\{1,12\}$} & $\log V_t-\log V_{t-n}$\\
+\quad \texttt{obv$_{12}$} & 12 个月 $\sum\mathrm{sign}(r)\,V/\sum V$\\
+\quad \texttt{upvol$_{n}$，$n\in\{6,12\}$} & $n$ 个月内 $\sum V\cdot\mathbf{1}[r>0]/\sum V$\\
+\quad \texttt{vpc$_{n}$，$n\in\{6,12\}$} & $r$ 与 $\log V$ 的 $n$ 月滚动相关\\
+\quad \texttt{amt\_ratio$_{1\_12}$} & 成交额 $/$ 其 12 月均值\\
+\quad \texttt{logvol\_cv$_{12}$} & 12 个月 $\mathrm{std}(V)/\mathrm{mean}(V)$\\
+\addlinespace[2pt]
+\multicolumn{2}{l}{\textit{振幅与形态}}\\
+\quad \texttt{hl\_range$_{1}$、hl\_range$_{12}$} & $(H_t-L_t)/P_t$；其 12 月均值\\
+\quad \texttt{gap\_open$_{1}$} & $|O_t/P_{t-1}-1|$\\
+\quad \texttt{upper\_shadow$_{12}$} & $(H-\max(O,C))/P$ 的 12 月均值\\
+\quad \texttt{lower\_shadow$_{12}$} & $(\min(O,C)-L)/P$ 的 12 月均值\\
+\quad \texttt{close\_pos$_{1}$、close\_pos$_{12}$} & $(P-L)/(H-L)$；其 12 月均值\\
+\quad \texttt{mdd$_{n}$，$n\in\{6,12\}$} & $P_t/\max_n P-1$（回撤）\\
+\addlinespace[2pt]
+\multicolumn{2}{l}{\textit{市场关联}}\\
+\quad \texttt{beta$_{12}$} & 对市场收益的 12 月滚动 beta\\
+\quad \texttt{corr\_mkt$_{12}$} & 与市场收益的 12 月滚动相关\\
+\quad \texttt{idio\_vol$_{12}$} & $\mathrm{vol}_{12m}\sqrt{1-\rho_{\rm mkt}^2}$\\
+\quad \texttt{rel\_str$_{n}$，$n\in\{3,12\}$} & mom$_{nm}$ 减市场 $n$ 月累计收益\\
+\quad \texttt{ret\_ac1$_{12}$} & $r$ 的 12 月滚动一阶自相关\\
+\quad \texttt{winrate$_{n}$，$n\in\{6,12\}$} & $n$ 个月内正收益月占比\\
+\quad \texttt{high\_dist$_{12}$} & $P_t/\max_{12}\mathrm{High}-1$\\
+\quad \texttt{low\_dist$_{12}$} & $P_t/\min_{12}\mathrm{Low}-1$\\
+\quad \texttt{mom$_{n\_voladj}$，$n\in\{6,12\}$} & mom$_{nm}$/vol$_{nm}$（波动率调整动量）\\
+\quad \texttt{vol\_ratio$_{6\_24}$} & vol$_{6m}$/vol$_{24m}$\\
+\addlinespace[2pt]
+\smallskip\noindent\footnotesize $P,O,H,L,V$：月末收盘、开盘、最高、最低、成交量（后复权）；$r$：月收益；$n$：回看月数；``市场指面板内全部股票月收益的等权平均。定义与 	exttt{build\_factors()} 一致；族别与 \texttt{factor\_list.csv} 相同（12 + 12 + 12 + 11 + 13 $=$ 60 个）。
+\end{longtable}
+
 \section{复现说明}
 \label{app:repro}
-代码与数据位于 \texttt{02\_代码/}、\texttt{03\_结果/}、\texttt{04\_图表/}；\texttt{run\_all.py} 一键重跑模拟、实证与图件（CSCV/PBO 由 \texttt{02\_代码/sim/run\_cscv.py} 单独运行）。绘图只读 \texttt{04\_图表/figdata/*.csv}，不重算数据。环境：Python 3.13，numpy 2.6，scipy 1.18，pandas 3.1，matplotlib 3.11（见 \texttt{requirements.txt}）。
+完整流水线——数据下载、模拟、实证、图件与数字级校验——位于公开仓库 \url{https://github.com/1egend-A/Maths/tree/main/B1\_consistency\_paper}，并打包为 \texttt{06\_复现包/B1\_replication.zip}。目录说明：\texttt{02\_代码/} 为代码（\texttt{config/params.yaml} 冻结全部参数并记录后续修订；\texttt{run\_all.py} 一键重跑全流程，\texttt{--nofetch} 跳过联网下载）；\texttt{03\_结果/} 保存原始月线与本文每个数字背后的结果表；\texttt{04\_图表/} 保存每张图的中英文两套标签与图数据（\texttt{figdata/*.csv}）；\texttt{05\_记录/} 保存预注册、把正文每个数字映射到其来源文件与位置的\emph{数字护照}（\texttt{passport.json}）、文献核验记录与审稿人预演笔记。绘图只读 \texttt{04\_图表/figdata/*.csv}，不重算数据。环境：Python 3.13，numpy 2.6，scipy 1.18，pandas 3.1，matplotlib 3.11（见 \texttt{requirements.txt}）。
 
 \end{document}

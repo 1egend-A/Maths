@@ -1,6 +1,7 @@
 % !TEX program = xelatex
 \documentclass[11pt,a4paper]{article}
 \usepackage[margin=2.5cm]{geometry}
+\emergencystretch=1.5em
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{amsmath,amssymb}
@@ -8,6 +9,7 @@
 \usepackage{hyperref}
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage{float}
+\usepackage{longtable}
 \usepackage{xcolor}
 \graphicspath{{../04_图表/figures_en/}}
 \captionsetup{font=small,labelfont=bf,labelsep=quad}
@@ -130,7 +132,7 @@ For $K$ candidate signals we apply Benjamini--Hochberg at level $q$ \cite{benjam
 \section{Simulation Design}
 \label{sec:design}
 
-All parameters were frozen in \texttt{02\_code/config/params.yaml} before the full grid was run. Window statistics are means of $L$-day i.i.d.\ unit-variance daily returns ($L=1$ gives independent windows). Grid: $W\in\{12,22,36,52\}$; overlap $(L=60,s\in\{60,20,10,5,1\})$; window-level AR(1) $\rho\in\{0.2,0.4,0.6\}$; distributions: normal, standardized $t_5$, GARCH(1,1) with $(\omega,\alpha,\beta)=(0.05,0.10,0.85)$; effect $\delta\in\{0.15,0.25,0.40\}$ (window mean/standard deviation). Null size tables use 20{,}000 replications; mixture settings use $K=100$, $\pi_1=0.10$ (10 true signals) and 1{,}000 replications; correction-size tables use 2{,}000 replications; bootstrap $B=199$, $b=3$. All seeds derive from 20261231.
+All parameters were frozen in \texttt{02\_代码/config/params.yaml} before the full grid was run. Window statistics are means of $L$-day i.i.d.\ unit-variance daily returns ($L=1$ gives independent windows). Grid: $W\in\{12,22,36,52\}$; overlap $(L=60,s\in\{60,20,10,5,1\})$; window-level AR(1) $\rho\in\{0.2,0.4,0.6\}$; distributions: normal, standardized $t_5$, GARCH(1,1) with $(\omega,\alpha,\beta)=(0.05,0.10,0.85)$; effect $\delta\in\{0.15,0.25,0.40\}$ (window mean/standard deviation). Null size tables use 20{,}000 replications; mixture settings use $K=100$, $\pi_1=0.10$ (10 true signals) and 1{,}000 replications; correction-size tables use 2{,}000 replications; bootstrap $B=199$, $b=3$. All seeds derive from 20261231. Every simulation number in this paper is produced by \texttt{run\_sim.py} (exact binomial and null size), \texttt{run\_sim\_s3.py} (correction sizes and mixture), \texttt{run\_cscv.py} (CSCV/PBO), \texttt{theory.py} (Proposition~1 checks) and \texttt{power\_plan.py} (power table), with the seeds above; the full grids behind every table are the \texttt{s1*--s6*.csv} files in \texttt{03\_结果/sim/} of the repository.
 
 The mixture compares eleven criteria: $\CWC$ thresholds $c\in\{0.60,0.70,0.75,0.80,0.85,0.90\}$; BH on exact binomial $p$; BH on $W_{\rm eff}$ $p$; BH on randomized $W_{\rm eff}$ $p$; BH on AR(1)-bootstrap $p$ (conservative); BH on AR(1)-bootstrap mid-$p$; BH on randomized AR(1)-bootstrap $p$; BH on block-bootstrap $p$; raw pooled $t$ at $p<0.05$; BH on $t$ ($q=0.10$); and $t>3$. BH always uses $q=0.10$. The CSCV/PBO comparison uses $S=8$, $T=176$, $K=100$ and 300 replications (Section~\ref{sec:cscv}).
 
@@ -222,7 +224,7 @@ AR(1) $\rho=0.6$   & 0.141 & 0.056 & 0.109 & 0.057 & 0.073 & 0.100\\
 
 \subsection{Mixture: FDR and power}
 \label{sec:fdrtpr}
-Table~\ref{tab:mix} and Figure~\ref{fig:fig4} report $K=100$, $\pi_1=0.10$, $\delta=0.25$ (for $\delta=0.15$ and $0.40$ see \texttt{03\_results/sim/s3\_mixture.csv}). Under independent windows the 80\% rule has FDR 0.163 and TPR 0.028; BH on exact $p$ gives 0.039/0.010, BH on $t$ gives 0.088/0.030. Under overlap: at $s=20$, the 80\% rule has FDR 0.718, BH on exact $p$ 0.666, BH on $t$ 0.755 (the $t$-test fails as badly because overlapping window means understate its denominator), while $W_{\rm eff}$-BH gives 0.112, block-BH 0.072 and AR(1)-BH 0.000. At $s=5$, the 80\% rule has FDR 0.852, $W_{\rm eff}$-BH still 0.431, AR(1)-BH 0.167, block-BH 0.848 and $t$-BH 0.865. Under AR(1) $\rho=0.4$: 80\% rule 0.582, AR(1)-BH 0.002, block-BH 0.079, $W_{\rm eff}$-BH 0.206.
+Table~\ref{tab:mix} and Figure~\ref{fig:fig4} report $K=100$, $\pi_1=0.10$, $\delta=0.25$ (for $\delta=0.15$ and $0.40$ see \texttt{03\_结果/sim/s3\_mixture.csv}). Under independent windows the 80\% rule has FDR 0.163 and TPR 0.028; BH on exact $p$ gives 0.039/0.010, BH on $t$ gives 0.088/0.030. Under overlap: at $s=20$, the 80\% rule has FDR 0.718, BH on exact $p$ 0.666, BH on $t$ 0.755 (the $t$-test fails as badly because overlapping window means understate its denominator), while $W_{\rm eff}$-BH gives 0.112, block-BH 0.072 and AR(1)-BH 0.000. At $s=5$, the 80\% rule has FDR 0.852, $W_{\rm eff}$-BH still 0.431, AR(1)-BH 0.167, block-BH 0.848 and $t$-BH 0.865. Under AR(1) $\rho=0.4$: 80\% rule 0.582, AR(1)-BH 0.002, block-BH 0.079, $W_{\rm eff}$-BH 0.206.
 
 Two points stand out. Dependence breaks more than the consistency rule: $t$-tests fail as well (FDR 0.755--0.865), because correlated window means make their standard errors far too small. And although $W_{\rm eff}$ has acceptable size as a single test (Table~\ref{tab:corr}), its BH FDR reaches 0.43: discrete $p$ values (0.125, 0.25, \ldots) create many ties that violate BH's ordering premise. Whether randomizing the discrete $p$ values repairs this is tested in the next paragraph: it repairs the bootstrap but not $W_{\rm eff}$. The better recommendation is the AR(1) parametric bootstrap (conservative or randomized version; FDR $\le0.002$ and 0.068 under independence, at the cost of power).
 
@@ -320,7 +322,16 @@ $\delta$ & $W=8$ & $W=12$ & $W=22$ & $W=36$ & $W=52$ & 80\% power\\
 \label{sec:empirical}
 
 \subsection{Data and factor pool}
-The sample consists of the 985 stocks (out of the top 1{,}000 by free-float market capitalisation on 2026-12-31) for which back-adjusted monthly bars were obtained; 179 months from 2012-01 to 2026-11. The 60 factors use only monthly OHLCV, 12 per family: momentum/trend ($mom_{1m},\dots,mom_{24m},mom_{12\_1},mom_{6\_1},ret\_accel,ma\_dev_{6/12/24},price\_pos_{12}$); reversal and risk ($rev_{1m},rev_{3m},vol_{3/6/12/24m},downside\_vol_{12},skew_{12},kurt_{12},max\_ret_{3/12m},min\_ret_{12m}$); liquidity and volume ($vratio,logvol\_std,illiq,amt\_chg,obv,upvol,vpc,\dots$); range and candlestick ($hl\_range,gap,shadow,close\_pos,mdd,\dots$); market linkage ($beta,corr\_mkt,idio\_vol,rel\_str,ret\_ac1,winrate,high\_dist,low\_dist,mom\_voladj,vol\_ratio,\dots$). At month-end $t$ each factor uses information up to $t$; the target is the cross-sectional Spearman correlation ($IC$) with month $t+1$ returns; the average number of valid stocks per month is 720. Windows are 22 calendar months; eight non-overlapping blocks run from 2012-01 to 2026-08, giving $60\times8=480$ factor--window cells. Because direction is unknown we use $\CWC^{\mathrm{abs}}$ with two-sided $p$ values.
+\label{sec:data}
+All raw data come from two public endpoints, both accessed on 2026-12-31 and logged with URL and parameters in \texttt{sources.md} of the replication repository.
+
+\paragraph{Stock universe.} The candidate list is the full A-share snapshot returned by Sina Finance's public quote endpoint (\texttt{Market\_Center.getHQNodeData}, node \texttt{hs\_a}; 5{,}225 symbols across all boards). We keep the top 1{,}000 by free-float market capitalisation (field \texttt{nmc}) as reported by that snapshot. The list is a current-listing universe---delisted stocks are absent and ST-flagged names are \emph{not} excluded---so the panel inherits survivorship bias; this is quantified in Section~\ref{sec:robust} and acknowledged in Section~\ref{sec:discussion}.
+
+\paragraph{Prices.} Monthly bars (open, high, low, close, volume) come from Tencent's public kline endpoint (\texttt{fqkline}, back-adjusted \texttt{hfq} mode), 260 bars per symbol; bars are assigned to calendar months (last observation within the month). Of the top-1{,}000, 985 returned at least 24 monthly bars and enter the panel; the raw file holds 173{,}074 symbol--month rows from 1998-09 to 2026-12. The IC sample uses 2012-01 to 2026-11 ($T=179$ months): the first 24 months are consumed by factor look-backs, the last 3 remain unused because $8\times22=176$ months fill the eight pre-registered blocks.
+
+\paragraph{Factors and IC.} The 60 factors are transformations of these monthly OHLCV series only and are defined exactly as in Appendix~\ref{app:factors} (five families of 12, 12, 12, 11 and 13). At month-end $t$ each factor uses information up to $t$ only; the target is the cross-sectional Spearman rank correlation ($IC$) between the factor at $t$ and month $t+1$ returns; months with fewer than 30 valid stocks are dropped (average valid stocks per month: 720). Factor-level $t$ statistics use Newey--West with a fixed lag of 6. Windows are 22 calendar months; eight non-overlapping blocks run from 2012-01 to 2026-08, giving $60\times8=480$ factor--window cells. Because direction is unknown we use $\CWC^{\mathrm{abs}}$ with two-sided $p$ values.
+
+\paragraph{Where every number lives.} All empirical tables in this section and Section~\ref{sec:robust} are computed by \texttt{run\_empirical.py} and \texttt{run\_empirical\_all.py} from the raw price file; the per-cell records behind every count appear in \texttt{factor\_block22.csv} and \texttt{factor\_block\_all\_W12/22/36.csv}, and \texttt{empirical\_summary.json} / \texttt{empirical\_all\_summary.json} hold the aggregates quoted in the text (all files in \texttt{03\_结果/empirical/} of the repository).
 
 \subsection{IC series at the factor level}
 Thirteen of the 60 factors have Newey--West $|t|$ (lag 6) $\ge3$ and 25 (41.7\%) have $|t|\ge2$; median $|\overline{IC}|$ is 0.0185. The strongest are $skew_{12}$ ($\overline{IC}=-0.0284$, $t=-4.41$), $illiq_3$ ($0.0359$, 4.18), $illiq_{12}$ ($0.0302$, 3.67), $vpc_6$ ($-0.0218$, $-3.51$), $rev_{1m}$ ($0.0371$, 3.34) and $mom_{1m}$ ($-0.0371$, $-3.34$): short-term reversal, illiquidity and negative skew earn higher returns, consistent with the literature (Table~\ref{tab:factors}). The median lag-one autocorrelation of the 60 monthly-$IC$ series is $-0.058$ and only 8.3\% are positive: A-share monthly $IC$ is weakly \emph{negatively} autocorrelated, so with non-overlapping monthly windows the binomial null is slightly conservative rather than inflated. Real data thus land on the AR(1) $\rho<0$ or $\rho=0$ side of Table~\ref{tab:size22}.
@@ -379,7 +390,7 @@ On the 480 cells the $t$-test rejects 26 at $p<0.05$, almost the nominal expecta
 \subsection{Robustness: full A-share universe, block length, sub-periods}
 \label{sec:robust}
 
-The pre-registered pool is the 985 largest stocks, which cannot speak for the cross-section. We therefore rebuilt the exercise on every A-share in the current list: of 5{,}225 symbols, 4{,}574 have at least 24 monthly bars and enter the panel (the 648 smallest could not be downloaded because the price endpoint throttled after about 4{,}600 requests, so the pool is the largest 4{,}574 by free-float market capitalisation, 88\% of the list). Factor definitions, the IC target and the estimation window are unchanged.
+The pre-registered pool is the 985 largest stocks, which cannot speak for the cross-section. We therefore rebuilt the exercise on every A-share in the current list: of 5{,}225 symbols, 4{,}574 have at least 24 monthly bars and enter the panel (the 648 smallest could not be downloaded because the price endpoint throttled after about 4{,}600 requests (the primary host \texttt{web.ifzq.gtimg.cn} began returning HTTP 501 from its web-application firewall; the mirror \texttt{ifzq.gtimg.cn} served the remainder before throttling in turn), so the pool is the largest 4{,}574 by free-float market capitalisation, 88\% of the list). Factor definitions, the IC target and the estimation window are unchanged.
 
 Two things move. First, signals are much stronger in the wider pool: the median $|\overline{IC}|$ rises from 0.0185 to 0.0394 and 41 of 60 factors have Newey--West $|t|\ge3$ (against 13 in the top-1000 pool), so the panel does contain structure. Second, the consistency distribution sits above the binomial null at every block length, in location and in spread (Table~\ref{tab:robust}): at $W=22$ the 480 cells average 0.6273 with s.d.\ 0.0895 (null 0.5841 and 0.0655), 5 cells reach 18/22 against 2.08 expected, and the $p<0.05$ counts are 49 (exact binomial), 62 ($W_{\rm eff}$), 61 (block bootstrap) and 124 ($t$). Under the naive binomial calibration, BH at $q=0.10$ would declare 22 of the 480 cells discoveries (49 with BH on $t$), while BH on the dependence-robust $p$ values declares none.
 
@@ -438,9 +449,9 @@ Overlap $s=5$ ($\rho=0.917$)          & 1.000 (1.000) & 1.000 (1.000) & 0.917 (1
 \end{tabular}
 \end{table}
 
-\paragraph{Limitations.} (1) Simulations cover $W\le52$, a single window length $L=60$ and Gaussian AR(1)/GARCH dependence; real dependence may be richer (breaks, regimes), but the direction is unchanged. (2) The empirical pool---currently listed, top 1{,}000 by float capitalisation, 985 usable---carries survivorship and selection bias, and includes price--volume factors only. (3) The empirical part uses $\CWC^{\mathrm{abs}}$ rather than $\CWC^{+}$; the two nulls differ by a factor of two and conclusions are unchanged. (4) We make no claim about how widespread the consistency heuristic is in the literature; it is an internal protocol whose statistical properties we study.
+\paragraph{Limitations.} (1) Simulations cover $W\le52$, a single window length $L=60$ and Gaussian AR(1)/GARCH dependence; real dependence may be richer (breaks, regimes), but the direction is unchanged. (2) The empirical pool---currently listed, top 1{,}000 by float capitalisation, no ST exclusion, 985 usable---carries survivorship and selection bias, and includes price--volume factors only. (3) The empirical part uses $\CWC^{\mathrm{abs}}$ rather than $\CWC^{+}$; the two nulls differ by a factor of two and conclusions are unchanged. (4) We make no claim about how widespread the consistency heuristic is in the literature; it is an internal protocol whose statistical properties we study.
 
-\paragraph{Deviations from the pre-registration.} The pre-registration (\texttt{05\_records/preregistration.md}) was written before the full grid ran. One definitional change was made and logged in \texttt{params.yaml}: the empirical part switched from $\CWC^+$ to $\CWC^{\mathrm{abs}}$ because factor directions cannot be pre-specified. The AR(1) bootstrap, planned as the main correction, turned out to work for moderate but not heavy dependence; we therefore report methods side by side and recommend a diagnostic-then-look-up procedure rather than a single method. Four analyses were added after the pre-registration and are reported as such: Proposition~1, the randomized-$p$ variants of Table~\ref{tab:mix}, the power table (Table~\ref{tab:power}) and the full-share robustness check (Section~\ref{sec:robust}); none alters a pre-registered endpoint. The robustness check was cut short at 4{,}574 of 5{,}225 symbols by endpoint throttling (Section~\ref{sec:robust}), and all additions are logged in \texttt{params.yaml} (\texttt{addendum\_v2}).
+\paragraph{Deviations from the pre-registration.} The pre-registration (\texttt{05\_记录/preregistration.md}) was written before the full grid ran. One definitional change was made and logged in \texttt{params.yaml}: the empirical part switched from $\CWC^+$ to $\CWC^{\mathrm{abs}}$ because factor directions cannot be pre-specified. The AR(1) bootstrap, planned as the main correction, turned out to work for moderate but not heavy dependence; we therefore report methods side by side and recommend a diagnostic-then-look-up procedure rather than a single method. Four analyses were added after the pre-registration and are reported as such: Proposition~1, the randomized-$p$ variants of Table~\ref{tab:mix}, the power table (Table~\ref{tab:power}) and the full-share robustness check (Section~\ref{sec:robust}); none alters a pre-registered endpoint. The robustness check was cut short at 4{,}574 of 5{,}225 symbols by endpoint throttling (Section~\ref{sec:robust}), and all additions are logged in \texttt{params.yaml} (\texttt{addendum\_v2}).
 
 \section{Conclusion}
 \label{sec:conclusion}
@@ -484,7 +495,7 @@ AR(1) 0.4, exact binomial     & 0.0780 & 0.066\\
 
 \section{Full Null-Distribution Table}
 \label{app:full}
-Table~\ref{tab:fullsize} reports the 25 null settings (20{,}000 replications) from \texttt{03\_results/sim/s2\_null\_size.csv}.
+Table~\ref{tab:fullsize} reports the 25 null settings (20{,}000 replications) from \texttt{03\_结果/sim/s2\_null\_size.csv}.
 
 \begin{table}[H]
 \centering
@@ -520,8 +531,73 @@ garch & 22; $s=5$ & 0.00217 & 0.1925 & 88.6 & 1.000 & 1.000\\
 \end{tabular}
 \end{table}
 
+\section{Factor Definitions}\label{app:factors}
+Table~\ref{tab:factordef} lists all 60 factors exactly as computed by \texttt{run\_empirical.py} (\texttt{build\_factors()}); every factor is a transformation of the monthly OHLCV panel of Section~\ref{sec:data} and nothing else.
+
+\begin{longtable}{@{}p{0.30\textwidth}p{0.62\textwidth}@{}}
+\caption{The 60 price--volume factors and their exact definitions.}\label{tab:factordef}\\
+\toprule
+Factor & Definition\\
+\midrule
+\endfirsthead
+\toprule
+Factor & Definition\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\multicolumn{2}{l}{\textit{Momentum / trend}}\\
+\quad \texttt{mom$_{nm}$, $n\in\{1,3,6,12,24\}$} & $P_t/P_{t-n}-1$\\
+\quad \texttt{mom$_{12\_1}$} & $P_{t-1}/P_{t-13}-1$ (skip the most recent month)\\
+\quad \texttt{mom$_{6\_1}$} & $P_{t-1}/P_{t-7}-1$\\
+\quad \texttt{ret\_accel} & mom$_{3m}-$mom$_{6m}$ (acceleration)\\
+\quad \texttt{ma\_dev$_n$, $n\in\{6,12,24\}$} & $P_t/\mathrm{MA}_n(P)-1$, $n$-month moving average\\
+\quad \texttt{price\_pos$_{12}$} & $(P_t-\min_{12}\mathrm{Low})/(\max_{12}\mathrm{High}-\min_{12}\mathrm{Low})$\\
+\addlinespace[2pt]
+\multicolumn{2}{l}{\textit{Reversal and risk}}\\
+\quad \texttt{rev$_{nm}$, $n\in\{1,3\}$} & $-$mom$_{nm}$\\
+\quad \texttt{vol$_{nm}$, $n\in\{3,6,12,24\}$} & standard deviation of monthly returns over $n$ months\\
+\quad \texttt{downside\_vol$_{12}$} & $\big(\overline{\min(r,0)^2}\big)^{1/2}$ over 12 months\\
+\quad \texttt{skew$_{12}$, kurt$_{12}$} & skewness / excess kurtosis of monthly returns, 12-month window\\
+\quad \texttt{max\_ret$_{nm}$, $n\in\{3,12\}$} & maximum monthly return over $n$ months\\
+\quad \texttt{min\_ret$_{12m}$} & minimum monthly return over 12 months\\
+\addlinespace[2pt]
+\multicolumn{2}{l}{\textit{Liquidity and volume}}\\
+\quad \texttt{vratio$_{1\_12}$, vratio$_{3\_12}$} & $V_t/\overline{V}_{12}$; $\overline{V}_3/\overline{V}_{12}$ (mean volume)\\
+\quad \texttt{logvol\_std$_{12}$} & standard deviation of $\log V$ over 12 months\\
+\quad \texttt{illiq$_{n}$, $n\in\{3,12\}$} & Amihud: mean of $|r_t|/(P_t V_t)$ over $n$ months\\
+\quad \texttt{amt\_chg$_{n}$, $n\in\{1,12\}$} & $\log V_t-\log V_{t-n}$\\
+\quad \texttt{obv$_{12}$} & $\sum\mathrm{sign}(r)\,V/\sum V$ over 12 months\\
+\quad \texttt{upvol$_{n}$, $n\in\{6,12\}$} & $\sum V\cdot\mathbf{1}[r>0]/\sum V$ over $n$ months\\
+\quad \texttt{vpc$_{n}$, $n\in\{6,12\}$} & rolling correlation of $r$ and $\log V$ over $n$ months\\
+\quad \texttt{amt\_ratio$_{1\_12}$} & dollar volume $/$ its 12-month mean\\
+\quad \texttt{logvol\_cv$_{12}$} & $\mathrm{std}(V)/\mathrm{mean}(V)$ over 12 months\\
+\addlinespace[2pt]
+\multicolumn{2}{l}{\textit{Range and candlestick}}\\
+\quad \texttt{hl\_range$_{1}$, hl\_range$_{12}$} & $(H_t-L_t)/P_t$; its 12-month mean\\
+\quad \texttt{gap\_open$_{1}$} & $|O_t/P_{t-1}-1|$\\
+\quad \texttt{upper\_shadow$_{12}$} & 12-month mean of $(H-\max(O,C))/P$\\
+\quad \texttt{lower\_shadow$_{12}$} & 12-month mean of $(\min(O,C)-L)/P$\\
+\quad \texttt{close\_pos$_{1}$, close\_pos$_{12}$} & $(P-L)/(H-L)$; its 12-month mean\\
+\quad \texttt{mdd$_{n}$, $n\in\{6,12\}$} & $P_t/\max_n P-1$ (drawdown)\\
+\addlinespace[2pt]
+\multicolumn{2}{l}{\textit{Market linkage}}\\
+\quad \texttt{beta$_{12}$} & 12-month rolling beta against the market return\\
+\quad \texttt{corr\_mkt$_{12}$} & 12-month rolling correlation with the market return\\
+\quad \texttt{idio\_vol$_{12}$} & $\mathrm{vol}_{12m}\sqrt{1-\rho_{\rm mkt}^2}$\\
+\quad \texttt{rel\_str$_{n}$, $n\in\{3,12\}$} & mom$_{nm}$ minus the market cumulative return over $n$ months\\
+\quad \texttt{ret\_ac1$_{12}$} & 12-month rolling lag-1 autocorrelation of $r$\\
+\quad \texttt{winrate$_{n}$, $n\in\{6,12\}$} & share of positive monthly returns over $n$ months\\
+\quad \texttt{high\_dist$_{12}$} & $P_t/\max_{12}\mathrm{High}-1$\\
+\quad \texttt{low\_dist$_{12}$} & $P_t/\min_{12}\mathrm{Low}-1$\\
+\quad \texttt{mom$_{n\_voladj}$, $n\in\{6,12\}$} & mom$_{nm}$/vol$_{nm}$ (volatility-adjusted momentum)\\
+\quad \texttt{vol\_ratio$_{6\_24}$} & vol$_{6m}$/vol$_{24m}$\\
+\addlinespace[2pt]
+\smallskip\noindent\footnotesize $P,O,H,L,V$: month-end close, open, high, low, volume (back-adjusted); $r$: monthly return; $n$: look-back in months; ``market is the equal-weighted mean of panel returns. Definitions follow \texttt{build\_factors()} in \texttt{run\_empirical.py}; family assignment matches \texttt{factor\_list.csv} (12 + 12 + 12 + 11 + 13 $=$ 60 factors).
+\end{longtable}
+
 \section{Reproducibility}
 \label{app:repro}
-Code and data live in \texttt{02\_code/}, \texttt{03\_results/}, \texttt{04\_figures/}; \texttt{run\_all.py} reruns simulation, empirical analysis and figures (CSCV/PBO is run separately by \texttt{02\_code/sim/run\_cscv.py}). Figures read only \texttt{04\_figures/figdata/*.csv}. Environment: Python 3.13, numpy 2.6, scipy 1.18, pandas 3.1, matplotlib 3.11 (see \texttt{requirements.txt}).
+The full pipeline---data download, simulation, empirical analysis, figures and number-level checks---lives in the public repository \url{https://github.com/1egend-A/Maths/tree/main/B1\_consistency\_paper} and is archived as \texttt{06\_复现包/B1\_replication.zip}. Folder map: \texttt{02\_代码/} (``code'') holds the code (\texttt{config/params.yaml} freezes every parameter and logs later amendments; \texttt{run\_all.py} reruns everything end to end, \texttt{--nofetch} skips the network download); \texttt{03\_结果/} (``results'') holds the raw monthly prices and every result table behind the numbers in this paper; \texttt{04\_图表/} (``figures'') holds both label sets of every figure plus the per-figure data (\texttt{figdata/*.csv}); \texttt{05\_记录/} (``records'') holds the pre-registration, a \emph{number passport} (\texttt{passport.json}) that maps every quantity quoted in the text to its source file and locator, the reference-verification log and the reviewer-rehearsal notes. Figures read only \texttt{04\_图表/figdata/*.csv} and never recompute data. Environment: Python 3.13, numpy 2.6, scipy 1.18, pandas 3.1, matplotlib 3.11 (see \texttt{requirements.txt}).
 
 \end{document}

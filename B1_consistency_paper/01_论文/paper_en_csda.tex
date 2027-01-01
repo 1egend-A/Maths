@@ -44,7 +44,12 @@ Third, \textbf{can it be fixed?} If we correct for dependence---via an AR(1) eff
 
 This paper addresses the three questions: (i) we establish the exact binomial null distribution of CWC and a critical-threshold table; (ii) we quantify size distortion under dependence with a full simulation grid and compare three corrections; (iii) we examine 60 A-share price--volume factors over eight 22-month windows. Our conclusion is not that consistency is useless, but that it must be treated as a test \emph{indexed by the number of windows}, with thresholds calibrated by $(W,\text{dependence})$, and that under overlapping windows or strong persistence the criterion either becomes hopelessly conservative (the required threshold is unattainable) or loses all discriminating power.
 
-\paragraph{Contributions.} (1) An exact null distribution and a systematic evaluation of dependence corrections: we show that a binomial-calibrated threshold is not portable across $W$, and quantify size inflation from overlapping windows and AR(1) persistence (up to 174-fold), while identifying where $W_{\rm eff}$ and the AR(1) bootstrap do and do not work. (2) Calibration curves mapping the threshold $c$ to (FDR, TPR), and a head-to-head comparison of eleven criteria on the same DGP. (3) An empirical study with 60 A-share factors $\times$ 8 windows (480 cells) in the pre-registered top-1000 pool: no cell passes the 80\% rule, against 2.08 expected under the two-sided binomial null, and no criterion survives BH adjustment; a full-share replication (4{,}574 stocks; Section~\ref{sec:robust}) shows stronger signals and 22 naive BH discoveries, none of which survives the dependence-robust $p$ values---at the 22-month granularity the rule is powerless in either direction.
+\paragraph{Contributions.} Our contributions are threefold.
+\begin{enumerate}
+\item An exact null distribution and a systematic evaluation of dependence corrections: we show that a binomial-calibrated threshold is not portable across $W$, and quantify size inflation from overlapping windows and AR(1) persistence (up to 174-fold), while identifying where $W_{\rm eff}$ and the AR(1) bootstrap do and do not work.
+\item Calibration curves mapping the threshold $c$ to (FDR, TPR), and a head-to-head comparison of eleven criteria on the same DGP.
+\item An empirical study with 60 A-share factors $\times$ 8 windows (480 cells) in the pre-registered top-1000 pool: no cell passes the 80\% rule, against 2.08 expected under the two-sided binomial null, and no criterion survives BH adjustment; a full-share replication (4{,}574 stocks; Section~\ref{sec:robust}) shows stronger signals and 22 naive BH discoveries, none of which survives the dependence-robust $p$ values---at the 22-month granularity the rule is powerless in either direction.
+\end{enumerate}
 
 \begin{figure}[H]
 \centering
@@ -100,7 +105,14 @@ $W$ & \multicolumn{2}{c}{$\alpha=0.05$} & \multicolumn{2}{c}{$\alpha=0.01$} & \m
 \end{table}
 
 \subsection{Sources and magnitude of dependence}
-Window statistics are rarely independent: (i) \textbf{window overlap}---an $L$-day window rolled with step $s<L$ shares $L-s$ days, so $\rho=(L-s)/L$; (ii) \textbf{window-level persistence}---autocorrelation of monthly $IC$; (iii) \textbf{fat tails and volatility clustering}---they leave the mean independent but change the distribution of window statistics. $W$ highly correlated windows do not carry $W$ pieces of information; the effective number is approximately
+Window statistics are rarely independent:
+\begin{itemize}
+\item \textbf{window overlap}---an $L$-day window rolled with step $s<L$ shares $L-s$ days, so $\rho=(L-s)/L$;
+\item \textbf{window-level persistence}---autocorrelation of monthly $IC$;
+\item \textbf{fat tails and volatility clustering}---they leave the mean independent but change the distribution of window statistics.
+\end{itemize}
+
+$W$ highly correlated windows do not carry $W$ pieces of information; the effective number is approximately
 \begin{equation}
 W_{\rm eff}=W\frac{1-\rho}{1+\rho}.
 \label{eq:weff}
@@ -298,17 +310,22 @@ A-share empirical (60 factors $\times$ 176 months) & -- & 0.000 & -- & 0.923\\
 \end{tabular}
 \end{table}
 
-Three points. (i) Under the independent null PBO$=0.497$ (MCSE 0.009) with $\bar\omega=0.503$, matching the theoretical 0.5: with pure noise the IS-best is random; at $\delta=0.25$ PBO drops to 0.025 and $\bar\omega$ rises to 0.894. (ii) Dependence pushes PBO down: under the AR(1) $\rho=0.4$ null PBO$=0.482$ ($\bar\omega=0.511$), whereas under overlap $s=5$ the null PBO falls to 0.405 ($\bar\omega=0.569$)---adjacent blocks correlate, making IS and OOS look consistent and noise look replicable; at $s=20$ the null PBO is 0.466. CSCV also assumes exchangeable sub-samples, so heavy overlap makes it optimistic, but the distortion ($\approx0.50\to0.40$) is far smaller than the size inflation of the consistency rule ($0.0022\to0.19$). (iii) Side by side on the same A-share data: PBO$=0$ ($\bar\omega=0.923$, the IS-best factor stays in the OOS top 8\% in every split), while the 80\% consistency rule passes 0/480 cells. The two are not contradictory: PBO evaluates only the selected winner, whereas the consistency rule demands every signal to clear a threshold; PBO is a diagnostic of the selection procedure, calibrated consistency or $t$-tests are per-signal gates.
+Three points.
+\begin{enumerate}
+\item Under the independent null PBO$=0.497$ (MCSE 0.009) with $\bar\omega=0.503$, matching the theoretical 0.5: with pure noise the IS-best is random; at $\delta=0.25$ PBO drops to 0.025 and $\bar\omega$ rises to 0.894.
+\item Dependence pushes PBO down: under the AR(1) $\rho=0.4$ null PBO$=0.482$ ($\bar\omega=0.511$), whereas under overlap $s=5$ the null PBO falls to 0.405 ($\bar\omega=0.569$)---adjacent blocks correlate, making IS and OOS look consistent and noise look replicable; at $s=20$ the null PBO is 0.466. CSCV also assumes exchangeable sub-samples, so heavy overlap makes it optimistic, but the distortion ($\approx0.50\to0.40$) is far smaller than the size inflation of the consistency rule ($0.0022\to0.19$).
+\item Side by side on the same A-share data: PBO$=0$ ($\bar\omega=0.923$, the IS-best factor stays in the OOS top 8\% in every split), while the 80\% consistency rule passes 0/480 cells. The two are not contradictory: PBO evaluates only the selected winner, whereas the consistency rule demands every signal to clear a threshold; PBO is a diagnostic of the selection procedure, calibrated consistency or $t$-tests are per-signal gates.
+\end{enumerate}
 
 
 \subsection{Power: how many windows does a signal need?}
 \label{sec:power}
 
-The calibrated rule is a sign test, so its power is available in closed form. If a signal has window-level effect $\delta=\mathbb{E}[\theta_w]/\mathrm{sd}(\theta_w)$ with a known direction and Gaussian $\theta_w$, then $p=\Phi(\delta)$ and the power of the exact level-$\alpha$ rule is $P(\mathrm{Bin}(W,p)\ge k^\ast(W,\alpha))$. Table~\ref{tab:power} reports it. Three numbers summarise the difficulty. With the eight 22-month blocks of our empirical design ($W=8$) the power is 0.105 at $\delta=0.25$ and 0.177 at $\delta=0.40$: even a large effect is missed four times in five, and the smallest effect detectable with 80\% power is $\delta=1.26$. At $W=22$ the power is 0.155 for $\delta=0.25$; reaching 50\% power takes $W=71$ windows (5.9 years of monthly data), reaching 80\% takes $W=160$ (13.3 years), by which time the calibrated threshold has drifted down to $c^\ast=0.57$. One-sided and two-sided rules have nearly the same power (one-sided values in Table~\ref{tab:power}; the two-sided power differs by at most 0.02 at $W=8$ and by at most 0.002 for $W\ge22$), and at a given $\alpha$ the power-maximising threshold is the calibrated $k^\ast$ itself, so there is nothing to tune. The practical reading: a consistency threshold is not a small-sample instrument; with 22 monthly windows or fewer it certifies at best one large effect in three, which is one reason the A-share application finds nothing (Section~\ref{sec:empirical}).
+The calibrated rule is a sign test, so its power is available in closed form. If a signal has window-level effect $\delta=\mathbb{E}[\theta_w]/\mathrm{sd}(\theta_w)$ with a known direction and Gaussian $\theta_w$, then $p=\Phi(\delta)$ and the power of the exact level-$\alpha$ rule is $P(\mathrm{Bin}(W,p)\ge k^*(W,\alpha))$. Table~\ref{tab:power} reports it. Three numbers summarise the difficulty. With the eight 22-month blocks of our empirical design ($W=8$) the power is 0.105 at $\delta=0.25$ and 0.177 at $\delta=0.40$: even a large effect is missed four times in five, and the smallest effect detectable with 80\% power is $\delta=1.26$. At $W=22$ the power is 0.155 for $\delta=0.25$; reaching 50\% power takes $W=71$ windows (5.9 years of monthly data), reaching 80\% takes $W=160$ (13.3 years), by which time the calibrated threshold has drifted down to $c^*=0.57$. One-sided and two-sided rules have nearly the same power (one-sided values in Table~\ref{tab:power}; the two-sided power differs by at most 0.02 at $W=8$ and by at most 0.002 for $W\ge22$), and at a given $\alpha$ the power-maximising threshold is the calibrated $k^*$ itself, so there is nothing to tune. The practical reading: a consistency threshold is not a small-sample instrument; with 22 monthly windows or fewer it certifies at best one large effect in three, which is one reason the A-share application finds nothing (Section~\ref{sec:empirical}).
 
 \begin{table}[H]
 \centering
-\caption{Power of the calibrated consistency rule (one-sided $\alpha=0.05$) at window-level effect $\delta$, $P(\mathrm{Bin}(W,\Phi(\delta))\ge k^\ast)$. Last column: windows needed for 80\% power (years at monthly frequency). Exact binomial enumeration, no simulation.}
+\caption{Power of the calibrated consistency rule (one-sided $\alpha=0.05$) at window-level effect $\delta$, $P(\mathrm{Bin}(W,\Phi(\delta))\ge k^*)$. Last column: windows needed for 80\% power (years at monthly frequency). Exact binomial enumeration, no simulation.}
 \label{tab:power}
 \small
 \begin{tabular}{lcccccc}
@@ -423,7 +440,14 @@ BH rejected, $t$             & 0  & 49  & 41  & 97\\
 \end{tabular}
 \end{table}
 
-Three readings are honest. (i) The zero-discovery result of Section~\ref{sec:empirical} belongs to the top-1000 pool, not to the cross-section: the wider pool carries stronger price--volume signals and does cross the 80\% line five times. (ii) The 22 naive BH discoveries are what Section~\ref{sec:results} predicts when a binomial threshold meets dependent windows; the dependence-robust tests do not confirm them. (iii) The zero counts of the robust procedures are not evidence of absence either: at $W=22$ their power for $\delta=0.25$ is 0.10--0.16 (Table~\ref{tab:power}), and BH on bootstrap $p$ values is itself governed by the $1/(B+1)=0.005$ floor---at $W=12$ the 42 cells at the floor are all rejected because the required rank is exactly 42, at $W=22$ only 15 sit at the floor and none is rejected. Splitting the eight $W=22$ blocks into the first four (2012-01 to 2019-04) and the last four (2019-05 to 2026-08) leaves the picture unchanged (mean 0.629 and 0.626; 1 and 4 cells at 18/22; 25 and 24 cells with binomial $p<0.05$), so the result is not driven by one regime. With eight blocks the consistency machinery cannot separate signal from noise in either direction; what the wider pool adds is proof that the calibration problem is not an artefact of a quiet sample.
+Three readings are honest.
+\begin{enumerate}
+\item The zero-discovery result of Section~\ref{sec:empirical} belongs to the top-1000 pool, not to the cross-section: the wider pool carries stronger price--volume signals and does cross the 80\% line five times.
+\item The 22 naive BH discoveries are what Section~\ref{sec:results} predicts when a binomial threshold meets dependent windows; the dependence-robust tests do not confirm them.
+\item The zero counts of the robust procedures are not evidence of absence either: at $W=22$ their power for $\delta=0.25$ is 0.10--0.16 (Table~\ref{tab:power}), and BH on bootstrap $p$ values is itself governed by the $1/(B+1)=0.005$ floor---at $W=12$ the 42 cells at the floor are all rejected because the required rank is exactly 42, at $W=22$ only 15 sit at the floor and none is rejected.
+\end{enumerate}
+
+Splitting the eight $W=22$ blocks into the first four (2012-01 to 2019-04) and the last four (2019-05 to 2026-08) leaves the picture unchanged (mean 0.629 and 0.626; 1 and 4 cells at 18/22; 25 and 24 cells with binomial $p<0.05$), so the result is not driven by one regime. With eight blocks the consistency machinery cannot separate signal from noise in either direction; what the wider pool adds is proof that the calibration problem is not an artefact of a quiet sample.
 
 \subsection{Discussion}
 The empirical exercise is not a verdict on factor research; it provides a calibrated yardstick. On non-overlapping monthly windows with negative $IC$ autocorrelation, the 80\% rule does not inflate false positives, but its power is so low that it finds nothing. The real danger is treating consistency computed on rolling (overlapping) windows as independent evidence: a nominal 0.0022 rule then has actual size up to 0.2--0.4. Under the ``22 monthly windows'' convention the risk is power, not false discovery: report $W$ and the exact binomial $p$ alongside any consistency figure, and drop the ``80\%'' slogan that is divorced from $W$.
@@ -433,7 +457,13 @@ The empirical exercise is not a verdict on factor research; it provides a calibr
 
 A complementary tool is CSCV/PBO: it diagnoses overfitting of the \emph{selection procedure} (whether the IS-best stays near the top OOS) rather than gating individual signals. In our empirical data PBO$=0$ while the consistency rule passes 0/480, precisely because the two answer different questions; under dependence PBO also becomes optimistic (null 0.497$\to$0.405), though far less than the size explosion of the consistency rule.
 
-\paragraph{Rules for practitioners.} From Tables~\ref{tab:critical}, \ref{tab:size22} and \ref{tab:corr}: (i) always report $W$ together with the exact binomial $p$ (one-sided if the direction is pre-specified, two-sided otherwise); (ii) look up the threshold by $W$ rather than using a fixed 80\%; (iii) if windows overlap or window statistics have $\rho>0.2$, estimate $W_{\rm eff}$ from \eqref{eq:weff} or use the AR(1) parametric bootstrap, and avoid overlapping windows in the first place; (iv) for $\rho>0.9$ do not use the consistency criterion---$W_{\rm eff}\approx1$ and no meaningful threshold exists.
+\paragraph{Rules for practitioners.} From Tables~\ref{tab:critical}, \ref{tab:size22} and \ref{tab:corr}:
+\begin{enumerate}
+\item always report $W$ together with the exact binomial $p$ (one-sided if the direction is pre-specified, two-sided otherwise);
+\item look up the threshold by $W$ rather than using a fixed 80\%;
+\item if windows overlap or window statistics have $\rho>0.2$, estimate $W_{\rm eff}$ from \eqref{eq:weff} or use the AR(1) parametric bootstrap, and avoid overlapping windows in the first place;
+\item for $\rho>0.9$ do not use the consistency criterion---$W_{\rm eff}\approx1$ and no meaningful threshold exists.
+\end{enumerate}
 
 \begin{table}[H]
 \centering
@@ -453,7 +483,13 @@ Overlap $s=5$ ($\rho=0.917$)          & 1.000 (1.000) & 1.000 (1.000) & 0.917 (1
 \end{tabular}
 \end{table}
 
-\paragraph{Limitations.} (1) Simulations cover $W\le52$, a single window length $L=60$ and Gaussian AR(1)/GARCH dependence; real dependence may be richer (breaks, regimes), but the direction is unchanged. (2) The empirical pool---currently listed, top 1{,}000 by float capitalisation, no ST exclusion, 985 usable---carries survivorship and selection bias, and includes price--volume factors only. (3) The empirical part uses $\CWC^{\mathrm{abs}}$ rather than $\CWC^{+}$; the two nulls differ by a factor of two and conclusions are unchanged. (4) We make no claim about how widespread the consistency heuristic is in the literature; it is an internal protocol whose statistical properties we study.
+\paragraph{Limitations.}
+\begin{enumerate}
+\item Simulations cover $W\le52$, a single window length $L=60$ and Gaussian AR(1)/GARCH dependence; real dependence may be richer (breaks, regimes), but the direction is unchanged.
+\item The empirical pool---currently listed, top 1{,}000 by float capitalisation, no ST exclusion, 985 usable---carries survivorship and selection bias, and includes price--volume factors only.
+\item The empirical part uses $\CWC^{\mathrm{abs}}$ rather than $\CWC^{+}$; the two nulls differ by a factor of two and conclusions are unchanged.
+\item We make no claim about how widespread the consistency heuristic is in the literature; it is an internal protocol whose statistical properties we study.
+\end{enumerate}
 
 \paragraph{Deviations from the pre-registration.} The pre-registration (\texttt{05\_记录/preregistration.md}) was written before the full grid ran. One definitional change was made and logged in \texttt{params.yaml}: the empirical part switched from $\CWC^+$ to $\CWC^{\mathrm{abs}}$ because factor directions cannot be pre-specified. The AR(1) bootstrap, planned as the main correction, turned out to work for moderate but not heavy dependence; we therefore report methods side by side and recommend a diagnostic-then-look-up procedure rather than a single method. Four analyses were added after the pre-registration and are reported as such: Proposition~1, the randomized-$p$ variants of Table~\ref{tab:mix}, the power table (Table~\ref{tab:power}) and the full-share robustness check (Section~\ref{sec:robust}); none alters a pre-registered endpoint. The robustness check was cut short at 4{,}574 of 5{,}225 symbols by endpoint throttling (Section~\ref{sec:robust}), and all additions are logged in \texttt{params.yaml} (\texttt{addendum\_v2}).
 

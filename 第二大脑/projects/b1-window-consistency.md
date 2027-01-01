@@ -95,3 +95,9 @@
 - 附带修复：Data availability 补接口与访问日期；稳健性段补 WAF 501/镜像域名；局限段补"未剔除 ST"；\emergencystretch 修溢出（csda overfull 21→11）。
 - 坑：插入因子表时用 'app:factors' in s 做幂等检查，但数据段已引用该 label 导致判断为"已插入"——幂等检查必须查 label{...} 本身。
 - 三稿：中 23 / 英 21 / CSDA 33 页，0 undefined；verify_numbers 63/63 PASS。
+
+### 2027-01-01 · 排版优化（调用了 skills/math-typesetting + skills/text-layout）
+- 作者要求去第二大脑找排版相关 skill 并调用。命中两个自制 skill：**math-typesetting v1.0.1**（公式与符号排版）与 **text-layout v1.0.0**（编号条目逐行）。
+- math-typesetting 验收清单逐项过：无字符串冒充数学、函数名正体（\mathrm{Bin}/\Phi）、无 arg\max 残留、无裸乘号；唯一不合格项是符号混用——c^\ast（1 处）与 c^*（14 处）、k^\ast（3 处）与 k^*（4 处）并存，统一为 ^*（三稿各 4 处）。
+- text-layout R1 落地：六处"分号串成的编号大段"改为 enumerate/itemize——贡献(3)、局限(4)、给实践者的规则(4，原文用①②③④挤在一段，正是该 skill 踩坑记录里的同款问题)、三条读法(3)、CSCV 结果有三点(3)、依赖来源(itemize)；另拆中文讨论段 (1)(2)(3)。摘要单段与引言三个研究问题属 R5 行内轻枚举/期刊格式例外，保留。
+- 结果：三稿 0 undefined（中 23 / 英 21 / CSDA 33 页），verify 63/63，leftover crammed=0；patch_papers_v7.py 可重跑（幂等）。

@@ -1941,5 +1941,685 @@
   "source": "empirical_all_summary.json",
   "locator": "W22_second_half",
   "cited_in": "§6.5"
+ },
+ {
+  "id": "hook_p2_W12",
+  "label": "80%规则双侧精确p，W=12",
+  "value": 0.0386,
+  "source": "03_结果/sim/s1_exact_binom.csv",
+  "locator": "W=12;c=0.80（双侧=2×单侧）",
+  "cited_in": "§1 引言"
+ },
+ {
+  "id": "hook_any20_W12",
+  "label": "20个纯噪声信号至少一个通过80%规则的概率，W=12",
+  "value": 0.545,
+  "source": "由s1_exact_binom.csv推算：1-(1-p2)^20",
+  "locator": "W=12",
+  "cited_in": "§1 引言"
+ },
+ {
+  "id": "hook_p1_W12",
+  "label": "80%规则单侧精确p，W=12",
+  "value": 0.0193,
+  "source": "03_结果/sim/s1_exact_binom.csv",
+  "locator": "W=12;c=0.80",
+  "cited_in": "§1 引言"
+ },
+ {
+  "id": "hook_p2_W22",
+  "label": "80%规则双侧精确p，W=22",
+  "value": 0.00434,
+  "source": "03_结果/sim/s1_exact_binom.csv",
+  "locator": "W=22;c=0.80（双侧=2×单侧）",
+  "cited_in": "§1 引言"
+ },
+ {
+  "id": "hook_any20_W22",
+  "label": "20个纯噪声信号至少一个通过80%规则的概率，W=22",
+  "value": 0.083,
+  "source": "由s1_exact_binom.csv推算：1-(1-p2)^20",
+  "locator": "W=22",
+  "cited_in": "§1 引言"
+ },
+ {
+  "id": "hook_p1_W22",
+  "label": "80%规则单侧精确p，W=22",
+  "value": 0.0022,
+  "source": "03_结果/sim/s1_exact_binom.csv",
+  "locator": "W=22;c=0.80",
+  "cited_in": "§1 引言"
+ },
+ {
+  "id": "prop2_kappa_s20",
+  "label": "命题2重叠偏差因子kappa(L=60,s=20)",
+  "value": 0.472,
+  "source": "02_代码/empirical/run_gate_utility.py 同口径公式；verify_numbers.py复算",
+  "locator": "L=60;s=20",
+  "cited_in": "§3.4 命题2"
+ },
+ {
+  "id": "prop2_vifinf_s20",
+  "label": "命题2 VIF_inf(L=60,s=20)",
+  "value": 2.362,
+  "source": "verify_numbers.py 复算：1+(4/pi)*sum arcsin(rho_k)",
+  "locator": "L=60;s=20",
+  "cited_in": "§3.4 命题2；附录A"
+ },
+ {
+  "id": "prop2_kappa_s10",
+  "label": "命题2重叠偏差因子kappa(L=60,s=10)",
+  "value": 0.409,
+  "source": "02_代码/empirical/run_gate_utility.py 同口径公式；verify_numbers.py复算",
+  "locator": "L=60;s=10",
+  "cited_in": "§3.4 命题2"
+ },
+ {
+  "id": "prop2_vifinf_s10",
+  "label": "命题2 VIF_inf(L=60,s=10)",
+  "value": 4.496,
+  "source": "verify_numbers.py 复算：1+(4/pi)*sum arcsin(rho_k)",
+  "locator": "L=60;s=10",
+  "cited_in": "§3.4 命题2；附录A"
+ },
+ {
+  "id": "prop2_kappa_s5",
+  "label": "命题2重叠偏差因子kappa(L=60,s=5)",
+  "value": 0.383,
+  "source": "02_代码/empirical/run_gate_utility.py 同口径公式；verify_numbers.py复算",
+  "locator": "L=60;s=5",
+  "cited_in": "§3.4 命题2"
+ },
+ {
+  "id": "prop2_vifinf_s5",
+  "label": "命题2 VIF_inf(L=60,s=5)",
+  "value": 8.82,
+  "source": "verify_numbers.py 复算：1+(4/pi)*sum arcsin(rho_k)",
+  "locator": "L=60;s=5",
+  "cited_in": "§3.4 命题2；附录A"
+ },
+ {
+  "id": "prop2_kappa_s1",
+  "label": "命题2重叠偏差因子kappa(L=60,s=1)",
+  "value": 0.367,
+  "source": "02_代码/empirical/run_gate_utility.py 同口径公式；verify_numbers.py复算",
+  "locator": "L=60;s=1",
+  "cited_in": "§3.4 命题2"
+ },
+ {
+  "id": "prop2_vifinf_s1",
+  "label": "命题2 VIF_inf(L=60,s=1)",
+  "value": 43.652,
+  "source": "verify_numbers.py 复算：1+(4/pi)*sum arcsin(rho_k)",
+  "locator": "L=60;s=1",
+  "cited_in": "§3.4 命题2；附录A"
+ },
+ {
+  "id": "prop2_ratio_W22_s5",
+  "label": "W=22,s=5时 W_eff^AR1/W*_eff",
+  "value": 0.32,
+  "source": "03_结果/sim/s5_theory_curve_overlap.csv / verify_numbers.py",
+  "locator": "W=22;s=5",
+  "cited_in": "§3.4 命题2"
+ },
+ {
+  "id": "gate_pass_p_binom",
+  "label": "全A W=22 单元通过数（p_binom, p<0.05）",
+  "value": 49,
+  "source": "03_结果/empirical/factor_block_all_W22.csv",
+  "locator": "各p列<0.05计数",
+  "cited_in": "§6.6 表10"
+ },
+ {
+  "id": "gate_pass_p_weff",
+  "label": "全A W=22 单元通过数（p_weff, p<0.05）",
+  "value": 62,
+  "source": "03_结果/empirical/factor_block_all_W22.csv",
+  "locator": "各p列<0.05计数",
+  "cited_in": "§6.6 表10"
+ },
+ {
+  "id": "gate_pass_p_block",
+  "label": "全A W=22 单元通过数（p_block, p<0.05）",
+  "value": 61,
+  "source": "03_结果/empirical/factor_block_all_W22.csv",
+  "locator": "各p列<0.05计数",
+  "cited_in": "§6.6 表10"
+ },
+ {
+  "id": "gate_pass_p_t",
+  "label": "全A W=22 单元通过数（p_t, p<0.05）",
+  "value": 124,
+  "source": "03_结果/empirical/factor_block_all_W22.csv",
+  "locator": "各p列<0.05计数",
+  "cited_in": "§6.6 表10"
+ },
+ {
+  "id": "gate_union",
+  "label": "至少通过一个判据的单元数",
+  "value": 140,
+  "source": "03_结果/empirical/gate_utility.json",
+  "locator": "full_A_W22_cells.union_any",
+  "cited_in": "§6.6 表10"
+ },
+ {
+  "id": "gate_all4",
+  "label": "四个判据全过的单元数",
+  "value": 38,
+  "source": "03_结果/empirical/gate_utility.json",
+  "locator": "full_A_W22_cells.all_four",
+  "cited_in": "§6.6 表10"
+ },
+ {
+  "id": "gate_jaccard_p_binom_p_weff",
+  "label": "通过集Jaccard（p_binom vs p_weff）",
+  "value": 0.734,
+  "source": "03_结果/empirical/gate_overlap_cells.csv",
+  "locator": "p_binom;p_weff",
+  "cited_in": "§6.6 表10"
+ },
+ {
+  "id": "gate_jaccard_p_binom_p_block",
+  "label": "通过集Jaccard（p_binom vs p_block）",
+  "value": 0.642,
+  "source": "03_结果/empirical/gate_overlap_cells.csv",
+  "locator": "p_binom;p_block",
+  "cited_in": "§6.6 表10"
+ },
+ {
+  "id": "gate_jaccard_p_binom_p_t",
+  "label": "通过集Jaccard（p_binom vs p_t）",
+  "value": 0.331,
+  "source": "03_结果/empirical/gate_overlap_cells.csv",
+  "locator": "p_binom;p_t",
+  "cited_in": "§6.6 表10"
+ },
+ {
+  "id": "gate_jaccard_p_weff_p_block",
+  "label": "通过集Jaccard（p_weff vs p_block）",
+  "value": 0.618,
+  "source": "03_结果/empirical/gate_overlap_cells.csv",
+  "locator": "p_weff;p_block",
+  "cited_in": "§6.6 表10"
+ },
+ {
+  "id": "gate_jaccard_p_weff_p_t",
+  "label": "通过集Jaccard（p_weff vs p_t）",
+  "value": 0.398,
+  "source": "03_结果/empirical/gate_overlap_cells.csv",
+  "locator": "p_weff;p_t",
+  "cited_in": "§6.6 表10"
+ },
+ {
+  "id": "gate_jaccard_p_block_p_t",
+  "label": "通过集Jaccard（p_block vs p_t）",
+  "value": 0.36,
+  "source": "03_结果/empirical/gate_overlap_cells.csv",
+  "locator": "p_block;p_t",
+  "cited_in": "§6.6 表10"
+ },
+ {
+  "id": "gate_full_A_exact_binom_k",
+  "label": "门槛分半通过数（full_A,exact_binom）",
+  "value": 20,
+  "source": "03_结果/empirical/gate_split_summary.csv",
+  "locator": "full_A;exact_binom",
+  "cited_in": "§6.6 表11"
+ },
+ {
+  "id": "gate_full_A_exact_binom_oos_pass",
+  "label": "门槛分半 oos_pass（full_A,exact_binom）",
+  "value": 0.0511,
+  "source": "03_结果/empirical/gate_split_summary.csv",
+  "locator": "full_A;exact_binom",
+  "cited_in": "§6.6 表11"
+ },
+ {
+  "id": "gate_full_A_exact_binom_oos_fail",
+  "label": "门槛分半 oos_fail（full_A,exact_binom）",
+  "value": 0.0349,
+  "source": "03_结果/empirical/gate_split_summary.csv",
+  "locator": "full_A;exact_binom",
+  "cited_in": "§6.6 表11"
+ },
+ {
+  "id": "gate_full_A_exact_binom_diff",
+  "label": "门槛分半 diff（full_A,exact_binom）",
+  "value": 0.0162,
+  "source": "03_结果/empirical/gate_split_summary.csv",
+  "locator": "full_A;exact_binom",
+  "cited_in": "§6.6 表11"
+ },
+ {
+  "id": "gate_full_A_exact_binom_perm_p",
+  "label": "门槛分半 perm_p（full_A,exact_binom）",
+  "value": 0.0057,
+  "source": "03_结果/empirical/gate_split_summary.csv",
+  "locator": "full_A;exact_binom",
+  "cited_in": "§6.6 表11"
+ },
+ {
+  "id": "gate_full_A_exact_binom_gamma_incremental",
+  "label": "门槛分半 gamma_incremental（full_A,exact_binom）",
+  "value": -0.0078,
+  "source": "03_结果/empirical/gate_split_summary.csv",
+  "locator": "full_A;exact_binom",
+  "cited_in": "§6.6 表11"
+ },
+ {
+  "id": "gate_full_A_exact_binom_gamma_t",
+  "label": "门槛分半 gamma_t（full_A,exact_binom）",
+  "value": -2.24,
+  "source": "03_结果/empirical/gate_split_summary.csv",
+  "locator": "full_A;exact_binom",
+  "cited_in": "§6.6 表11"
+ },
+ {
+  "id": "gate_full_A_weff_k",
+  "label": "门槛分半通过数（full_A,weff）",
+  "value": 28,
+  "source": "03_结果/empirical/gate_split_summary.csv",
+  "locator": "full_A;weff",
+  "cited_in": "§6.6 表11"
+ },
+ {
+  "id": "gate_full_A_weff_oos_pass",
+  "label": "门槛分半 oos_pass（full_A,weff）",
+  "value": 0.0495,
+  "source": "03_结果/empirical/gate_split_summary.csv",
+  "locator": "full_A;weff",
+  "cited_in": "§6.6 表11"
+ },
+ {
+  "id": "gate_full_A_weff_oos_fail",
+  "label": "门槛分半 oos_fail（full_A,weff）",
+  "value": 0.0323,
+  "source": "03_结果/empirical/gate_split_summary.csv",
+  "locator": "full_A;weff",
+  "cited_in": "§6.6 表11"
+ },
+ {
+  "id": "gate_full_A_weff_diff",
+  "label": "门槛分半 diff（full_A,weff）",
+  "value": 0.0172,
+  "source": "03_结果/empirical/gate_split_summary.csv",
+  "locator": "full_A;weff",
+  "cited_in": "§6.6 表11"
+ },
+ {
+  "id": "gate_full_A_weff_perm_p",
+  "label": "门槛分半 perm_p（full_A,weff）",
+  "value": 0.00285,
+  "source": "03_结果/empirical/gate_split_summary.csv",
+  "locator": "full_A;weff",
+  "cited_in": "§6.6 表11"
+ },
+ {
+  "id": "gate_full_A_weff_gamma_incremental",
+  "label": "门槛分半 gamma_incremental（full_A,weff）",
+  "value": -0.0011,
+  "source": "03_结果/empirical/gate_split_summary.csv",
+  "locator": "full_A;weff",
+  "cited_in": "§6.6 表11"
+ },
+ {
+  "id": "gate_full_A_weff_gamma_t",
+  "label": "门槛分半 gamma_t（full_A,weff）",
+  "value": -0.35,
+  "source": "03_结果/empirical/gate_split_summary.csv",
+  "locator": "full_A;weff",
+  "cited_in": "§6.6 表11"
+ },
+ {
+  "id": "gate_full_A_block_k",
+  "label": "门槛分半通过数（full_A,block）",
+  "value": 21,
+  "source": "03_结果/empirical/gate_split_summary.csv",
+  "locator": "full_A;block",
+  "cited_in": "§6.6 表11"
+ },
+ {
+  "id": "gate_full_A_block_oos_pass",
+  "label": "门槛分半 oos_pass（full_A,block）",
+  "value": 0.0511,
+  "source": "03_结果/empirical/gate_split_summary.csv",
+  "locator": "full_A;block",
+  "cited_in": "§6.6 表11"
+ },
+ {
+  "id": "gate_full_A_block_oos_fail",
+  "label": "门槛分半 oos_fail（full_A,block）",
+  "value": 0.0345,
+  "source": "03_结果/empirical/gate_split_summary.csv",
+  "locator": "full_A;block",
+  "cited_in": "§6.6 表11"
+ },
+ {
+  "id": "gate_full_A_block_diff",
+  "label": "门槛分半 diff（full_A,block）",
+  "value": 0.0166,
+  "source": "03_结果/empirical/gate_split_summary.csv",
+  "locator": "full_A;block",
+  "cited_in": "§6.6 表11"
+ },
+ {
+  "id": "gate_full_A_block_perm_p",
+  "label": "门槛分半 perm_p（full_A,block）",
+  "value": 0.0063,
+  "source": "03_结果/empirical/gate_split_summary.csv",
+  "locator": "full_A;block",
+  "cited_in": "§6.6 表11"
+ },
+ {
+  "id": "gate_full_A_block_gamma_incremental",
+  "label": "门槛分半 gamma_incremental（full_A,block）",
+  "value": -0.0022,
+  "source": "03_结果/empirical/gate_split_summary.csv",
+  "locator": "full_A;block",
+  "cited_in": "§6.6 表11"
+ },
+ {
+  "id": "gate_full_A_block_gamma_t",
+  "label": "门槛分半 gamma_t（full_A,block）",
+  "value": -0.6,
+  "source": "03_结果/empirical/gate_split_summary.csv",
+  "locator": "full_A;block",
+  "cited_in": "§6.6 表11"
+ },
+ {
+  "id": "gate_full_A_t_test_k",
+  "label": "门槛分半通过数（full_A,t_test）",
+  "value": 39,
+  "source": "03_结果/empirical/gate_split_summary.csv",
+  "locator": "full_A;t_test",
+  "cited_in": "§6.6 表11"
+ },
+ {
+  "id": "gate_full_A_t_test_oos_pass",
+  "label": "门槛分半 oos_pass（full_A,t_test）",
+  "value": 0.0491,
+  "source": "03_结果/empirical/gate_split_summary.csv",
+  "locator": "full_A;t_test",
+  "cited_in": "§6.6 表11"
+ },
+ {
+  "id": "gate_full_A_t_test_oos_fail",
+  "label": "门槛分半 oos_fail（full_A,t_test）",
+  "value": 0.024,
+  "source": "03_结果/empirical/gate_split_summary.csv",
+  "locator": "full_A;t_test",
+  "cited_in": "§6.6 表11"
+ },
+ {
+  "id": "gate_full_A_t_test_diff",
+  "label": "门槛分半 diff（full_A,t_test）",
+  "value": 0.0251,
+  "source": "03_结果/empirical/gate_split_summary.csv",
+  "locator": "full_A;t_test",
+  "cited_in": "§6.6 表11"
+ },
+ {
+  "id": "gate_full_A_t_test_perm_p",
+  "label": "门槛分半 perm_p（full_A,t_test）",
+  "value": 5e-05,
+  "source": "03_结果/empirical/gate_split_summary.csv",
+  "locator": "full_A;t_test",
+  "cited_in": "§6.6 表11"
+ },
+ {
+  "id": "gate_full_A_t_test_gamma_incremental",
+  "label": "门槛分半 gamma_incremental（full_A,t_test）",
+  "value": -0.0026,
+  "source": "03_结果/empirical/gate_split_summary.csv",
+  "locator": "full_A;t_test",
+  "cited_in": "§6.6 表11"
+ },
+ {
+  "id": "gate_full_A_t_test_gamma_t",
+  "label": "门槛分半 gamma_t（full_A,t_test）",
+  "value": -0.69,
+  "source": "03_结果/empirical/gate_split_summary.csv",
+  "locator": "full_A;t_test",
+  "cited_in": "§6.6 表11"
+ },
+ {
+  "id": "gate_top1000_exact_binom_k",
+  "label": "门槛分半通过数（top1000,exact_binom）",
+  "value": 3,
+  "source": "03_结果/empirical/gate_split_summary.csv",
+  "locator": "top1000;exact_binom",
+  "cited_in": "§6.6 表11"
+ },
+ {
+  "id": "gate_top1000_exact_binom_oos_pass",
+  "label": "门槛分半 oos_pass（top1000,exact_binom）",
+  "value": 0.0181,
+  "source": "03_结果/empirical/gate_split_summary.csv",
+  "locator": "top1000;exact_binom",
+  "cited_in": "§6.6 表11"
+ },
+ {
+  "id": "gate_top1000_exact_binom_oos_fail",
+  "label": "门槛分半 oos_fail（top1000,exact_binom）",
+  "value": 0.0137,
+  "source": "03_结果/empirical/gate_split_summary.csv",
+  "locator": "top1000;exact_binom",
+  "cited_in": "§6.6 表11"
+ },
+ {
+  "id": "gate_top1000_exact_binom_diff",
+  "label": "门槛分半 diff（top1000,exact_binom）",
+  "value": 0.0044,
+  "source": "03_结果/empirical/gate_split_summary.csv",
+  "locator": "top1000;exact_binom",
+  "cited_in": "§6.6 表11"
+ },
+ {
+  "id": "gate_top1000_exact_binom_perm_p",
+  "label": "门槛分半 perm_p（top1000,exact_binom）",
+  "value": 0.59862,
+  "source": "03_结果/empirical/gate_split_summary.csv",
+  "locator": "top1000;exact_binom",
+  "cited_in": "§6.6 表11"
+ },
+ {
+  "id": "gate_top1000_exact_binom_gamma_incremental",
+  "label": "门槛分半 gamma_incremental（top1000,exact_binom）",
+  "value": -0.0031,
+  "source": "03_结果/empirical/gate_split_summary.csv",
+  "locator": "top1000;exact_binom",
+  "cited_in": "§6.6 表11"
+ },
+ {
+  "id": "gate_top1000_exact_binom_gamma_t",
+  "label": "门槛分半 gamma_t（top1000,exact_binom）",
+  "value": -0.57,
+  "source": "03_结果/empirical/gate_split_summary.csv",
+  "locator": "top1000;exact_binom",
+  "cited_in": "§6.6 表11"
+ },
+ {
+  "id": "gate_top1000_weff_k",
+  "label": "门槛分半通过数（top1000,weff）",
+  "value": 5,
+  "source": "03_结果/empirical/gate_split_summary.csv",
+  "locator": "top1000;weff",
+  "cited_in": "§6.6 表11"
+ },
+ {
+  "id": "gate_top1000_weff_oos_pass",
+  "label": "门槛分半 oos_pass（top1000,weff）",
+  "value": 0.0222,
+  "source": "03_结果/empirical/gate_split_summary.csv",
+  "locator": "top1000;weff",
+  "cited_in": "§6.6 表11"
+ },
+ {
+  "id": "gate_top1000_weff_oos_fail",
+  "label": "门槛分半 oos_fail（top1000,weff）",
+  "value": 0.0132,
+  "source": "03_结果/empirical/gate_split_summary.csv",
+  "locator": "top1000;weff",
+  "cited_in": "§6.6 表11"
+ },
+ {
+  "id": "gate_top1000_weff_diff",
+  "label": "门槛分半 diff（top1000,weff）",
+  "value": 0.0091,
+  "source": "03_结果/empirical/gate_split_summary.csv",
+  "locator": "top1000;weff",
+  "cited_in": "§6.6 表11"
+ },
+ {
+  "id": "gate_top1000_weff_perm_p",
+  "label": "门槛分半 perm_p（top1000,weff）",
+  "value": 0.15034,
+  "source": "03_结果/empirical/gate_split_summary.csv",
+  "locator": "top1000;weff",
+  "cited_in": "§6.6 表11"
+ },
+ {
+  "id": "gate_top1000_weff_gamma_incremental",
+  "label": "门槛分半 gamma_incremental（top1000,weff）",
+  "value": 0.0021,
+  "source": "03_结果/empirical/gate_split_summary.csv",
+  "locator": "top1000;weff",
+  "cited_in": "§6.6 表11"
+ },
+ {
+  "id": "gate_top1000_weff_gamma_t",
+  "label": "门槛分半 gamma_t（top1000,weff）",
+  "value": 0.44,
+  "source": "03_结果/empirical/gate_split_summary.csv",
+  "locator": "top1000;weff",
+  "cited_in": "§6.6 表11"
+ },
+ {
+  "id": "gate_top1000_block_k",
+  "label": "门槛分半通过数（top1000,block）",
+  "value": 8,
+  "source": "03_结果/empirical/gate_split_summary.csv",
+  "locator": "top1000;block",
+  "cited_in": "§6.6 表11"
+ },
+ {
+  "id": "gate_top1000_block_oos_pass",
+  "label": "门槛分半 oos_pass（top1000,block）",
+  "value": 0.0178,
+  "source": "03_结果/empirical/gate_split_summary.csv",
+  "locator": "top1000;block",
+  "cited_in": "§6.6 表11"
+ },
+ {
+  "id": "gate_top1000_block_oos_fail",
+  "label": "门槛分半 oos_fail（top1000,block）",
+  "value": 0.0133,
+  "source": "03_结果/empirical/gate_split_summary.csv",
+  "locator": "top1000;block",
+  "cited_in": "§6.6 表11"
+ },
+ {
+  "id": "gate_top1000_block_diff",
+  "label": "门槛分半 diff（top1000,block）",
+  "value": 0.0045,
+  "source": "03_结果/empirical/gate_split_summary.csv",
+  "locator": "top1000;block",
+  "cited_in": "§6.6 表11"
+ },
+ {
+  "id": "gate_top1000_block_perm_p",
+  "label": "门槛分半 perm_p（top1000,block）",
+  "value": 0.38638,
+  "source": "03_结果/empirical/gate_split_summary.csv",
+  "locator": "top1000;block",
+  "cited_in": "§6.6 表11"
+ },
+ {
+  "id": "gate_top1000_block_gamma_incremental",
+  "label": "门槛分半 gamma_incremental（top1000,block）",
+  "value": -0.0024,
+  "source": "03_结果/empirical/gate_split_summary.csv",
+  "locator": "top1000;block",
+  "cited_in": "§6.6 表11"
+ },
+ {
+  "id": "gate_top1000_block_gamma_t",
+  "label": "门槛分半 gamma_t（top1000,block）",
+  "value": -0.94,
+  "source": "03_结果/empirical/gate_split_summary.csv",
+  "locator": "top1000;block",
+  "cited_in": "§6.6 表11"
+ },
+ {
+  "id": "gate_top1000_t_test_k",
+  "label": "门槛分半通过数（top1000,t_test）",
+  "value": 12,
+  "source": "03_结果/empirical/gate_split_summary.csv",
+  "locator": "top1000;t_test",
+  "cited_in": "§6.6 表11"
+ },
+ {
+  "id": "gate_top1000_t_test_oos_pass",
+  "label": "门槛分半 oos_pass（top1000,t_test）",
+  "value": 0.0258,
+  "source": "03_结果/empirical/gate_split_summary.csv",
+  "locator": "top1000;t_test",
+  "cited_in": "§6.6 表11"
+ },
+ {
+  "id": "gate_top1000_t_test_oos_fail",
+  "label": "门槛分半 oos_fail（top1000,t_test）",
+  "value": 0.0109,
+  "source": "03_结果/empirical/gate_split_summary.csv",
+  "locator": "top1000;t_test",
+  "cited_in": "§6.6 表11"
+ },
+ {
+  "id": "gate_top1000_t_test_diff",
+  "label": "门槛分半 diff（top1000,t_test）",
+  "value": 0.0149,
+  "source": "03_结果/empirical/gate_split_summary.csv",
+  "locator": "top1000;t_test",
+  "cited_in": "§6.6 表11"
+ },
+ {
+  "id": "gate_top1000_t_test_perm_p",
+  "label": "门槛分半 perm_p（top1000,t_test）",
+  "value": 0.00035,
+  "source": "03_结果/empirical/gate_split_summary.csv",
+  "locator": "top1000;t_test",
+  "cited_in": "§6.6 表11"
+ },
+ {
+  "id": "gate_top1000_t_test_gamma_incremental",
+  "label": "门槛分半 gamma_incremental（top1000,t_test）",
+  "value": 0.0022,
+  "source": "03_结果/empirical/gate_split_summary.csv",
+  "locator": "top1000;t_test",
+  "cited_in": "§6.6 表11"
+ },
+ {
+  "id": "gate_top1000_t_test_gamma_t",
+  "label": "门槛分半 gamma_t（top1000,t_test）",
+  "value": 0.64,
+  "source": "03_结果/empirical/gate_split_summary.csv",
+  "locator": "top1000;t_test",
+  "cited_in": "§6.6 表11"
+ },
+ {
+  "id": "gate_spearman_absIC",
+  "label": "筛选期|IC|与验证期定向IC的Spearman",
+  "value": 0.907,
+  "source": "03_结果/empirical/gate_utility.json",
+  "locator": "spearman_screen_absIC_vs_OOS.rho",
+  "cited_in": "§6.6"
+ },
+ {
+  "id": "gate_spearman_cwc",
+  "label": "筛选期CWC与验证期定向IC的Spearman",
+  "value": 0.527,
+  "source": "03_结果/empirical/gate_utility.json",
+  "locator": "spearman_screen_CWC_vs_OOS.rho",
+  "cited_in": "§6.6"
  }
 ]

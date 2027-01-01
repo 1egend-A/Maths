@@ -12,6 +12,7 @@ steps = [
     ('cscv/pbo', os.path.join(ROOT, '02_代码', 'sim', 'run_cscv.py')),
     ('empirical (top-1000)', os.path.join(ROOT, '02_代码', 'empirical', 'run_empirical.py')),
     ('empirical robustness (full A-share)', os.path.join(ROOT, '02_代码', 'empirical', 'run_empirical_all.py')),
+    ('gate utility (overlap + split-sample, v10)', os.path.join(ROOT, '02_代码', 'empirical', 'run_gate_utility.py')),
     ('figures (zh)', os.path.join(ROOT, '02_代码', 'figures', 'make_figures.py')),
     ('figures (en)', os.path.join(ROOT, '02_代码', 'figures', 'make_figures.py')),
     ('verify numbers', os.path.join(ROOT, '05_记录', 'verify_numbers.py')),

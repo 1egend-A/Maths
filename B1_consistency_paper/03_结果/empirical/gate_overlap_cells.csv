@@ -1,0 +1,7 @@
+crit_a,crit_b,n_a,n_b,inter,union,jaccard
+p_binom,p_weff,49,62,47,64,0.734
+p_binom,p_block,49,61,43,67,0.642
+p_binom,p_t,49,124,43,130,0.331
+p_weff,p_block,62,61,47,76,0.618
+p_weff,p_t,62,124,53,133,0.398
+p_block,p_t,61,124,49,136,0.36

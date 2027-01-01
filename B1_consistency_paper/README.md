@@ -4,11 +4,11 @@
 
 | 目录 | 内容 |
 |---|---|
-| `01_论文/` | `paper_en_csda.tex/pdf`（**投稿版，CSDA / Elsevier elsarticle，29 页**，英文图集）、`paper_zh.tex/pdf`（中文主稿，21 页）、`paper_en.tex/pdf`（英文通用版，19 页）、`refs.bib`（26 条，全部带 DOI）、`highlights.txt`（Elsevier Highlights，5 条 ≤85 字符）、`B1_实验方案.html`（v1.0 预注册草案）、`patch_papers_v{2..5}.py`（各轮改稿脚本，可复现文本改动） |
-| `02_代码/` | `config/params.yaml`（口径冻结 + `addendum_v2` 追加记录）、`sim/`（`criteria.py`、`run_sim.py`、`run_sim_s3.py`、`theory.py`、`power_plan.py`、`run_cscv.py`、`pilot_v1.py`）、`empirical/`（`fetch_data.py`、`fetch_data_all.py`、`run_empirical.py`、`run_empirical_all.py`）、`figures/make_figures.py`（中英双语一套代码）、`run_all.py`、`requirements.txt`、`README.md` |
-| `03_结果/` | `sim/`：s1/s2（含 20,000 次零分布）、s2b、s3（216 行，含随机化判据）、s4（CSCV/PBO）、s5（命题 1 校验）、s6（功效规划）、pilot；`empirical/`：top-1000 主实证（`factor_*`）与全 A 稳健性（`factor_block_all_W*`、`empirical_all_summary.json`）、月线（`monthly_raw*.csv.gz`）、股票池（`universe*.csv`） |
+| `01_论文/` | `paper_en_csda.tex/pdf`（**投稿版，CSDA / Elsevier elsarticle，44 页**，英文图集）、`paper_zh.tex/pdf`（中文主稿，31 页）、`paper_en.tex/pdf`（英文通用版，28 页）、`refs.bib`（31 条，全部带 DOI）、`highlights.txt`（Elsevier Highlights，5 条 ≤85 字符）、`B1_实验方案.html`（v1.0 预注册草案）、`patch_papers_v{2..10}.py`（各轮改稿脚本，可复现文本改动） |
+| `02_代码/` | `config/params.yaml`（口径冻结 + `addendum_v2/v3` 追加记录）、`sim/`（`criteria.py`、`run_sim.py`、`run_sim_s3.py`、`theory.py`、`power_plan.py`、`run_cscv.py`、`pilot_v1.py`）、`empirical/`（`fetch_data.py`、`fetch_data_all.py`、`run_empirical.py`、`run_empirical_all.py`、`run_gate_utility.py`）、`figures/make_figures.py`（中英双语一套代码）、`run_all.py`、`requirements.txt`、`README.md` |
+| `03_结果/` | `sim/`：s1/s2（含 20,000 次零分布）、s2b、s3（216 行，含随机化判据）、s4（CSCV/PBO）、s5（命题 1 校验）、s6（功效规划）、pilot；`empirical/`：top-1000 主实证（`factor_*`）与全 A 稳健性（`factor_block_all_W*`、`empirical_all_summary.json`）、门槛效用（`gate_*.csv`、`gate_utility.json`）、月线（`monthly_raw*.csv.gz`）、股票池（`universe*.csv`） |
 | `04_图表/` | `figures/`（中文标签，PDF+PNG 300 dpi）、`figures_en/`（英文标签，同一脚本 `B1_FIG_LANG=en` 生成）、`figdata/`（每张图的数据 CSV） |
-| `05_记录/` | `preregistration.md`（+ 追加分析附记）、`数字护照.json`（220 条）、`审稿人预演.md`、`参考文献_核验表.md`（26 条）、`Ledger.md`、`verify_numbers.py`（63 项校验）、`sources.md`（在根目录） |
+| `05_记录/` | `preregistration.md`（+ 追加分析附记）、`数字护照.json`（305 条）、`审稿人预演.md`、`参考文献_核验表.md`（31 条）、`Ledger.md`、`verify_numbers.py`（114 项校验）、`review_cycles.md`、`sources.md`（在根目录） |
 | `sources.md` | 外部资源与数据源登记（含第二轮新增：ifzq.gtimg.cn、OpenAlex、Sheppard 1899 DOI） |
 
 复现：`python 02_代码/run_all.py`（`--nofetch` 跳过联网抓数）。
@@ -25,3 +25,8 @@
 3. **功效表**：W=8 时 δ=0.25 功率 0.105；W=22 为 0.155；50% 功率需 W=71（5.9 年），80% 需 W=160（13.3 年）。
 4. **全 A 股稳健性**（4,574 只）：更强的 IC（41/60 因子 |t|≥3），W=22 下 5 个单元达 18/22、22 个朴素 BH 发现、依赖稳健 p 全部为 0；W=12/36 与前后半段见 §6.5 表 9。
 5. **呈现**：表 2 增 MCSE 列、表 3 增 $W_{\rm eff}$ 随机化列（六种 p 值）、表 4 增至 11 判据、图 4 增至 11 组、图 7（命题 1 校验）；英文稿改用英文图集；Highlights 文件。
+
+
+## 相对上一版（v9 → v10 扩容，2027-01-01）
+
+针对「相对顶刊偏短」的判断，按内容维度（非注水）完成六项扩写：① 引言（噪声信号假警报钩子 0.545/0.083、5 条贡献、结果预览、结构）；② 相关工作三小节 + 5 条新文献（BY 2001、Agresti 2001、Harvey–Liu 2021、Liu–Stambaugh–Yuan 2019、Green–Hand–Zhang 2017）；③ 命题 2（重叠下 AR(1) $W_{\rm eff}$ 偏差，$\kappa=0.472/0.409/0.383/0.367$）与命题 3（随机化 $p$ 精确性）+ 附录 A 证明；④ 实证 §6.6 门槛效用（通过集重叠 Jaccard + 分半样本外：控制筛选期 $|IC|$ 后门槛无增量，$\gamma=-0.0078$，$t=-2.24$ 至 $-0.69$）；⑤ 讨论 §7 报告清单表 + 选 $W$ 指南；⑥ 附录 D 符号/随机化算法 + 附录 F 60 因子因子级全表。三稿 0 error / 0 undefined / 0 overfull（中文 31 / 英文 28 / CSDA 44 页）；verify 114/114 PASS；护照 305 条。未推 GitHub。

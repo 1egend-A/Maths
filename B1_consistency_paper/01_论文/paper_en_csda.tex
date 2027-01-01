@@ -24,7 +24,7 @@
 \ead{2631334366@qq.com}
 \affiliation[aff1]{organization={South China University of Technology, Statistics}, city={Guangzhou}, country={China}}
 \begin{abstract}
-Cross-window consistency (CWC)---keeping a signal only if it points in the same direction in a sufficiently large fraction of rolling windows---is a common rule against overfitting in factor mining and strategy backtesting, yet the ``$\ge80\%$'' threshold itself has never been calibrated. We derive the exact binomial null distribution of CWC and a closed-form null variance for correlated Gaussian windows (Proposition~1), use 20{,}000 Monte Carlo replications to measure size distortion under window overlap, AR(1) persistence, fat tails and volatility clustering, compare eleven criteria, and apply the criterion to 60 A-share price--volume factors over eight 22-month windows (480 factor--window cells). The same threshold spans four orders of magnitude in exact $p$ across $W$; overlapping windows inflate the nominal 0.0022 level to 0.379 (174-fold at 1-day steps); a randomized AR(1) bootstrap restores calibration under independent and moderate dependence, while under heavy overlap no correction works. In the pre-registered top-1000 A-share pool no cell passes the 80\% rule and no criterion survives multiple testing; on the full 4{,}574-stock cross-section stronger signals appear (41/60 factors with $|t|\ge3$, 22 naive Benjamini--Hochberg discoveries), none of which survives dependence-robust $p$ values. At $W=22$ the power is only 0.10--0.16, so the criterion cannot separate signal from noise in either direction. We close with a look-up table of thresholds and practical reporting rules.
+Cross-window consistency (CWC)---keeping a signal only if it points in the same direction in a sufficiently large fraction of rolling windows---is a common rule against overfitting in factor mining and strategy backtesting, yet the ``$\ge80\%$'' threshold itself has never been calibrated. We derive the exact binomial null distribution of CWC and a closed-form variance for correlated Gaussian windows (Proposition~1), show that the AR(1) effective-count correction understates the variance-consistent number of windows under overlap (Proposition~2), and prove that a randomized $p$-value is exactly uniform but cannot repair an invalid base test (Proposition~3). Using 20{,}000 replications we measure size distortion under window overlap, AR(1) persistence, fat tails and volatility clustering, compare eleven criteria, and apply them to 60 A-share price--volume factors over eight 22-month windows (480 cells) on a pre-registered top-1000 pool and a full 4{,}574-stock replication. The same threshold spans four orders of magnitude in exact $p$ across $W$; overlapping windows inflate the nominal 0.0022 level to 0.379 (174-fold); a randomized AR(1) bootstrap restores calibration under independent and moderate dependence, while under heavy overlap no correction works. No cell passes the 80\% rule in the pre-registered pool; on the full cross-section stronger signals appear (41/60 factors with $|t|\ge3$, 22 naive Benjamini--Hochberg discoveries), none surviving dependence-robust $p$ values. In a split-sample gate evaluation, passing predicts higher out-of-sample $IC$ only through screening $|IC|$. We close with a look-up table and reporting protocol.
 \end{abstract}
 \begin{keyword}
 cross-window consistency \sep multiple testing \sep false discovery rate \sep rolling windows \sep block bootstrap \sep factor zoo
@@ -35,22 +35,30 @@ cross-window consistency \sep multiple testing \sep false discovery rate \sep ro
 \section{Introduction}
 \label{sec:intro}
 
-A common self-discipline rule in factor mining, technical-signal screening and strategy backtesting is to split the sample into several windows, estimate the signal in each, and keep it only if it ``points in the same direction in a sufficiently large fraction'' of windows. In practice this rule is often written as ``cross-window consistency $\ge 80\%$'', while a consistency near $50\%$ is declared noise. The rule is intuitive, easy to communicate, and is used in place of, or alongside, conventional significance tests. But it is an \emph{empirical threshold}: the literature has not answered three questions.
+A common self-discipline rule in factor mining, technical-signal screening and strategy backtesting is to split the sample into windows, estimate the signal in each, and keep it only if it ``points in the same direction in a sufficiently large fraction'' of windows. In practice the rule is written as ``cross-window consistency $\ge80\%$'', while a consistency near $50\%$ is declared noise. The rule is intuitive, cheap, and is used in place of, or alongside, conventional significance tests. But it is an \emph{empirical threshold}: the literature has not answered three questions.
+
+The stakes are visible before any data are looked at. Take $W=12$ monthly windows and twenty candidate signals that are pure noise. The 80\% rule requires at least 10 of 12 signs to agree; under the null this has one-sided probability $0.0193$ and, with unknown direction (two-sided), $0.0386$. If the twenty signals are independent, the probability that at least one clears the rule is $1-(1-0.0386)^{20}=0.545$ (0.323 if the direction is pre-specified). With $W=22$ the same phrase requires 18 of 22 (two-sided $p=0.0043$) and the probability that at least one of the twenty passes falls to $0.083$ (0.043 one-sided). The same rule is therefore a 55\% or an 8\% false-alarm risk before the first window is seen, depending only on $W$.
 
 First, \textbf{what does the same threshold mean for different numbers of windows?} If the signs of $W$ window statistics are independent symmetric random variables under the null, the exact one-sided $p$ value of consistency $c$ is the binomial tail $P(\mathrm{Bin}(W,1/2)\ge\lceil cW\rceil)$. For $c=0.80$ this is $7/8$ at $W=8$ ($p=0.035$), $18/22$ at $W=22$ ($p=0.0022$), and $42/52$ at $W=52$ ($p=4.5\times10^{-6}$): the same phrase ``80\%'' covers four orders of magnitude of evidence (Figure~\ref{fig:fig1}). Without $W$ the threshold has no definite meaning.
 
 Second, \textbf{what happens when windows are not independent?} When researchers use rolling windows (step smaller than window length), or when the data exhibit persistence across adjacent windows, the window statistics are correlated. The standard deviation of the consistency rate then far exceeds that of the binomial null, the nominal $p$ value is invalid, and the actual size can be two orders of magnitude too large.
 
-Third, \textbf{can it be fixed?} If we correct for dependence---via an AR(1) effective number of windows, a parametric bootstrap, or a block bootstrap---do we recover the nominal size? And under multiple testing ($K$ candidate signals), what are the FDR and the power?
+Third, \textbf{can it be fixed, and at what cost?} If we correct for dependence---via an AR(1) effective number of windows, a parametric bootstrap, or a block bootstrap---do we recover the nominal size? Which correction works for overlap, and which fails? Under multiple testing ($K$ candidate signals), what are the FDR and the power? And if a corrected gate is used to select factors, does it pick factors that do better out of sample?
 
-This paper addresses the three questions: (i) we establish the exact binomial null distribution of CWC and a critical-threshold table; (ii) we quantify size distortion under dependence with a full simulation grid and compare three corrections; (iii) we examine 60 A-share price--volume factors over eight 22-month windows. Our conclusion is not that consistency is useless, but that it must be treated as a test \emph{indexed by the number of windows}, with thresholds calibrated by $(W,\text{dependence})$, and that under overlapping windows or strong persistence the criterion either becomes hopelessly conservative (the required threshold is unattainable) or loses all discriminating power.
+This paper addresses the three questions. (i) We establish the exact binomial null distribution of CWC and a critical-threshold table. (ii) We derive the closed-form null variance for correlated Gaussian windows (Proposition~1), the overlap bias of the AR(1) effective-count correction (Proposition~2), and an exactness result for randomized $p$ values (Proposition~3). (iii) We quantify size distortion with a full simulation grid, compare eleven criteria, and examine 60 A-share price--volume factors over eight 22-month windows, in the pre-registered top-1000 pool and in a full 4{,}574-stock replication, with a split-sample evaluation of what the gate selects. Our conclusion is not that consistency is useless, but that it must be treated as a test \emph{indexed by the number of windows}, with thresholds calibrated by $(W,\text{dependence})$, and that under overlapping windows or strong persistence the criterion either becomes hopelessly conservative (the required threshold is unattainable) or loses all discriminating power.
 
-\paragraph{Contributions.} Our contributions are threefold.
+\paragraph{Contributions.} Our contributions are fivefold.
 \begin{enumerate}
-\item An exact null distribution and a systematic evaluation of dependence corrections: we show that a binomial-calibrated threshold is not portable across $W$, and quantify size inflation from overlapping windows and AR(1) persistence (up to 174-fold), while identifying where $W_{\rm eff}$ and the AR(1) bootstrap do and do not work.
-\item Calibration curves mapping the threshold $c$ to (FDR, TPR), and a head-to-head comparison of eleven criteria on the same DGP.
-\item An empirical study with 60 A-share factors $\times$ 8 windows (480 cells) in the pre-registered top-1000 pool: no cell passes the 80\% rule, against 2.08 expected under the two-sided binomial null, and no criterion survives BH adjustment; a full-share replication (4{,}574 stocks; Section~\ref{sec:robust}) shows stronger signals and 22 naive BH discoveries, none of which survives the dependence-robust $p$ values---at the 22-month granularity the rule is powerless in either direction.
+\item An exact null distribution and a systematic evaluation of dependence corrections: we show that a binomial-calibrated threshold is not portable across $W$, quantify size inflation from overlapping windows and AR(1) persistence (up to 174-fold), and identify where $W_{\rm eff}$ and the AR(1) bootstrap do and do not work.
+\item Two distributional results that explain that boundary. Proposition~2 shows that for rolling windows built from i.i.d.\ returns the AR(1) plug-in $W_{\rm eff}$ understates the variance-consistent effective count by a population factor $\kappa(L,s)=0.37$--$0.47$ at $L=60$, which is why it is conservative under overlap; Proposition~3 shows that a randomized $p$ value is exactly $\mathrm{Unif}(0,1)$ and restores BH control when the base test is valid, but cannot repair an invalid base test such as $W_{\rm eff}$ under overlap.
+\item Calibration curves mapping the threshold $c$ to (FDR, TPR), and a head-to-head comparison of eleven criteria on the same data-generating process, together with a CSCV/PBO comparison and a power-planning table.
+\item An empirical study with 60 A-share factors $\times$ 8 windows (480 cells) in the pre-registered top-1000 pool: no cell passes the 80\% rule, against 2.08 expected under the two-sided binomial null, and no criterion survives BH adjustment; a full-share replication (4{,}574 stocks; Section~\ref{sec:robust}) shows stronger signals and 22 naive BH discoveries, none of which survives the dependence-robust $p$ values. A split-sample gate evaluation (Section~\ref{sec:gate}) shows that the four criteria agree only partially and that passing a gate predicts higher out-of-sample $IC$ only through the screening $|IC|$; conditional on it, the gate adds nothing.
+\item A reporting protocol (Section~\ref{sec:discussion}): a diagnostic-then-look-up procedure, a reporting checklist, and the power table needed to choose $W$ before the analysis starts.
 \end{enumerate}
+
+\paragraph{Preview.} Three results are worth flagging. First, the size problem is real and large (up to 174-fold under daily rolling), yet for non-overlapping monthly windows the rule is conservative, not inflated, and its problem is power: at $W=22$ it detects a $\delta=0.25$ signal with probability 0.16. Second, the two correction routes fail for different reasons: the AR(1) plug-in over-corrects overlap because it assumes the wrong correlation shape (Proposition~2), while randomization of $W_{\rm eff}$ $p$ values makes matters worse because it spreads an invalid $p$ value rather than fixing it (Proposition~3). Third, a calibrated gate is a filter on signal magnitude, not a certificate of persistence: once the screening $|IC|$ is controlled for, the gate carries no incremental out-of-sample information (Section~\ref{sec:gate}).
+
+\paragraph{Roadmap.} Section~\ref{sec:related} reviews the three relevant literatures. Section~\ref{sec:method} defines the criterion, derives its null and the three corrections, and states Propositions~1--3. Sections~\ref{sec:design} and~\ref{sec:results} present the simulation design and results. Section~\ref{sec:empirical} reports the A-share application, including robustness and the gate evaluation. Section~\ref{sec:discussion} discusses limitations and gives a reporting protocol; Section~\ref{sec:conclusion} concludes. Proofs are in Appendix~\ref{app:proof}; supplementary tables and reproducibility notes are in Appendices~\ref{app:pilot}--\ref{app:repro}.
 
 \begin{figure}[H]
 \centering
@@ -62,13 +70,28 @@ This paper addresses the three questions: (i) we establish the exact binomial nu
 \section{Related Work}
 \label{sec:related}
 
-\paragraph{Factor zoo and multiple testing.} Harvey et al.\ \cite{harvey2016cross} argue that factor tests need higher $t$-thresholds; subsequent work studies false and missed discoveries \cite{harvey2020false}, factor selection \cite{feng2020taming}, replicability \cite{hou2020replicating,jensen2023replication}, and the erosion of predictability after publication \cite{mclean2016does,linnainmaa2018history}. This literature focuses on how to correct overall, but assumes the test statistic is a $t$- or $p$-value; count-based criteria such as the sign-consistency rate have not been calibrated.
+Our question sits at the intersection of three literatures: multiple testing under dependence, replication and backtest overfitting in the cross-section of returns, and inference with rolling windows and resampling. We review them in turn and close with the gap this paper fills.
 
-\paragraph{Data snooping and backtest overfitting.} From White's reality check \cite{white2000reality} and the bootstrap approach of Sullivan, Timmermann and White \cite{sullivan1999data} to stepwise multiple testing \cite{romano2005stepwise}, the probability of backtest overfitting \cite{bailey2017probability}, the deflated Sharpe ratio \cite{bailey2014deflated} and backtesting protocols \cite{arnott2019backtesting}, this literature supplies a toolbox for selection bias---under the premise that researchers report the number of tests and the sample splits. The consistency heuristic is often used as a ``simple substitute''; it has never been evaluated.
+\subsection{Multiple testing under dependence and discrete $p$ values}
+\label{sec:rw-mt}
 
-\paragraph{Robustness, multiverse and sign errors.} Reporting results by subsamples or across analytical choices is another route to robustness \cite{simonsohn2020specification,steegen2016increasing}. The discussion of Type S (sign) and Type M (magnitude) errors by Gelman and Carlin\ \cite{gelman2014beyond} is isomorphic to the problem of window signs: when signal-to-noise ratios are low, signs are intrinsically unstable, and a 22-window consistency rate is precisely a test of sign stability whose null distribution can be written down.
+The factor zoo has turned multiple testing into a first-order problem in empirical asset pricing. Harvey, Liu and Zhu \cite{harvey2016cross} argue that factor tests need higher $t$-thresholds; Green, Hand and Zhang \cite{green2017characteristics} document hundreds of characteristics with independent information; subsequent work studies false and missed discoveries \cite{harvey2020false}, factor selection \cite{feng2020taming}, replicability \cite{hou2020replicating,jensen2023replication}, the erosion of predictability after publication \cite{mclean2016does,linnainmaa2018history}, and bootstrap selection of lucky factors \cite{harvey2021lucky}. This literature focuses on how to correct overall, but assumes the test statistic is a $t$- or $p$-value; count-based criteria such as the sign-consistency rate have not been calibrated. For the Chinese market, Liu, Stambaugh and Yuan \cite{liu2019size} show that size and value need to be redefined; our 60 price--volume factors are computed on the same A-share universe and belong to the same factor-mining tradition.
 
-\paragraph{Overlapping observations and the bootstrap.} That overlapping observations reduce effective sample size is classical \cite{hansen1980forward,valkanov2003long}; HAC corrections \cite{newey1987simple} handle inference and block bootstraps \cite{kunsch1989jackknife,politis1994stationary} handle sampling distributions. Facing the factor zoo, \cite{bryzgalovaForest} handle high-dimensional factor sets and model uncertainty in cross-sectional pricing---precisely the demand for out-of-sample robustness checks such as window splits. Yet calibrating the \emph{count of same-sign windows} as a statistic has been missing.
+On the methodological side, Benjamini and Hochberg \cite{benjamini1995controlling} control the false discovery rate under independent tests; Benjamini and Yekutieli \cite{benjamini2001control} establish control under positive regression dependence (PRDS) and provide the BY procedure for arbitrary dependence; Storey \cite{storey2002direct,storey2004strong} adds the $\pi_0$ estimator we report. Every one of these procedures takes valid $p$ values as inputs and is silent on how they are produced. When the statistic is discrete---a binomial sign count, a permutation or bootstrap count---the exact $p$ value is conservative and ties are plentiful; the mid-$p$ modification \cite{agresti2001exact} and randomization are the standard remedies. Proposition~3 separates two jobs that are easily conflated: randomization removes discreteness and yields an exactly uniform $p$ value if the base test is valid, but it cannot repair a $p$ value that is anti-conservative because its null distribution is misspecified, as $W_{\rm eff}$ is under overlap.
+
+\subsection{Replication, out-of-sample consistency and backtest overfitting}
+\label{sec:rw-rep}
+
+A parallel literature asks whether a finding survives in other samples and under other specifications. Specification-curve and multiverse analyses \cite{simonsohn2020specification,steegen2016increasing} report a distribution of results over analytical choices; the Type S and Type M analysis of Gelman and Carlin \cite{gelman2014beyond} quantifies how often signs and magnitudes are wrong when power is low; replication studies \cite{hou2020replicating,jensen2023replication} and post-publication decay \cite{mclean2016does,linnainmaa2018history} document how much of the cross-section is fragile. Data-snooping corrections---White's reality check \cite{white2000reality}, the Sullivan--Timmermann--White bootstrap \cite{sullivan1999data}, stepwise multiple testing \cite{romano2005stepwise}---and backtest-overfitting measures---the probability of backtest overfitting \cite{bailey2017probability}, the deflated Sharpe ratio \cite{bailey2014deflated}, backtesting protocols \cite{arnott2019backtesting}---form the corresponding toolbox.
+
+The cross-window consistency rule belongs to this family as a cheap per-signal filter that practitioners apply before, or instead of, the heavier tools, although it has not been studied as a test. We evaluate it on the same terms as its alternatives (Section~\ref{sec:results}), compare it with CSCV/PBO on the same data (Section~\ref{sec:cscv}), and ask the question a factor committee will ask: does passing the gate select factors that do better out of sample? (Section~\ref{sec:gate}). The answer---passing selects high-$|\overline{IC}|$ factors and adds nothing once the screening estimate is controlled for---is a caution about selecting on a binary gate rather than on the continuous estimate, a theme shared with the bootstrap selection of lucky factors \cite{harvey2021lucky}.
+
+\subsection{Rolling windows, effective sample size and resampling}
+\label{sec:rw-overlap}
+
+Overlapping observations reduce the effective sample size; this is classical in econometrics \cite{hansen1980forward,valkanov2003long}. HAC estimators \cite{newey1987simple} repair inference for a given sample, while the jackknife and block or stationary bootstraps \cite{kunsch1989jackknife,politis1994stationary} repair sampling distributions under dependence. What matters here is that the dependence induced by rolling a window of length $L$ every $s$ days is of a known finite-range form, $\rho_k=\max\{1-ks/L,0\}$, which is not AR(1); plugging its lag-one value into the AR(1) effective-count formula therefore misstates the effective sample size. Proposition~2 makes this precise, and Section~\ref{sec:results} connects it to the simulation; for high-dimensional factor sets and model uncertainty in cross-sectional pricing \cite{bryzgalovaForest}, the same concern motivates the out-of-sample robustness checks whose statistical calibration is the object of this paper.
+
+\paragraph{Position.} Our contribution is not a new selection procedure. It is a calibration of an existing rule: an exact null, two results explaining where corrections succeed and fail, a head-to-head evaluation of eleven criteria, an A-share application with a split-sample gate test, and a reporting protocol. To our knowledge the sign-consistency rate used in practice has not previously been given a calibrated null and a power analysis.
 
 \section{The Criterion, its Null Distribution and Corrections}
 \label{sec:method}
@@ -76,8 +99,10 @@ This paper addresses the three questions: (i) we establish the exact binomial nu
 \subsection{Setup and definitions}
 Let a signal rank $n_t$ assets at time $t$, producing a window statistic $\theta_w$ (monthly $IC$, or the mean long--short return within window $w$), $w=1,\dots,W$. With a pre-specified direction we define the one-sided consistency, and the two-sided version for unknown direction:
 \begin{equation}
-\CWC^{+}=\frac{1}{W}\sum_{w=1}^{W}\mathbf{1}\{\theta_w>0\},\qquad
-\CWC^{\mathrm{abs}}=\frac{\max\{K^+,W-K^+\}}{W},\quad K^+=\sum_w\mathbf{1}\{\theta_w>0\}.
+\begin{aligned}
+\CWC^{+}&=\frac{1}{W}\sum_{w=1}^{W}\mathbf{1}\{\theta_w>0\},\\
+\CWC^{\mathrm{abs}}&=\frac{\max\{K^+,W-K^+\}}{W},\qquad K^+=\sum_w\mathbf{1}\{\theta_w>0\}.
+\end{aligned}
 \end{equation}
 Simulations use $\CWC^+$ (direction pre-specified); the empirical application uses $\CWC^{\mathrm{abs}}$ because the economic direction of the 60 factors cannot be pre-specified one by one.
 
@@ -135,10 +160,27 @@ The binomial null of Section~\ref{sec:method} assumes independent window signs. 
 
 \noindent The proof (Appendix~\ref{app:proof}) uses only $\mathbb{E}[s_ws_{w+k}]=(2/\pi)\arcsin(\rho_k)$ for $s_w=\mathrm{sign}(\theta_w)$, Sheppard's sign-correlation identity \cite{sheppard1899application}. Two limits check the formula: $\rho_k=0$ returns the binomial variance $1/(4W)$; $\rho_k\equiv1$ returns $1/4$, the variance of a fair coin. It is convenient to rewrite \eqref{eq:var} as a variance-inflation factor and an equivalent number of windows,
 \begin{equation}
-\mathrm{VIF}=4W\,\mathrm{Var}(\CWC^{+})=1+\frac{4}{\pi W}\sum_{k=1}^{W-1}(W-k)\arcsin(\rho_k),\qquad W^{\star}_{\rm eff}=W/\mathrm{VIF},
+\begin{aligned}
+\mathrm{VIF}&=4W\,\mathrm{Var}(\CWC^{+})=1+\frac{4}{\pi W}\sum_{k=1}^{W-1}(W-k)\arcsin(\rho_k),\\
+W^{\star}_{\rm eff}&=W/\mathrm{VIF},
+\end{aligned}
 \label{eq:vif}
 \end{equation}
 where $W^{\star}_{\rm eff}$ is the number of independent windows that would produce the same null variance. Both quantities are driven by the whole sequence $(\rho_k)$. For rolling windows built from i.i.d.\ daily returns, windows $k$ steps apart share $\max\{L-ks,0\}$ days and nothing more, so $\rho_k=\max\{1-ks/L,0\}$; for a window-level AR(1), $\rho_k=\rho^k$. Two consequences matter in practice. First, the same lag-one correlation can hide very different long-run structure: $s=5$ ($\rho_1=0.917$) gives $\mathrm{sd}=0.289$, whereas an AR(1) with $\rho=0.917$ gives $0.326$, because overlap correlations vanish once $ks\ge L$ (lag 12 at $s=5$) while AR(1) correlations never vanish. Second, plugging $\rho_1$ into $W_{\rm eff}=W(1-\rho)/(1+\rho)$ assumes the AR(1) structure; at $s=5$ it returns $0.96$ against $W^{\star}_{\rm eff}=2.99$ from \eqref{eq:vif}, i.e.\ the AR(1) route over-corrects overlapping windows. Section~\ref{sec:results} validates \eqref{eq:var} against the simulation (Figure~\ref{fig:fig7}) and uses it to explain the size inflation of Table~\ref{tab:size22}.
+
+
+The next result makes the over-correction just described precise.
+
+\medskip
+\noindent\textbf{Proposition 2 (overlap bias of the AR(1) effective count).} Fix $L$ and $s<L$, let $\rho_k=\max\{1-ks/L,0\}$ be the correlations of rolling windows built from i.i.d.\ daily returns, and put $\mathrm{VIF}_\infty(L,s)=1+\frac{4}{\pi}\sum_{k=1}^{\lceil L/s\rceil-1}\arcsin(\rho_k)$. Let $W^{\star}_{\rm eff}=W/\mathrm{VIF}$ with $\mathrm{VIF}$ from \eqref{eq:vif} and $W_{\rm eff}^{\rm AR(1)}=W(1-\rho_1)/(1+\rho_1)$. Then, as $W\to\infty$ with $L,s$ fixed,
+\begin{equation}
+\frac{W_{\rm eff}^{\rm AR(1)}}{W^{\star}_{\rm eff}}\;\longrightarrow\;\kappa(L,s)=\mathrm{VIF}_\infty(L,s)\,\frac{1-\rho_1}{1+\rho_1}.
+\label{eq:kappa}
+\end{equation}
+For $L=60$ and $s\in\{20,10,5,1\}$ the limit is $\kappa=0.472,\,0.409,\,0.383,\,0.367$, all below one; at $W=22$ and $s=5$ the ratio is $0.957/2.994=0.320$. Consequently the AR(1) plug-in systematically understates the effective number of windows under overlap, so a test calibrated with it is conservative (Table~\ref{tab:corr}).
+\medskip
+
+\noindent The proof is one line (Appendix~\ref{app:proof}): $\rho_k=0$ beyond $k=\lceil L/s\rceil-1$, so the sum in \eqref{eq:vif} truncates and $\mathrm{VIF}\to\mathrm{VIF}_\infty$; dividing $W_{\rm eff}^{\rm AR(1)}$ by $W^\star_{\rm eff}=\mathrm{VIF}_\infty$ gives \eqref{eq:kappa}. The discrepancy is a population property of the wrong correlation model, not a small-sample accident: an AR(1) decays geometrically, whereas overlap correlations vanish after a finite number of lags. In the empirical application, where observed $IC$ autocorrelations are slightly negative, neither route suggests inflation (Section~\ref{sec:empirical}).
 
 \subsection{Three corrections}
 (a) \textbf{$W_{\rm eff}$ correction}: take the lag-one autocorrelation $\hat\rho$ of the window statistics, apply the Kendall-type de-meaned bias correction $\hat\rho_c=\hat\rho+(1+3\hat\rho)/W$ (clipped to $[0,0.95]$), plug into \eqref{eq:weff}, round, and read the binomial tail. (b) \textbf{AR(1) parametric bootstrap}: simulate $B=199$ Gaussian AR(1) series of length $W$ with coefficient $\hat\rho_c$ and zero mean; $p=(1+\#\{\CWC^*\ge\CWC_{\rm obs}\})/(B+1)$. (c) \textbf{Circular block bootstrap}: resample blocks of the demeaned series $\tilde\theta_w=\theta_w-\bar\theta$ (block length $b=\lceil W^{1/3}\rceil=3$, $B=199$) and compute one-sided $p$ values from the resampled consistency rate. For the AR(1) bootstrap we also report a mid-$p$ version, $p=(\#\{\CWC^*>\CWC_{\rm obs}\}+\tfrac12\#\{\CWC^*=\CWC_{\rm obs}\})/B$, which diagnoses the conservativeness induced by the integer grid.
@@ -146,12 +188,21 @@ where $W^{\star}_{\rm eff}$ is the number of independent windows that would prod
 \subsection{Multiple testing}
 For $K$ candidate signals we apply Benjamini--Hochberg at level $q$ \cite{benjamini1995controlling}, report $\hat\pi_0$ \cite{storey2002direct,storey2004strong}, and compare with raw and BH-adjusted pooled $t$-tests (one-sided, $df=W-1$). FDR and TPR are averaged over $R$ replications with Monte Carlo standard errors $\mathrm{MCSE}=\mathrm{sd}/\sqrt{R}$.
 
+
+\paragraph{What randomization does and does not fix.} Randomized $p$ values are not an ad hoc device; they have an exact property that clarifies when they help.
+
+\medskip
+\noindent\textbf{Proposition 3 (exactness of randomized $p$ values).} Let $T$ be a statistic with null distribution function $F(t)=P_0(T\le t)$ and $F(t-)=P_0(T<t)$, and let $U\sim\mathrm{Unif}(0,1)$ be independent of $T$. Define $p^\ast=F(T-)+U\,[F(T)-F(T-)]$. Then under $H_0$, $p^\ast\sim\mathrm{Unif}(0,1)$ exactly. Consequently, if the null $p$ values are independent (or satisfy PRDS), Benjamini--Hochberg applied to $p^\ast$ controls the FDR at level $\pi_0 q\le q$ \cite{benjamini1995controlling,benjamini2001control}; the proof is in Appendix~\ref{app:proof}.
+\medskip
+
+For the exact binomial $p$ value of a sign count, $p^\ast$ is the usual uniformization; for the parametric bootstrap $F(t-)=G/(B+1)$ and $F(t)=(G+E+1)/(B+1)$, so $p^\ast=(G+U(E+1))/(B+1)$, the formula used in Section~\ref{sec:results}. Proposition~3 isolates the logic behind the empirical ordering of Section~\ref{sec:fdrtpr}. When the underlying test is valid but discrete (exact binomial, AR(1) bootstrap), randomization removes ties and matches the test's own level. When the underlying test is invalid because its null distribution is wrong (the $W_{\rm eff}$ test under overlap, whose size is 0.088--0.172 in Table~\ref{tab:corr}), randomization spreads an already anti-conservative quantity over $(0,1)$ and cannot restore control---which is why its FDR is worse than that of the discrete version. A uniform $p$ value is necessary for BH, not sufficient for the test behind it to be valid.
+
 \section{Simulation Design}
 \label{sec:design}
 
-All parameters were frozen in \texttt{02\_代码/config/params.yaml} before the full grid was run. Window statistics are means of $L$-day i.i.d.\ unit-variance daily returns ($L=1$ gives independent windows). Grid: $W\in\{12,22,36,52\}$; overlap $(L=60,s\in\{60,20,10,5,1\})$; window-level AR(1) $\rho\in\{0.2,0.4,0.6\}$; distributions: normal, standardized $t_5$, GARCH(1,1) with $(\omega,\alpha,\beta)=(0.05,0.10,0.85)$; effect $\delta\in\{0.15,0.25,0.40\}$ (window mean/standard deviation). Null size tables use 20{,}000 replications; mixture settings use $K=100$, $\pi_1=0.10$ (10 true signals) and 1{,}000 replications; correction-size tables use 2{,}000 replications; bootstrap $B=199$, $b=3$. All seeds derive from 20261231. Every simulation number in this paper is produced by \texttt{run\_sim.py} (exact binomial and null size), \texttt{run\_sim\_s3.py} (correction sizes and mixture), \texttt{run\_cscv.py} (CSCV/PBO), \texttt{theory.py} (Proposition~1 checks) and \texttt{power\_plan.py} (power table), with the seeds above; the full grids behind every table are the \texttt{s1*--s6*.csv} files in \texttt{03\_结果/sim/} of the repository.
+All parameters were frozen in \texttt{02\_code/config/params.yaml} before the full grid was run. Window statistics are means of $L$-day i.i.d.\ unit-variance daily returns ($L=1$ gives independent windows). Grid: $W\in\{12,22,36,52\}$; overlap $(L=60,s\in\{60,20,10,5,1\})$; window-level AR(1) $\rho\in\{0.2,0.4,0.6\}$; distributions: normal, standardized $t_5$, GARCH(1,1) with $(\omega,\alpha,\beta)=(0.05,0.10,0.85)$; effect $\delta\in\{0.15,0.25,0.40\}$ (window mean/standard deviation). Null size tables use 20{,}000 replications; mixture settings use $K=100$, $\pi_1=0.10$ (10 true signals) and 1{,}000 replications; correction-size tables use 2{,}000 replications; bootstrap $B=199$, $b=3$. All seeds derive from 20261231. Every simulation number in this paper is produced by \texttt{run\_sim.py} (exact binomial and null size), \texttt{run\_sim\_s3.py} (correction sizes and mixture), \texttt{run\_cscv.py} (CSCV/PBO), \texttt{theory.py} (Proposition~1 checks) and \texttt{power\_plan.py} (power table), with the seeds above; the full grids behind every table are the \texttt{s1*--s6*.csv} files in \texttt{03\_results/sim/} of the repository.
 
-The mixture compares eleven criteria: $\CWC$ thresholds $c\in\{0.60,0.70,0.75,0.80,0.85,0.90\}$; BH on exact binomial $p$; BH on $W_{\rm eff}$ $p$; BH on randomized $W_{\rm eff}$ $p$; BH on AR(1)-bootstrap $p$ (conservative); BH on AR(1)-bootstrap mid-$p$; BH on randomized AR(1)-bootstrap $p$; BH on block-bootstrap $p$; raw pooled $t$ at $p<0.05$; BH on $t$ ($q=0.10$); and $t>3$. BH always uses $q=0.10$. The CSCV/PBO comparison uses $S=8$, $T=176$, $K=100$ and 300 replications (Section~\ref{sec:cscv}).
+The mixture compares eleven criteria: six consistency thresholds $c$ from 0.60 to 0.90 in steps of 0.05; BH ($q=0.10$) applied to the exact binomial, $W_{\rm eff}$, randomized $W_{\rm eff}$, conservative, mid-$p$ and randomized AR(1)-bootstrap, block-bootstrap and pooled-$t$ $p$ values; raw pooled $t$ at $p<0.05$; and $t>3$. The CSCV/PBO comparison uses $S=8$, $T=176$, $K=100$ and 300 replications (Section~\ref{sec:cscv}).
 
 \section{Simulation Results}
 \label{sec:results}
@@ -217,10 +268,11 @@ Table~\ref{tab:corr} and Figure~\ref{fig:fig3} report empirical size at $\alpha=
 \centering
 \caption{Empirical rejection rates of six $p$ values under $H_0$ ($\alpha=0.05$, $W=22$, 2{,}000 replications, $B=199$, $b=3$; nominal level 0.05 for all).}
 \label{tab:corr}
-\small
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
 \begin{tabular}{lcccccc}
 \toprule
-Setting & Exact binomial & $W_{\rm eff}$ & $W_{\rm eff}$ rand. & AR(1) boot (conservative) & AR(1) boot mid-p & Block boot\\
+Setting & Exact binom. & $W_{\rm eff}$ & $W_{\rm eff}$ rand. & AR(1) boot & AR(1) mid-$p$ & Block boot\\
 \midrule
 Independent        & 0.021 & 0.024 & 0.049 & 0.019 & 0.034 & 0.036\\
 Overlap $s=20$     & 0.113 & 0.022 & 0.088 & 0.028 & 0.037 & 0.073\\
@@ -241,7 +293,7 @@ AR(1) $\rho=0.6$   & 0.141 & 0.056 & 0.109 & 0.057 & 0.073 & 0.100\\
 
 \subsection{Mixture: FDR and power}
 \label{sec:fdrtpr}
-Table~\ref{tab:mix} and Figure~\ref{fig:fig4} report $K=100$, $\pi_1=0.10$, $\delta=0.25$ (for $\delta=0.15$ and $0.40$ see \texttt{03\_结果/sim/s3\_mixture.csv}). Under independent windows the 80\% rule has FDR 0.163 and TPR 0.028; BH on exact $p$ gives 0.039/0.010, BH on $t$ gives 0.088/0.030. Under overlap: at $s=20$, the 80\% rule has FDR 0.718, BH on exact $p$ 0.666, BH on $t$ 0.755 (the $t$-test fails as badly because overlapping window means understate its denominator), while $W_{\rm eff}$-BH gives 0.112, block-BH 0.072 and AR(1)-BH 0.000. At $s=5$, the 80\% rule has FDR 0.852, $W_{\rm eff}$-BH still 0.431, AR(1)-BH 0.167, block-BH 0.848 and $t$-BH 0.865. Under AR(1) $\rho=0.4$: 80\% rule 0.582, AR(1)-BH 0.002, block-BH 0.079, $W_{\rm eff}$-BH 0.206.
+Table~\ref{tab:mix} and Figure~\ref{fig:fig4} report $K=100$, $\pi_1=0.10$, $\delta=0.25$ (for $\delta=0.15$ and $0.40$ see \texttt{03\_results/sim/s3\_mixture.csv}). Under independent windows the 80\% rule has FDR 0.163 and TPR 0.028; BH on exact $p$ gives 0.039/0.010, BH on $t$ gives 0.088/0.030. Under overlap: at $s=20$, the 80\% rule has FDR 0.718, BH on exact $p$ 0.666, BH on $t$ 0.755 (the $t$-test fails as badly because overlapping window means understate its denominator), while $W_{\rm eff}$-BH gives 0.112, block-BH 0.072 and AR(1)-BH 0.000. At $s=5$, the 80\% rule has FDR 0.852, $W_{\rm eff}$-BH still 0.431, AR(1)-BH 0.167, block-BH 0.848 and $t$-BH 0.865. Under AR(1) $\rho=0.4$: 80\% rule 0.582, AR(1)-BH 0.002, block-BH 0.079, $W_{\rm eff}$-BH 0.206.
 
 Two points stand out. Dependence breaks more than the consistency rule: $t$-tests fail as well (FDR 0.755--0.865), because correlated window means make their standard errors far too small. And although $W_{\rm eff}$ has acceptable size as a single test (Table~\ref{tab:corr}), its BH FDR reaches 0.43: discrete $p$ values (0.125, 0.25, \ldots) create many ties that violate BH's ordering premise. Whether randomizing the discrete $p$ values repairs this is tested in the next paragraph: it repairs the bootstrap but not $W_{\rm eff}$. The better recommendation is the AR(1) parametric bootstrap (conservative or randomized version; FDR $\le0.002$ and 0.068 under independence, at the cost of power).
 
@@ -253,8 +305,8 @@ Fourth, \textbf{randomized $p$ values: a remedy for the bootstrap, not for $W_{\
 \centering
 \caption{FDR / TPR of eleven criteria under the mixture ($K=100$, $\pi_1=0.10$, $\delta=0.25$, 1{,}000 replications).}
 \label{tab:mix}
-\small
-\setlength{\tabcolsep}{4pt}
+\footnotesize
+\setlength{\tabcolsep}{2.8pt}
 \begin{tabular}{lcccccccc}
 \toprule
  & \multicolumn{2}{c}{Independent} & \multicolumn{2}{c}{Overlap $s=20$} & \multicolumn{2}{c}{Overlap $s=5$} & \multicolumn{2}{c}{AR(1) $\rho=0.4$}\\
@@ -293,7 +345,8 @@ CSCV/PBO \cite{bailey2017probability} is an overfitting measure at another level
 \centering
 \caption{CSCV/PBO comparison ($S=8$, $T=176$, 22 per block, 70 splits; $K=100$; 300 replications; last row: 60 factors $\times$ 176 months of $IC$). $PBO=P(\lambda<0)$; $\bar\omega$ is the mean OOS rank percentile of the IS-best signal (0.5 = uninformative).}
 \label{tab:cscv}
-\small
+\footnotesize
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{lcccc}
 \toprule
 Scenario & Effect $\delta$ & PBO & MCSE & $\bar\omega$\\
@@ -353,7 +406,7 @@ All raw data come from two public endpoints, both accessed on 2026-12-31 and log
 
 \paragraph{Factors and IC.} The 60 factors are transformations of these monthly OHLCV series only and are defined exactly as in Appendix~\ref{app:factors} (five families of 12, 12, 12, 11 and 13). At month-end $t$ each factor uses information up to $t$ only; the target is the cross-sectional Spearman rank correlation ($IC$) between the factor at $t$ and month $t+1$ returns; months with fewer than 30 valid stocks are dropped (average valid stocks per month: 720). Factor-level $t$ statistics use Newey--West with a fixed lag of 6. Windows are 22 calendar months; eight non-overlapping blocks run from 2012-01 to 2026-08, giving $60\times8=480$ factor--window cells. Because direction is unknown we use $\CWC^{\mathrm{abs}}$ with two-sided $p$ values.
 
-\paragraph{Where every number lives.} All empirical tables in this section and Section~\ref{sec:robust} are computed by \texttt{run\_empirical.py} and \texttt{run\_empirical\_all.py} from the raw price file; the per-cell records behind every count appear in \texttt{factor\_block22.csv} and \texttt{factor\_block\_all\_W12/22/36.csv}, and \texttt{empirical\_summary.json} / \texttt{empirical\_all\_summary.json} hold the aggregates quoted in the text (all files in \texttt{03\_结果/empirical/} of the repository).
+\paragraph{Where every number lives.} All empirical tables in this section and Section~\ref{sec:robust} are computed by \texttt{run\_empirical.py} and \texttt{run\_empirical\_all.py} from the raw price file; the per-cell records behind every count appear in \texttt{factor\_block22.csv} and \texttt{factor\_block\_all\_W12/22/36.csv}, and \texttt{empirical\_summary.json} / \texttt{empirical\_all\_summary.json} hold the aggregates quoted in the text (all files in \texttt{03\_results/empirical/} of the repository) The pass-set overlap and the split-sample gate analysis of Section~\ref{sec:gate} are computed by \texttt{run\_gate\_utility.py} and stored as \texttt{gate\_*.csv} and \texttt{gate\_utility.json} in the same folder.
 
 \subsection{IC series at the factor level}
 Thirteen of the 60 factors have Newey--West $|t|$ (lag 6) $\ge3$ and 25 (41.7\%) have $|t|\ge2$; median $|\overline{IC}|$ is 0.0185. The strongest are $skew_{12}$ ($\overline{IC}=-0.0284$, $t=-4.41$), $illiq_3$ ($0.0359$, 4.18), $illiq_{12}$ ($0.0302$, 3.67), $vpc_6$ ($-0.0218$, $-3.51$), $rev_{1m}$ ($0.0371$, 3.34) and $mom_{1m}$ ($-0.0371$, $-3.34$): short-term reversal, illiquidity and negative skew earn higher returns, consistent with the literature (Table~\ref{tab:factors}). The median lag-one autocorrelation of the 60 monthly-$IC$ series is $-0.058$ and only 8.3\% are positive: A-share monthly $IC$ is weakly \emph{negatively} autocorrelated, so with non-overlapping monthly windows the binomial null is slightly conservative rather than inflated. Real data thus land on the AR(1) $\rho<0$ or $\rho=0$ side of Table~\ref{tab:size22}.
@@ -367,13 +420,13 @@ Thirteen of the 60 factors have Newey--West $|t|$ (lag 6) $\ge3$ and 25 (41.7\%)
 \toprule
 Factor & Family & $\overline{IC}$ & IC std & NW $t$ & $ac_1$\\
 \midrule
-$skew_{12}$   & Reversal \& risk & $-0.0284$ & 0.0942 & $-4.41$ & $-0.026$\\
+$skew_{12}$   & Reversal & $-0.0284$ & 0.0942 & $-4.41$ & $-0.026$\\
 $illiq_3$     & Liquidity        & $0.0359$  & 0.1226 & $4.18$  & $-0.072$\\
 $illiq_{12}$  & Liquidity        & $0.0302$  & 0.1171 & $3.67$  & $-0.021$\\
 $vpc_6$       & Liquidity        & $-0.0218$ & 0.1110 & $-3.51$ & $-0.044$\\
-$rev_{1m}$    & Reversal \& risk & $0.0371$  & 0.1829 & $3.34$  & $-0.068$\\
+$rev_{1m}$    & Reversal & $0.0371$  & 0.1829 & $3.34$  & $-0.068$\\
 $mom_{1m}$    & Momentum         & $-0.0371$ & 0.1829 & $-3.34$ & $-0.068$\\
-$rev_{3m}$    & Reversal \& risk & $0.0428$  & 0.1951 & $3.28$  & $-0.058$\\
+$rev_{3m}$    & Reversal & $0.0428$  & 0.1951 & $3.28$  & $-0.058$\\
 $mom_{3m}$    & Momentum         & $-0.0428$ & 0.1951 & $-3.28$ & $-0.058$\\
 \bottomrule
 \end{tabular}
@@ -386,7 +439,8 @@ Table~\ref{tab:empcorr} and Figure~\ref{fig:fig5} show the distribution of $\CWC
 \centering
 \caption{A-share empirical: 60 factors $\times$ 8 blocks of 22 months $=480$ cells, $\CWC^{\mathrm{abs}}$, two-sided. Counts are cells with $p<0.05$; BH at $q=0.10$.}
 \label{tab:empcorr}
-\small
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
 \begin{tabular}{lccccc}
 \toprule
  & 80\% rule & Exact binomial & $W_{\rm eff}$ & Block bootstrap & $t$-test\\
@@ -420,10 +474,11 @@ Two things move. First, signals are much stronger in the wider pool: the median 
 \centering
 \caption{Full A-share universe (4{,}574 stocks, 60 factors) at three block lengths, with the pre-registered top-1000 sample at $W=22$ for reference. $\CWC^{\mathrm{abs}}$ statistics over factor--window cells; binomial null means (s.d.) are 0.613 (0.090), 0.584 (0.066) and 0.566 (0.051) at $W=12,22,36$; ``$\ge$80\%'' counts cells at or above the smallest $k/W$ with two-sided binomial $p\le0.05$ ($k=10/12$, $18/22$, $29/36$), null expectation in parentheses; BH at $q=0.10$.}
 \label{tab:robust}
-\small
+\footnotesize
+\setlength{\tabcolsep}{2.6pt}
 \begin{tabular}{lcccc}
 \toprule
- & $W{=}22$, top-1000 & $W{=}22$, full A & $W{=}12$, full A & $W{=}36$, full A\\
+ & $W{=}22$ top-1000 & $W{=}22$ full A & $W{=}12$, full A & $W{=}36$, full A\\
 \midrule
 Cells                        & 480 & 480 & 840 & 240\\
 $\CWC^{\mathrm{abs}}$ mean   & 0.595 & 0.627 & 0.662 & 0.620\\
@@ -431,12 +486,12 @@ $\CWC^{\mathrm{abs}}$ s.d.   & 0.068 & 0.090 & 0.114 & 0.075\\
 $\ge$80\% obs.\ (exp.)       & 0 (2.08) & 5 (2.08) & 34 (32.4) & 3 (0.1)\\
 $p<0.05$, exact binomial     & 6  & 49  & 117 & 54\\
 $p<0.05$, $W_{\rm eff}$      & 11 & 62  & 80  & 54\\
-$p<0.05$, block bootstrap    & 15 & 61  & 85  & 36\\
+$p<0.05$, block boot.    & 15 & 61  & 85  & 36\\
 $p<0.05$, $t$                & 26 & 124 & 171 & 103\\
-BH rejected, exact binomial  & 0  & 22  & 6   & 28\\
-BH rejected, $W_{\rm eff}$   & 0  & 0   & 0   & 8\\
-BH rejected, block bootstrap & 0  & 0   & 42  & 0\\
-BH rejected, $t$             & 0  & 49  & 41  & 97\\
+BH rej., exact binomial  & 0  & 22  & 6   & 28\\
+BH rej., $W_{\rm eff}$   & 0  & 0   & 0   & 8\\
+BH rej., block boot. & 0  & 0   & 42  & 0\\
+BH rej., $t$             & 0  & 49  & 41  & 97\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -450,54 +505,118 @@ Three readings are honest.
 
 Splitting the eight $W=22$ blocks into the first four (2012-01 to 2019-04) and the last four (2019-05 to 2026-08) leaves the picture unchanged (mean 0.629 and 0.626; 1 and 4 cells at 18/22; 25 and 24 cells with binomial $p<0.05$), so the result is not driven by one regime. With eight blocks the consistency machinery cannot separate signal from noise in either direction; what the wider pool adds is proof that the calibration problem is not an artefact of a quiet sample.
 
+\subsection{What does the gate select? Pass sets and out-of-sample value}
+\label{sec:gate}
+
+A threshold is useful only if it helps to choose signals. We ask two questions a practitioner will ask of any gate: whether the calibrated criteria agree on which cells pass, and whether passing predicts out-of-sample performance. Both analyses were added after the pre-registration and are computed by \texttt{run\_gate\_utility.py} from the same block files as the rest of this section.
+
+\paragraph{Do the criteria agree?} Among the 480 cells of the full A-share panel at $W=22$, the four single-test criteria pass 49 (exact binomial), 62 ($W_{\rm eff}$), 61 (block bootstrap) and 124 ($t$) cells at $p<0.05$; 140 cells pass at least one criterion and 38 pass all four (Table~\ref{tab:overlap}). The count-based criteria agree closely---Jaccard 0.734 between the exact binomial and $W_{\rm eff}$, 0.642 between the exact binomial and the block bootstrap---whereas the $t$-test is much more permissive (124 cells; Jaccard 0.331--0.398 with the sign criteria). The reason is mechanical rather than substantive: a 22-month sign count has coarse support, so the same 18/22 cell may fail the exact threshold and pass on $W_{\rm eff}$ or on the bootstrap. Agreement therefore cannot be read as robustness; disagreement between two count-based criteria is a boundary case of the same weak statistic.
+
+\begin{table}[H]
+\centering
+\caption{Pass-set overlap on the 480 factor--window cells of the full A-share panel ($W=22$; pass $=p<0.05$). Diagonal: number of passing cells; below diagonal: Jaccard index $|\mathcal P_i\cap\mathcal P_j|/|\mathcal P_i\cup\mathcal P_j|$; above diagonal: intersection counts. Union of all four: 140 cells; intersection of all four: 38.}
+\label{tab:overlap}
+\small
+\begin{tabular}{lcccc}
+\toprule
+ & Exact binomial & $W_{\rm eff}$ & Block bootstrap & $t$-test\\
+\midrule
+Exact binomial  & 49  & 47 & 43 & 43\\
+$W_{\rm eff}$   & 0.734 & 62 & 47 & 53\\
+Block bootstrap & 0.642 & 0.618 & 61 & 49\\
+$t$-test        & 0.331 & 0.398 & 0.360 & 124\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Does passing predict out of sample?} We split the eight blocks into screening blocks 1--4 (2012-01 to 2019-04) and validation blocks 5--8 (2019-05 to 2026-08). A factor passes a gate if at least one of its four screening blocks has $p<0.05$ under that criterion; its outcome is the validation-period mean $IC$ signed by the screening-period mean $IC$, so that a two-sided gate is turned into a directional bet using screening information only. Table~\ref{tab:gate} reports the comparison on the full A-share panel. Passing factors have higher validation outcomes than failing ones under every criterion: 0.0511 against 0.0349 for the exact binomial (difference 0.0162, permutation $p=0.0057$), 0.0495 against 0.0323 for $W_{\rm eff}$ ($0.0172$, $p=0.0028$), 0.0511 against 0.0345 for the block bootstrap ($0.0166$, $p=0.0063$), and 0.0491 against 0.0240 for the $t$-test ($0.0251$, $p<0.0001$). In the pre-registered top-1000 pool only 3--12 factors pass, the differences are smaller (0.004--0.015), and permutation $p$ ranges from below 0.001 ($t$-test, 12 pass) to 0.60 (exact binomial, 3 pass).
+
+\begin{table}[H]
+\centering
+\caption{Does passing a gate predict the next four blocks? Full A-share panel ($W=22$), screening $=$ blocks 1--4 (2012-01 to 2019-04), validation $=$ blocks 5--8 (2019-05 to 2026-08). Outcome: validation mean $IC$ signed by the screening mean $IC$. Diff $=$ pass minus fail; permutation $p$: two-sided, 20{,}000 relabellings. $\gamma$: coefficient of the gate dummy in the regression of the outcome on screening $|\overline{IC}|$ and the dummy (OLS, HC1 $t$ in parentheses).}
+\label{tab:gate}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcccccc}
+\toprule
+Criterion & Pass & OOS pass & OOS fail & Diff & $p_{\rm perm}$ & $\gamma$ ($t$)\\
+\midrule
+Exact binomial  & 20 & 0.0511 & 0.0349 & 0.0162 & 0.0057 & $-0.0078$ ($-2.24$)\\
+$W_{\rm eff}$   & 28 & 0.0495 & 0.0323 & 0.0172 & 0.0028 & $-0.0011$ ($-0.35$)\\
+Block bootstrap & 21 & 0.0511 & 0.0345 & 0.0166 & 0.0063 & $-0.0022$ ($-0.60$)\\
+$t$-test        & 39 & 0.0491 & 0.0240 & 0.0251 & $<0.0001$ & $-0.0026$ ($-0.69$)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two facts qualify the optimistic reading. First, the screening-period mean $IC$ does nearly all of the work: its absolute value ranks factors by validation outcome with Spearman correlation 0.907, against 0.527 for the screening consistency itself. A gate that selects on a screening test is therefore largely selecting high-$|\overline{IC}|$ factors. Second, when the validation outcome is regressed on screening $|\overline{IC}|$ and a gate dummy, the gate coefficient is zero or negative---$-0.0078$ ($t=-2.24$) for the exact binomial, $-0.0011$ ($t=-0.35$) for $W_{\rm eff}$, $-0.0022$ ($t=-0.60$) for the block bootstrap, $-0.0026$ ($t=-0.69$) for the $t$-test---so conditional on the screening estimate, crossing the gate carries no incremental information about out-of-sample $IC$; if anything, the exact-binomial gate carries a small winner's-curse discount.
+
+The gate is thus a filter on the level of the signal, not a certificate of persistence. This is not an argument against thresholds: a screen that selects factors with larger past and future $IC$ can be useful. But its value comes from the magnitude screen, and reporting calibrated $p$ values is about the honesty of the filter, not about creating information that the screening estimate does not contain.
+
 \subsection{Discussion}
 The empirical exercise is not a verdict on factor research; it provides a calibrated yardstick. On non-overlapping monthly windows with negative $IC$ autocorrelation, the 80\% rule does not inflate false positives, but its power is so low that it finds nothing. The real danger is treating consistency computed on rolling (overlapping) windows as independent evidence: a nominal 0.0022 rule then has actual size up to 0.2--0.4. Under the ``22 monthly windows'' convention the risk is power, not false discovery: report $W$ and the exact binomial $p$ alongside any consistency figure, and drop the ``80\%'' slogan that is divorced from $W$.
 
 \section{Discussion, Limitations and Practical Guidance}
 \label{sec:discussion}
 
-A complementary tool is CSCV/PBO: it diagnoses overfitting of the \emph{selection procedure} (whether the IS-best stays near the top OOS) rather than gating individual signals. In our empirical data PBO$=0$ while the consistency rule passes 0/480, precisely because the two answer different questions; under dependence PBO also becomes optimistic (null 0.497$\to$0.405), though far less than the size explosion of the consistency rule.
+The criterion is neither useless nor self-certifying: it is a one- or two-sided sign test on a small number of windows, and its properties are those of a test whose sample size is $W$. Once written that way, the practical questions have definite answers.
 
-\paragraph{Rules for practitioners.} From Tables~\ref{tab:critical}, \ref{tab:size22}, \ref{tab:corr} and \ref{tab:guide}:
+\paragraph{What the criterion is, and is not.} A complementary tool is CSCV/PBO: it diagnoses overfitting of the \emph{selection procedure} (whether the IS-best stays near the top OOS) rather than gating individual signals. In our empirical data PBO$=0$ while the consistency rule passes 0/480, precisely because the two answer different questions; under dependence PBO also becomes optimistic (null 0.497$\to$0.405), though far less than the size explosion of the consistency rule. Nor is a calibrated gate a selection engine: Section~\ref{sec:gate} shows that once the screening $|\overline{IC}|$ is controlled for, passing a gate carries no incremental out-of-sample information.
+
+\paragraph{Rules for practitioners.} From Tables~\ref{tab:critical}, \ref{tab:size22}, \ref{tab:corr}, \ref{tab:gate} and \ref{tab:checklist}, and from Propositions~1--3:
 \begin{enumerate}
 \item always report $W$ together with the exact binomial $p$ (one-sided if the direction is pre-specified, two-sided otherwise);
 \item look up the threshold by $W$ rather than using a fixed 80\%;
-\item if windows overlap or window statistics have $\rho>0.2$, estimate $W_{\rm eff}$ from \eqref{eq:weff} or use the AR(1) parametric bootstrap, and avoid overlapping windows in the first place;
-\item for $\rho>0.9$ do not use the consistency criterion---$W_{\rm eff}\approx1$ and no meaningful threshold exists.
+\item diagnose dependence before choosing a correction: compute $\hat\rho_1$ of the window statistics and, for overlapping windows, $W^\star_{\rm eff}$ from \eqref{eq:vif} (Proposition~1); remember that the AR(1) plug-in \eqref{eq:weff} over-corrects overlap by the factor $\kappa(L,s)$ of Proposition~2;
+\item if $\rho>0.2$ or windows overlap, use the AR(1) parametric bootstrap; keep mid-$p$ and randomized $p$ as sensitivity analyses (Proposition~3), and never report $W_{\rm eff}$ alone---its randomized version is worse, not better;
+\item for $\rho>0.9$ or $s\le L/10$ do not use the consistency criterion---$W_{\rm eff}\approx1$ and no meaningful threshold exists;
+\item under multiple testing, report $K$, $\hat\pi_0$, the BH level $q$ and which $p$ value BH was applied to; prefer randomized $p$ values to break ties and the conservative bootstrap as the default;
+\item report power: at $W=22$ the calibrated rule has power 0.16 at $\delta=0.25$ (Table~\ref{tab:power}); choose $W$ from Table~\ref{tab:power} before seeing the data.
 \end{enumerate}
 
 \begin{table}[H]
 \centering
-\caption{Look-up thresholds $c^*$ (one-sided $\alpha=0.05$; $\alpha=0.01$ in parentheses), implied by simulated null distributions (20{,}000 replications). Dependence rows are shown for $W=22$; other $W$ in Appendix Table~\ref{tab:fullsize}.}
-\label{tab:guide}
-\small
-\begin{tabular}{lccc}
+\caption{Reporting checklist for a cross-window consistency claim.}
+\label{tab:checklist}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{0.15\textwidth}p{0.44\textwidth}p{0.32\textwidth}}
 \toprule
- & $W=12$ & $W=22$ & $W=36$\\
+Item & What to report & Why\\
 \midrule
-Independent                           & 0.833 (0.917) & 0.727 (0.773) & 0.667 (0.722)\\
-AR(1) $\rho=0.4$                      & -- & 0.773 (0.864) & --\\
-AR(1) $\rho=0.6$                      & -- & 0.818 (0.955) & --\\
-Overlap $s=20$ ($L=60$, $\rho=0.667$) & 0.917 (1.000) & 0.818 (0.909) & 0.750 (0.806)\\
-Overlap $s=5$ ($\rho=0.917$)          & 1.000 (1.000) & 1.000 (1.000) & 0.917 (1.000)\\
+Design & $W$, $L$, step $s$, definition of $\theta_w$, overlap or not & thresholds depend on $W$; overlap drives size (Tables~\ref{tab:critical}, \ref{tab:size22})\\
+Statistic & $\CWC^+$ or $\CWC^{\mathrm{abs}}$, observed $k/W$, threshold $c$ & one- and two-sided differ by a factor of 2 (Section~\ref{sec:method})\\
+Null $p$ & exact binomial $p$, one- or two-sided; simulation/bootstrap version & exact $p$ is the benchmark (Section~\ref{sec:method})\\
+Dependence & $\hat\rho_1$ of $\theta_w$; overlap? $W_{\rm eff}$, $W^\star_{\rm eff}$, VIF & decides which correction applies (Propositions~1--2)\\
+Correction & AR(1) bootstrap $p$ (default); mid-$p$ and randomized $p$ as sensitivity; block bootstrap only if $W\ge20$ & restores size in moderate dependence only (Table~\ref{tab:corr})\\
+Multiplicity & $K$, $\hat\pi_0$, BH $q$, and which $p$ value BH uses & BH's premise; discrete ties (Table~\ref{tab:mix})\\
+Power & power at $W$ or $W$ needed for 80\% at a plausible $\delta$ & $W=22$ cannot detect $\delta=0.25$ (Table~\ref{tab:power})\\
+Selection & if used as a gate, report out-of-sample performance against the screening estimate & the gate adds nothing beyond screening $|\overline{IC}|$ (Table~\ref{tab:gate})\\
 \bottomrule
 \end{tabular}
 \end{table}
 
+\paragraph{Choosing $W$.} Because power is read off a binomial tail, $W$ must be chosen before the data are seen. Table~\ref{tab:power} is a planning device: detecting $\delta=0.25$ with 80\% power requires $W=160$ windows, i.e.\ 13.3 years of non-overlapping monthly data, at which point the calibrated threshold is $c^*=0.57$. Overlapping windows do not buy power---they buy dependence; with $s=L/12$ the variance-consistent count of 22 windows is about three.
+
 \paragraph{Limitations.}
 \begin{enumerate}
-\item Simulations cover $W\le52$, a single window length $L=60$ and Gaussian AR(1)/GARCH dependence; real dependence may be richer (breaks, regimes), but the direction is unchanged.
-\item The empirical pool---currently listed, top 1{,}000 by float capitalisation, no ST exclusion, 985 usable---carries survivorship and selection bias, and includes price--volume factors only.
+\item Simulations cover $W\le52$, a single window length $L=60$ and stationary Gaussian AR(1)/GARCH dependence; real dependence may be richer (breaks, regimes), but the direction is unchanged.
+\item The empirical pool---currently listed, top 1{,}000 by float capitalisation, no ST exclusion, 985 usable---carries survivorship and selection bias; the full-A replication (4{,}574 of 5{,}225) mitigates but does not eliminate it, and all factors are price--volume factors with no fundamentals.
 \item The empirical part uses $\CWC^{\mathrm{abs}}$ rather than $\CWC^{+}$; the two nulls differ by a factor of two and conclusions are unchanged.
+\item The gate evaluation of Section~\ref{sec:gate} is post hoc, uses one market and 60 factors, and its permutation test treats the 60 factors as exchangeable, which is only approximately true; it should be read as a descriptive check of selection value, not as a pre-registered test.
 \item We make no claim about how widespread the consistency heuristic is in the literature; it is an internal protocol whose statistical properties we study.
+\item The randomized-$p$ guarantee is exact only when the base test is valid; under heavy overlap none of the tests considered is correctly sized, and randomization cannot repair that (Section~\ref{sec:fdrtpr}).
 \end{enumerate}
 
-\paragraph{Deviations from the pre-registration.} The pre-registration (\texttt{05\_记录/preregistration.md}) was written before the full grid ran. One definitional change was made and logged in \texttt{params.yaml}: the empirical part switched from $\CWC^+$ to $\CWC^{\mathrm{abs}}$ because factor directions cannot be pre-specified. The AR(1) bootstrap, planned as the main correction, turned out to work for moderate but not heavy dependence; we therefore report methods side by side and recommend a diagnostic-then-look-up procedure rather than a single method. Four analyses were added after the pre-registration and are reported as such: Proposition~1, the randomized-$p$ variants of Table~\ref{tab:mix}, the power table (Table~\ref{tab:power}) and the full-share robustness check (Section~\ref{sec:robust}); none alters a pre-registered endpoint. The robustness check was cut short at 4{,}574 of 5{,}225 symbols by endpoint throttling (Section~\ref{sec:robust}), and all additions are logged in \texttt{params.yaml} (\texttt{addendum\_v2}).
+\begin{sloppypar}
+\paragraph{Deviations from the pre-registration.} The pre-registration (\texttt{05\_records/preregistration.md}) was written before the full grid ran. One definitional change was made and logged in \texttt{params.yaml}: the empirical part switched from $\CWC^+$ to $\CWC^{\mathrm{abs}}$ because factor directions cannot be pre-specified. The AR(1) bootstrap, planned as the main correction, turned out to work for moderate but not heavy dependence; we therefore report methods side by side and recommend a diagnostic-then-look-up procedure rather than a single method. Earlier additions---Proposition~1, the randomized-$p$ variants of Table~\ref{tab:mix}, the power table (Table~\ref{tab:power}) and the full-share robustness check (Section~\ref{sec:robust})---were reported as such in the first version. This version adds Proposition~2, Proposition~3, the split-sample gate evaluation (Section~\ref{sec:gate}), the reporting checklist (Table~\ref{tab:checklist}) and the notation and factor-level appendices; none alters a pre-registered endpoint. The robustness check was cut short at 4{,}574 of 5{,}225 symbols by endpoint throttling (Section~\ref{sec:robust}). All additions are logged in \texttt{params.yaml} (\texttt{addendum\_v2} and \texttt{addendum\_v3}).
+
+\end{sloppypar}
 
 \section{Conclusion}
 \label{sec:conclusion}
 
-``Cross-window consistency $\ge80\%$'' is not a self-contained criterion: it is a binomial test indexed by the number of windows, with an implicit independence assumption. Moving $W$ from 8 to 52 changes the $p$ value of the same 80\% by four orders of magnitude; rolling 60-day windows every 5 days makes its actual size 88 times nominal; AR(1) persistence of $\rho=0.6$ makes it 22 times nominal. Corrections rescue moderate dependence but not heavy overlap; and in the 480 factor--window cells of the pre-registered top-1000 sample not one reaches 18/22, showing that at 22 monthly windows the rule cannot separate strong factors from noise; widening the pool to 4{,}574 stocks yields 5 cells at 18/22 and 22 naive BH discoveries, none of which survives the dependence-robust $p$ values, so neither zero nor non-zero counts at this granularity are informative. A more robust practice is to report $W$ and exact binomial $p$ values, avoid overlapping windows, apply BH or permutation $p$ values under multiple testing, and prefer mean-based tests that are more robust to dependence over sign-count rules.
+``Cross-window consistency $\ge80\%$'' is not a self-contained criterion: it is a binomial test indexed by the number of windows, with an implicit independence assumption. Moving $W$ from 8 to 52 changes the $p$ value of the same 80\% by four orders of magnitude; rolling 60-day windows every 5 days makes its actual size 88 times nominal; AR(1) persistence of $\rho=0.6$ makes it 22 times nominal. Corrections rescue moderate dependence but not heavy overlap; and in the 480 factor--window cells of the pre-registered top-1000 sample not one reaches 18/22, showing that at 22 monthly windows the rule cannot separate strong factors from noise; widening the pool to 4{,}574 stocks yields 5 cells at 18/22 and 22 naive BH discoveries, none of which survives the dependence-robust $p$ values, so neither zero nor non-zero counts at this granularity are informative. A more robust practice is to report $W$ and exact binomial $p$ values, avoid overlapping windows, apply BH or permutation $p$ values under multiple testing, and prefer mean-based tests that are more robust to dependence over sign-count rules. Nor does a calibrated gate add selection value beyond the screening estimate: once screening $|\overline{IC}|$ is controlled for, passing it carries no incremental out-of-sample information (Section~\ref{sec:gate}).
 
 \section*{Declaration of competing interest}
 The author declares that he has no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
@@ -512,19 +631,39 @@ During the preparation of this work the author used an AI writing assistant to d
 This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
 
 \section*{Data availability}
-No proprietary data were used. The stock universe comes from Sina Finance's public quote endpoint (\texttt{hs\_a} snapshot, 5{,}225 symbols) and monthly back-adjusted prices from Tencent's public kline endpoint (\texttt{fqkline}, \texttt{hfq}); both were accessed on 2026-12-31 and the exact URLs and parameters are logged in \texttt{sources.md}. All simulation code, derived data, figure data and result tables are included in the replication package (\texttt{06\_复现包/B1\_replication.zip}) and are publicly available at \url{https://github.com/1egend-A/Maths/tree/main/B1\_consistency\_paper}; \texttt{02\_代码/run\_all.py} reruns the entire analysis.
+\begin{sloppypar}
+No proprietary data were used. The stock universe comes from Sina Finance's public quote endpoint (\texttt{hs\_a} snapshot, 5{,}225 symbols) and monthly back-adjusted prices from Tencent's public kline endpoint (\texttt{fqkline}, \texttt{hfq}); both were accessed on 2026-12-31 and the exact URLs and parameters are logged in \texttt{sources.md}. All simulation code, derived data, figure data and result tables are included in the replication package (\texttt{06\_package/B1\_replication.zip}) and are publicly available at \url{https://github.com/1egend-A/Maths/tree/main/B1\_consistency\_paper}; \texttt{02\_code/run\_all.py} reruns the entire analysis.
 
+\end{sloppypar}
 \bibliographystyle{elsarticle-num}
 \bibliography{refs}
 
 \appendix
-\section{Proof of Proposition~1}
+\section{Proofs of Propositions 1--3}
 \label{app:proof}
 
+\subsection*{Proposition 1}
 Write $\CWC^+=\frac12+\frac{1}{2W}\sum_{w=1}^W s_w$ with $s_w=\mathrm{sign}(\theta_w)$. Then
 $\mathrm{Var}(\CWC^+)=\frac{1}{4W^2}\sum_{w,w'}\mathbb{E}[s_ws_{w'}]$, and with $\mathbb{E}s_w^2=1$ and stationarity $g_k=\mathbb{E}[s_ws_{w+k}]$,
 $\sum_{w,w'}\mathbb{E}[s_ws_{w'}]=W+2\sum_{k=1}^{W-1}(W-k)g_k$.
 For a pair of centred Gaussian variables $(X,Y)$ with correlation $\rho$, write $X=U$ and $Y=\rho U+\sqrt{1-\rho^2}\,V$ with independent standard normals $U,V$. The signs agree unless $U$ and $Y$ have opposite signs; the orthant probability of a bivariate normal gives $P(X>0,Y>0)=\frac14+\frac{1}{2\pi}\arcsin\rho$, hence $P(\mathrm{sign}\,X=\mathrm{sign}\,Y)=\frac12+\frac{1}{\pi}\arcsin\rho$ and $g(\rho)=2P(\text{agree})-1=\frac{2}{\pi}\arcsin\rho$ \cite{sheppard1899application}. Substituting $g_k=(2/\pi)\arcsin(\rho_k)$ and dividing by $4W^2$ gives \eqref{eq:var}. $\square$
+
+\subsection*{Proposition 2}
+From \eqref{eq:vif}, $\mathrm{VIF}=1+\frac{4}{\pi W}\sum_{k=1}^{W-1}(W-k)\arcsin(\rho_k)$. With $\rho_k=\max\{1-ks/L,0\}$ all terms with $k\ge\lceil L/s\rceil$ vanish, so for $W>K:=\lceil L/s\rceil-1$,
+\[
+\begin{aligned}
+\mathrm{VIF}&=1+\frac{4}{\pi}\sum_{k=1}^{K}\Big(1-\frac{k}{W}\Big)\arcsin(\rho_k)\\
+&\xrightarrow[W\to\infty]{}\;1+\frac{4}{\pi}\sum_{k=1}^{K}\arcsin(\rho_k)=\mathrm{VIF}_\infty(L,s).
+\end{aligned}
+\]
+Hence $W^\star_{\rm eff}/W=1/\mathrm{VIF}\to1/\mathrm{VIF}_\infty$ and $W_{\rm eff}^{\rm AR(1)}/W=(1-\rho_1)/(1+\rho_1)$, so their ratio tends to $\kappa(L,s)$ in \eqref{eq:kappa}. For $L=60$, $s=5$ one has $K=11$, $\mathrm{VIF}_\infty=8.820$ and $\kappa=8.820\times(5/115)=0.383$; the other three cases are direct evaluations. $\square$
+
+\subsection*{Proposition 3}
+Let $T$ take values $t_1<t_2<\cdots$ with $p_j=P_0(T=t_j)>0$, $F_j=F(t_j)=\sum_{l\le j}p_l$ and $F_0=0$. Given $T=t_j$, $p^\ast=F_{j-1}+U\,p_j$ is uniform on $(F_{j-1},F_j]$. For any $\alpha\in(0,1)$, let $j(\alpha)=\min\{j:F_j\ge\alpha\}$. Then
+\[
+P(p^\ast\le\alpha)=\sum_{j<j(\alpha)}p_j+p_{j(\alpha)}\frac{\alpha-F_{j(\alpha)-1}}{p_{j(\alpha)}}=F_{j(\alpha)-1}+(\alpha-F_{j(\alpha)-1})=\alpha,
+\]
+so $p^\ast\sim\mathrm{Unif}(0,1)$. With $U$ independent across tests, the null $p^\ast$ are i.i.d.\ uniform, and BH at level $q$ controls the FDR at $\pi_0 q$ \cite{benjamini1995controlling}; the PRDS extension is in \cite{benjamini2001control}. For the parametric bootstrap, $F(t-)=G/(B+1)$ and $F(t)=(G+E+1)/(B+1)$ yield $p^\ast=(G+U(E+1))/(B+1)$. $\square$
 
 \section{Pilot versus Full-Grid Results}
 \label{app:pilot}
@@ -551,7 +690,7 @@ AR(1) 0.4, exact binomial     & 0.0780 & 0.066\\
 
 \section{Full Null-Distribution Table}
 \label{app:full}
-Table~\ref{tab:fullsize} reports the 25 null settings (20{,}000 replications) from \texttt{03\_结果/sim/s2\_null\_size.csv}.
+Table~\ref{tab:fullsize} reports the 25 null settings (20{,}000 replications) from \texttt{03\_results/sim/s2\_null\_size.csv}.
 
 \begin{table}[H]
 \centering
@@ -587,6 +726,43 @@ garch & 22; $s=5$ & 0.00217 & 0.1925 & 88.6 & 1.000 & 1.000\\
 \end{tabular}
 \end{table}
 
+\section{Notation and the randomization algorithm}
+\label{app:notation}
+
+Table~\ref{tab:notation} collects the symbols used throughout; the list below states the randomized $p$ value of Proposition~3 in the form implemented in \texttt{criteria.py}.
+
+\begin{table}[H]
+\centering
+\caption{Symbols used in the paper.}
+\label{tab:notation}
+\small
+\begin{tabular}{ll}
+\toprule
+Symbol & Meaning\\
+\midrule
+$W$ & number of windows (window statistics)\\
+$L$, $s$ & window length and step (days); $s<L$ means overlap\\
+$\theta_w$ & window statistic (monthly $IC$ or mean long--short return)\\
+$K^+$ & number of windows with $\theta_w>0$\\
+$\CWC^+$, $\CWC^{\mathrm{abs}}$ & one-sided and two-sided consistency\\
+$c$, $k=\lceil cW\rceil$ & threshold and required sign count\\
+$\rho_k$ & correlation of window statistics at lag $k$\\
+$\mathrm{VIF}$, $W^{\star}_{\rm eff}$ & variance inflation factor and $W/\mathrm{VIF}$ (\eqref{eq:vif})\\
+$W_{\rm eff}^{\rm AR(1)}$, $\kappa(L,s)$ & AR(1) plug-in and its overlap bias factor (Proposition~2)\\
+$B$, $b$ & bootstrap draws (199) and block length ($\lceil W^{1/3}\rceil$)\\
+$K$, $\pi_0$, $q$ & number of candidates, null proportion, BH level\\
+$\delta$ & window-level effect $\mathbb{E}[\theta_w]/\mathrm{sd}(\theta_w)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent\textbf{Randomized $p$ value (Proposition~3).} Given a statistic $t$, its null distribution $F$, and $U\sim\mathrm{Unif}(0,1)$:
+\begin{enumerate}
+\item compute $F(t-)=P_0(T<t)$ and $F(t)=P_0(T\le t)$; for the binomial tail of $K^+$ these are $F(t-)=P(\mathrm{Bin}(W,\frac12)>K^+)$ and $F(t)=P(\mathrm{Bin}(W,\frac12)\ge K^+)$;
+\item draw $U$ and set $p^\ast=F(t-)+U[F(t)-F(t-)]$;
+\item for the parametric bootstrap, replace $F(t-)$ and $F(t)$ by $G/(B+1)$ and $(G+E+1)/(B+1)$, where $G=\#\{T^\ast>t\}$ and $E=\#\{T^\ast=t\}$.
+\end{enumerate}
+
 \section{Factor Definitions}\label{app:factors}
 Table~\ref{tab:factordef} lists all 60 factors exactly as computed by \texttt{run\_empirical.py} (\texttt{build\_factors()}); every factor is a transformation of the monthly OHLCV panel of Section~\ref{sec:data} and nothing else.
 
@@ -602,7 +778,7 @@ Factor & Definition\\
 \endhead
 \bottomrule
 \endfoot
-\multicolumn{2}{l}{\textit{Momentum / trend}}\\
+\multicolumn{2}{l}{\textit{Momentum}}\\
 \quad \texttt{mom$_{nm}$, $n\in\{1,3,6,12,24\}$} & $P_t/P_{t-n}-1$\\
 \quad \texttt{mom$_{12\_1}$} & $P_{t-1}/P_{t-13}-1$ (skip the most recent month)\\
 \quad \texttt{mom$_{6\_1}$} & $P_{t-1}/P_{t-7}-1$\\
@@ -637,7 +813,7 @@ Factor & Definition\\
 \quad \texttt{close\_pos$_{1}$, close\_pos$_{12}$} & $(P-L)/(H-L)$; its 12-month mean\\
 \quad \texttt{mdd$_{n}$, $n\in\{6,12\}$} & $P_t/\max_n P-1$ (drawdown)\\
 \addlinespace[2pt]
-\multicolumn{2}{l}{\textit{Market linkage}}\\
+\multicolumn{2}{l}{\textit{Market}}\\
 \quad \texttt{beta$_{12}$} & 12-month rolling beta against the market return\\
 \quad \texttt{corr\_mkt$_{12}$} & 12-month rolling correlation with the market return\\
 \quad \texttt{idio\_vol$_{12}$} & $\mathrm{vol}_{12m}\sqrt{1-\rho_{\rm mkt}^2}$\\
@@ -652,7 +828,86 @@ Factor & Definition\\
 \smallskip\noindent\footnotesize $P,O,H,L,V$: month-end close, open, high, low, volume (back-adjusted); $r$: monthly return; $n$: look-back in months; ``market is the equal-weighted mean of panel returns. Definitions follow \texttt{build\_factors()} in \texttt{run\_empirical.py}; family assignment matches \texttt{factor\_list.csv} (12 + 12 + 12 + 11 + 13 $=$ 60 factors).
 \end{longtable}
 
+\section{Full factor-level results}
+\label{app:factorfull}
+Table~\ref{tab:factorfull} reports all 60 factors of the pre-registered top-1000 panel: mean monthly rank $IC$, Newey--West $t$ (lag 6), the full-sample sign share $\CWC^+_{\rm full}=K^+/179$, and the two-sided exact binomial $p$ value of that sign count. Families follow Appendix~\ref{app:factors}. These full-sample tests are descriptive; Section~\ref{sec:empirical} uses the eight 22-month blocks and the two-sided $\CWC^{\mathrm{abs}}$.
+
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}llcccc@{}}
+\caption{All 60 factors, pre-registered top-1000 panel ($T=179$ monthly IC observations). $\CWC^+_{\rm full}$ is the share of positive-IC months; the last column is the two-sided exact binomial $p$ value of the sign count.}\label{tab:factorfull}\\
+\toprule
+Factor & Family & $\overline{IC}$ & NW $t$ & $\CWC^+_{\rm full}$ & two-sided $p$\\
+\midrule
+\endfirsthead
+\toprule
+Factor & Family & $\overline{IC}$ & NW $t$ & $\CWC^+_{\rm full}$ & two-sided $p$\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+mom\_1m & Momentum & -0.0371 & -3.34 & 0.4525 & 0.2316\\
+mom\_3m & Momentum & -0.0428 & -3.28 & 0.4469 & 0.1783\\
+mom\_6m & Momentum & -0.0185 & -1.19 & 0.5028 & 1.0000\\
+mom\_12m & Momentum & -0.0002 & -0.01 & 0.5363 & 0.3698\\
+mom\_24m & Momentum & -0.0133 & -0.93 & 0.5196 & 0.6539\\
+mom\_12\_1 & Momentum & 0.0046 & 0.34 & 0.5307 & 0.4549\\
+mom\_6\_1 & Momentum & 0.0131 & 1.05 & 0.5196 & 0.6539\\
+ret\_accel & Momentum & -0.0218 & -1.62 & 0.4358 & 0.0998\\
+ma\_dev\_6 & Momentum & -0.0426 & -2.94 & 0.4581 & 0.2954\\
+ma\_dev\_12 & Momentum & -0.0180 & -1.16 & 0.5307 & 0.4549\\
+ma\_dev\_24 & Momentum & -0.0172 & -1.08 & 0.5475 & 0.2316\\
+price\_pos\_12 & Momentum & -0.0016 & -0.11 & 0.5251 & 0.5500\\
+rev\_1m & Reversal & 0.0371 & 3.34 & 0.5475 & 0.2316\\
+rev\_3m & Reversal & 0.0428 & 3.28 & 0.5531 & 0.1783\\
+vol\_3m & Reversal & -0.0186 & -1.70 & 0.4469 & 0.1783\\
+vol\_6m & Reversal & -0.0187 & -1.61 & 0.4581 & 0.2954\\
+vol\_12m & Reversal & -0.0256 & -1.90 & 0.4581 & 0.2954\\
+vol\_24m & Reversal & -0.0321 & -2.21 & 0.4358 & 0.0998\\
+downside\_vol\_12 & Reversal & -0.0148 & -1.11 & 0.4358 & 0.0998\\
+skew\_12 & Reversal & -0.0284 & -4.41 & 0.3687 & 0.0005\\
+kurt\_12 & Reversal & -0.0115 & -2.32 & 0.4637 & 0.3698\\
+max\_ret\_3m & Reversal & -0.0384 & -3.28 & 0.4302 & 0.0725\\
+max\_ret\_12m & Reversal & -0.0264 & -2.15 & 0.4581 & 0.2954\\
+min\_ret\_12m & Reversal & 0.0110 & 0.88 & 0.5251 & 0.5500\\
+vratio\_1\_12 & Liquidity & -0.0303 & -3.24 & 0.3966 & 0.0070\\
+vratio\_3\_12 & Liquidity & -0.0269 & -2.96 & 0.4078 & 0.0165\\
+logvol\_std\_12 & Liquidity & -0.0287 & -2.93 & 0.3966 & 0.0070\\
+illiq\_12 & Liquidity & 0.0302 & 3.67 & 0.6034 & 0.0070\\
+illiq\_3 & Liquidity & 0.0359 & 4.18 & 0.6034 & 0.0070\\
+amt\_chg\_12 & Liquidity & -0.0244 & -3.14 & 0.4246 & 0.0517\\
+amt\_chg\_1 & Liquidity & -0.0142 & -1.90 & 0.4581 & 0.2954\\
+obv\_12 & Liquidity & -0.0011 & -0.10 & 0.5251 & 0.5500\\
+upvol\_6 & Liquidity & -0.0133 & -1.16 & 0.4860 & 0.7651\\
+upvol\_12 & Liquidity & -0.0016 & -0.14 & 0.5363 & 0.3698\\
+vpc\_12 & Liquidity & -0.0241 & -3.03 & 0.4469 & 0.1783\\
+vpc\_6 & Liquidity & -0.0218 & -3.51 & 0.4525 & 0.2316\\
+amt\_ratio\_1\_12 & Range & -0.0328 & -2.93 & 0.4022 & 0.0108\\
+logvol\_cv\_12 & Range & -0.0290 & -2.99 & 0.4078 & 0.0165\\
+hl\_range\_1 & Range & -0.0238 & -1.92 & 0.4358 & 0.0998\\
+hl\_range\_12 & Range & -0.0292 & -1.83 & 0.4469 & 0.1783\\
+gap\_open\_1 & Range & -0.0161 & -2.29 & 0.4022 & 0.0108\\
+upper\_shadow\_12 & Range & -0.0345 & -2.44 & 0.4413 & 0.1347\\
+lower\_shadow\_12 & Range & -0.0163 & -1.08 & 0.4693 & 0.4549\\
+close\_pos\_1 & Range & -0.0100 & -0.85 & 0.4972 & 1.0000\\
+close\_pos\_12 & Range & 0.0160 & 1.16 & 0.5363 & 0.3698\\
+mdd\_12 & Range & -0.0007 & -0.05 & 0.5475 & 0.2316\\
+mdd\_6 & Range & -0.0244 & -1.92 & 0.4972 & 1.0000\\
+beta\_12 & Market & -0.0050 & -0.42 & 0.5028 & 1.0000\\
+corr\_mkt\_12 & Market & 0.0133 & 1.38 & 0.5363 & 0.3698\\
+idio\_vol\_12 & Market & -0.0290 & -2.32 & 0.4413 & 0.1347\\
+rel\_str\_12 & Market & -0.0002 & -0.01 & 0.5363 & 0.3698\\
+rel\_str\_3 & Market & -0.0428 & -3.28 & 0.4469 & 0.1783\\
+ret\_ac1\_12 & Market & -0.0170 & -2.28 & 0.4134 & 0.0247\\
+winrate\_12 & Market & 0.0139 & 1.18 & 0.5754 & 0.0517\\
+winrate\_6 & Market & -0.0019 & -0.16 & 0.5307 & 0.4549\\
+high\_dist\_12 & Market & 0.0131 & 1.02 & 0.5587 & 0.1347\\
+low\_dist\_12 & Market & -0.0255 & -1.64 & 0.4804 & 0.6539\\
+mom\_12\_voladj & Market & 0.0038 & 0.24 & 0.5307 & 0.4549\\
+mom\_6\_voladj & Market & -0.0079 & -0.53 & 0.5084 & 0.8812\\
+vol\_ratio\_6\_24 & Market & 0.0042 & 0.50 & 0.4693 & 0.4549\\
+\end{longtable}
+
 \section{Reproducibility}
 \label{app:repro}
-The full pipeline---data download, simulation, empirical analysis, figures and number-level checks---lives in the public repository \url{https://github.com/1egend-A/Maths/tree/main/B1\_consistency\_paper} and is archived as \texttt{06\_复现包/B1\_replication.zip}. Folder map: \texttt{02\_代码/} (``code'') holds the code (\texttt{config/params.yaml} freezes every parameter and logs later amendments; \texttt{run\_all.py} reruns everything end to end, \texttt{--nofetch} skips the network download); \texttt{03\_结果/} (``results'') holds the raw monthly prices and every result table behind the numbers in this paper; \texttt{04\_图表/} (``figures'') holds both label sets of every figure plus the per-figure data (\texttt{figdata/*.csv}); \texttt{05\_记录/} (``records'') holds the pre-registration, a \emph{number passport} (\texttt{passport.json}) that maps every quantity quoted in the text to its source file and locator, the reference-verification log and the reviewer-rehearsal notes. Figures read only \texttt{04\_图表/figdata/*.csv} and never recompute data. Environment: Python 3.13, numpy 2.6, scipy 1.18, pandas 3.1, matplotlib 3.11 (see \texttt{requirements.txt}).
+The full pipeline---data download, simulation, empirical analysis, figures and number-level checks---lives in the public repository \url{https://github.com/1egend-A/Maths/tree/main/B1\_consistency\_paper} and is archived as \texttt{06\_package/B1\_replication.zip}. Directory names are given by their numeric prefixes with English labels (\texttt{02\_code} = code, \texttt{03\_results} = results, \texttt{04\_figures} = figures, \texttt{05\_records} = records, \texttt{06\_package} = replication package); the repository folders carry the same prefixes with Chinese names. Folder map: \texttt{02\_code/} holds the code (\texttt{config/params.yaml} freezes every parameter and logs later amendments; \texttt{run\_all.py} reruns everything end to end, \texttt{--nofetch} skips the network download); \texttt{03\_results/} (``results'') holds the raw monthly prices and every result table behind the numbers in this paper; \texttt{04\_figures/} (``figures'') holds both label sets of every figure plus the per-figure data (\texttt{figdata/*.csv}); \texttt{05\_records/} (``records'') holds the pre-registration, a \emph{number passport} (\texttt{passport.json}) that maps every quantity quoted in the text to its source file and locator, the reference-verification log and the reviewer-rehearsal notes. Figures read only \texttt{04\_figures/figdata/*.csv} and never recompute data. The split-sample gate analysis of Section~\ref{sec:gate} is reproduced by \texttt{02\_code/empirical/run\_gate\_utility.py} from the two block files; the notation and randomization material is in Appendix~\ref{app:notation} and the full factor-level table in Appendix~\ref{app:factorfull}. Environment: Python 3.13, numpy 2.6, scipy 1.18, pandas 3.1, matplotlib 3.11 (see \texttt{requirements.txt}).
 \end{document}

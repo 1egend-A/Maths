@@ -45,9 +45,9 @@ check('emp ic ac1 median', float(ac.median()), -.058, tol=5e-3)
 need = ['0.0022', '0.0331', '0.190', '0.379', '87.6', '174', '0.852', '0.163', '0.028', '0.5953', '0.0676', '2.08', '480', '0.155', '0.027', '0.497', '0.405', '0.923',
         '0.075', '0.674', '0.598', '0.197', '0.136', '2.71', '7.35', '0.289', '2.99', '0.105', '160', '13.3', '0.156',
         '0.6273', '0.0895', '0.0394', '4{,}574', '22 naive', '22 个朴素']
-for f in ['01_论文/paper_zh.tex', '01_论文/paper_en.tex']:
+for f in ['01_论文/paper_zh.tex', '01_论文/paper_en.tex', '01_论文/paper_en_csda.tex']:
     t = open(os.path.join(ROOT, f), encoding='utf-8').read()
-    req = [x for x in need if not ((x.endswith('naive') and f.endswith('zh.tex')) or ('朴素' in x and f.endswith('en.tex')))]
+    req = [x for x in need if not ((x.endswith('naive') and 'zh.tex' in f) or ('朴素' in x and 'zh.tex' not in f))]
     miss = [s for s in req if s not in t]
     print(('PASS' if not miss else 'FAIL'), 'text presence', f, 'missing:', miss)
     ok += (not miss); fail += bool(miss)
@@ -126,5 +126,68 @@ check('fullA nwt3', float(jall['n_factors_nwt_3']), 41.0)
 check('fullA nwt3 top1000', float(json.load(open(os.path.join(ROOT, '03_结果/empirical/empirical_summary.json'), encoding='utf-8'))['n_factors_nwt_3']), 13.0)
 check('fullA W12 BH block', float(jall['W12']['n_bh_block']), 42.0)
 check('fullA W36 BH weff', float(jall['W36']['n_bh_weff']), 8.0)
+
+
+# 10) v10 expansion: hook probabilities, Proposition 2, gate utility
+from scipy.stats import binom as _b
+for Wc in (12, 22):
+    kc = int(math.ceil(0.8 * Wc))
+    p2s = min(1.0, 2 * float(_b.sf(kc - 1, Wc, 0.5)))
+    if Wc == 12:
+        check('hook p2 W=12', p2s, 0.0386, tol=2e-3)
+        check('hook any20 W=12', 1 - (1 - p2s) ** 20, 0.545, tol=2e-3)
+    else:
+        check('hook p2 W=22', p2s, 0.00434, tol=3e-3)
+        check('hook any20 W=22', 1 - (1 - p2s) ** 20, 0.083, tol=2e-3)
+
+def kappa(L, s):
+    ks = np.arange(1, int(np.ceil(L / s)))
+    rho = np.maximum(1 - ks * s / L, 0)
+    vif_inf = 1 + (4 / math.pi) * float(np.sum(np.arcsin(rho)))
+    rho1 = 1 - s / L
+    return vif_inf, vif_inf * (1 - rho1) / (1 + rho1)
+
+for s_, kexp, vexp in [(20, 0.472, 2.362), (10, 0.409, 4.496), (5, 0.383, 8.820), (1, 0.367, 43.652)]:
+    v, k = kappa(60, s_)
+    check('prop2 kappa s=%d' % s_, k, kexp, tol=2e-3)
+    check('prop2 VIFinf s=%d' % s_, v, vexp, tol=2e-3)
+rk5_ = np.maximum(1 - np.arange(1, 22) * 5 / 60, 0)
+vif22 = var_cwc(22, rk5_) * 88
+check('prop2 W22 s5 ratio', (22 * (1 - 55 / 60) / (55 / 60 + 1) ) / (22 / vif22), 0.320, tol=3e-3)
+
+gdb = pd.read_csv(os.path.join(ROOT, '03_结果/empirical/factor_block_all_W22.csv'), encoding='utf-8-sig')
+for col, exp in [('p_binom', 49), ('p_weff', 62), ('p_block', 61), ('p_t', 124)]:
+    check('gate pass count %s' % col, float((gdb[col].astype(float) < 0.05).sum()), float(exp))
+mask = {c: set(gdb.index[gdb[c].astype(float) < 0.05]) for c in ['p_binom', 'p_weff', 'p_block', 'p_t']}
+check('gate union', float(len(set().union(*mask.values()))), 140.0)
+check('gate all four', float(len(set.intersection(*mask.values()))), 38.0)
+for a, b, jexp in [('p_binom', 'p_weff', .734), ('p_binom', 'p_block', .642), ('p_binom', 'p_t', .331),
+                   ('p_weff', 'p_block', .618), ('p_weff', 'p_t', .398), ('p_block', 'p_t', .360)]:
+    j = len(mask[a] & mask[b]) / len(mask[a] | mask[b])
+    check('gate jaccard %s %s' % (a, b), j, jexp, tol=2e-3)
+gj = json.load(open(os.path.join(ROOT, '03_结果/empirical/gate_utility.json'), encoding='utf-8'))
+sm = {r['criterion']: r for r in gj['split_gate'] if r['panel'] == 'full_A'}
+for crit, exp in [('exact_binom', (20, .0162, .0057, -.0078, -2.24)),
+                  ('weff', (28, .0172, .0028, -.0011, -0.35)),
+                  ('block', (21, .0166, .0063, -.0022, -0.60)),
+                  ('t_test', (39, .0251, .00005, -.0026, -0.69))]:
+    r = sm[crit]
+    check('gate %s k' % crit, float(r['k_pass']), float(exp[0]))
+    check('gate %s diff' % crit, float(r['diff']), exp[1], tol=5e-3)
+    check('gate %s perm' % crit, float(r['perm_p']), exp[2], tol=2e-2 if exp[2] > 1e-4 else 1e-5)
+    check('gate %s gamma' % crit, float(r['gamma_incremental']), exp[3], tol=5e-2)
+    check('gate %s t' % crit, float(r['gamma_t']), exp[4], tol=3e-2)
+check('gate spearman |IC|', float(gj['spearman_screen_absIC_vs_OOS']['rho']), 0.907, tol=2e-3)
+check('gate spearman CWC', float(gj['spearman_screen_CWC_vs_OOS']['rho']), 0.527, tol=2e-3)
+
+need2 = ['0.545', '0.0386', '0.0043', '0.472', '0.409', '0.383', '0.367', '8.820', '0.320',
+         '0.734', '0.642', '0.618', '0.331', '0.398', '0.360', '0.0162', '0.0172', '0.0166',
+         '0.0251', '0.0057', '0.0028', '0.0063', '0.0078', '0.907', '0.527', '0.0511', '0.0349',
+         '0.0495', '0.0323', '0.0511', '0.0345', '0.0491', '0.0240', 'tab:factorfull']
+for f in ['01_论文/paper_zh.tex', '01_论文/paper_en.tex', '01_论文/paper_en_csda.tex']:
+    t = open(os.path.join(ROOT, f), encoding='utf-8').read()
+    miss = [x for x in need2 if x not in t]
+    print(('PASS' if not miss else 'FAIL'), 'v10 text presence', f, 'missing:', miss)
+    ok += (not miss); fail += bool(miss)
 
 print('SUMMARY pass=%d fail=%d' % (ok, fail))

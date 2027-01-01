@@ -26,6 +26,7 @@
 \noindent 跨窗口一致率（cross-window consistency, CWC）——信号必须在足够高比例的窗口中同向才被保留——是实务中常见的抗过拟合经验判据，但“$\ge 80\%$”这条阈值本身缺少校准。本文给出 CWC 的精确二项零分布与相关高斯窗口下零方差的闭式（命题 1），证明 AR(1) 有效窗口数修正在重叠窗口下系统性低估方差一致的有效窗口数（命题 2），并证明随机化 $p$ 值精确服从均匀分布但不能修复本身无效的基础检验（命题 3）。我们用 20{,}000 次蒙特卡洛模拟评估窗口重叠、AR(1) 持续、厚尾与波动聚集下的 size 失真，比较十一种判据，并在 60 个 A 股价量因子 $\times$ 8 个 22 月窗口（480 个因子—窗口单元）上，对预注册前 1000 池与全 A 股 4{,}574 只复制样本作实证。结果：同一阈值的精确 $p$ 值跨 $W$ 相差四个数量级；重叠窗口把名义 0.0022 抬高到 0.379（步长 1 日时 174 倍）；随机化 AR(1) 自助在独立与中等依赖下恢复校准，重度重叠下无修正可用；预注册池无一单元通过 80\% 规则，全 A 股上信号更强（41/60 因子 $|t|\ge3$，22 个朴素 BH 发现）但均经不起依赖稳健 $p$ 值；分半门槛评估显示，越过校准门槛对样本外 $IC$ 的预测力全部来自筛选期 $|IC|$。文末给出按 $W$ 与依赖诊断查阈值的查用表与报告规程。
 \end{abstract}
 
+\clearpage
 \section{引言}
 \label{sec:intro}
 
@@ -61,6 +62,7 @@
 \label{fig:fig1}
 \end{figure}
 
+\clearpage
 \section{相关工作}
 \label{sec:related}
 
@@ -87,6 +89,7 @@
 
 \paragraph{本文定位。} 我们的贡献不是新的选择程序，而是对一条既有规则的校准：精确零分布、解释修正何时成败的两个结果、十一种判据的横向评估、带分半门槛检验的 A 股实证，以及一份报告规程。就我们所知，实务中使用的符号一致率此前没有得到过校准的零分布与功效分析。
 
+\clearpage
 \section{判据、零分布与修正}
 \label{sec:method}
 
@@ -187,6 +190,7 @@ W_{\rm eff}=W\frac{1-\rho}{1+\rho},
 
 对符号计数的精确二项 $p$ 值，$p^\ast$ 就是通常的均匀化；对参数自助，$F(t-)=G/(B+1)$、$F(t)=(G+E+1)/(B+1)$，故 $p^\ast=(G+U(E+1))/(B+1)$，即正文所用的公式。命题 3 概括了 \ref{sec:fdrtpr} 节经验排序背后的逻辑：基础检验有效但离散（精确二项、AR(1) 自助）时，随机化消除并列，使 $p$ 值达到该检验自身的水平；基础检验因零分布设错而无效（重叠下的 $W_{\rm eff}$，其 size 在表~\ref{tab:corr} 中为 0.088--0.172）时，随机化只是把已经反保守的量铺到 $(0,1)$ 上，无法恢复控制——这正是它的 FDR 比离散版更差的原因。均匀 $p$ 值是 BH 的必要条件，而不是其背后检验有效的充分条件。
 
+\clearpage
 \section{模拟设计}
 \label{sec:design}
 
@@ -194,6 +198,7 @@ W_{\rm eff}=W\frac{1-\rho}{1+\rho},
 
 混合设定下比较十一种判据：一致率阈值 $c$ 取 0.60 至 0.90（步长 0.05）共六个；对精确二项、$W_{\rm eff}$、随机化 $W_{\rm eff}$、保守/mid-$p$/随机化 AR(1) 自助、块自助与池化 $t$ 的 $p$ 值做 BH（$q=0.10$）；池化 $t$ 原始 $p<0.05$；$t>3$。CSCV/PBO 对照另设 $S=8$、$T=176$、$K=100$、300 次重复（§5.5）。
 
+\clearpage
 \section{模拟结果}
 \label{sec:results}
 
@@ -382,6 +387,7 @@ $\delta$ & $W=8$ & $W=12$ & $W=22$ & $W=36$ & $W=52$ & 80\% 功效\\
 \end{tabular}
 \end{table}
 
+\clearpage
 \section{A 股实证}
 \label{sec:empirical}
 
@@ -549,6 +555,7 @@ $t$ 检验   & 39 & 0.0491 & 0.0240 & 0.0251 & $<0.0001$ & $-0.0026$（$-0.69$�
 \item 采用本实验室内部的“22 个月度窗口”设定时，风险不在假发现而在功效：如果团队要用一致率做筛选，应同时报告 $W$ 与精确二项 $p$ 值，并避免使用“80\%”这一与窗口数脱钩的口头阈值。
 \end{enumerate}
 
+\clearpage
 \section{讨论、局限与使用建议}
 \label{sec:discussion}
 
@@ -605,15 +612,18 @@ $t$ 检验   & 39 & 0.0491 & 0.0240 & 0.0251 & $<0.0001$ & $-0.0026$（$-0.69$�
 
 \end{sloppypar}
 
+\clearpage
 \section{结论}
 \label{sec:conclusion}
 
 “跨窗口一致率 $\ge80\%$”不是一个自足的判据，而是一个以窗口数为参数、并隐含“窗口独立”假设的二项检验。当 $W$ 从 8 变到 52 时，同一个 80\% 对应的 $p$ 值相差四个数量级；当 60 日窗口以 5 日步长滚动时，其实际第一类错误是名义值的 88 倍；当窗口层面持续性达到 $\rho=0.6$ 时是 22 倍。修正（$W_{\rm eff}$、AR(1) 自助）能救中等依赖，但救不了重度重叠；预注册前 1000 池的 480 个 A 股因子—窗口单元没有一个达到 18/22，说明在 22 个月度窗口上这条规则的功效低到无法区分强因子与噪声；扩到全 A 股 4,574 只后有 5 个单元达到 18/22、22 个朴素 BH 发现，但依赖稳健 $p$ 值全部否定，故这个粒度上的零与非零计数都不具信息量。更稳健的做法是：报告 $W$ 与精确二项 $p$ 值，避免重叠窗口，多重检验时用 BH 或置换类 $p$ 值，并优先使用对依赖更稳健的均值类检验而非符号计数规则。校准后的门槛同样不提供超出筛选估计的选择价值：控制筛选期 $|\overline{IC}|$ 后，越过门槛没有样本外增量信息（\ref{sec:gate} 节）。
 
+\clearpage
 \bibliographystyle{unsrtnat}
 \bibliography{refs}
 
 \appendix
+\clearpage
 \section{命题 1--3 的证明}
 \label{app:proof}
 
@@ -640,6 +650,7 @@ P(p^\ast\le\alpha)=\sum_{j<j(\alpha)}p_j+p_{j(\alpha)}\frac{\alpha-F_{j(\alpha)-
 \]
 故 $p^\ast\sim\mathrm{Unif}(0,1)$。各检验的 $U$ 独立时，零假设下的 $p^\ast$ 独立同分布均匀，BH 在水平 $q$ 下把 FDR 控制在 $\pi_0 q$ \cite{benjamini1995controlling}，PRDS 推广见 \cite{benjamini2001control}。对参数自助，$F(t-)=G/(B+1)$、$F(t)=(G+E+1)/(B+1)$ 给出 $p^\ast=(G+U(E+1))/(B+1)$。$\square$
 
+\clearpage
 \section{Pilot 与正式结果的对照}
 \label{app:pilot}
 pilot（2026-12-31 早先，$W=22$，2{,}000 次，单种子）与正式全网格的对照见表~\ref{tab:pilot}。两者同向，正式结果为 20{,}000 次模拟；pilot 只用于确定网格与 $\delta$ 的取值范围，不进入正文结论。
@@ -663,6 +674,7 @@ AR(1) 0.4—精确二项 & 0.0780 & 0.066\\
 \end{tabular}
 \end{table}
 
+\clearpage
 \section{完整零分布表}
 \label{app:full}
 表~\ref{tab:fullsize} 给出全部 25 个零分布设定的结果（20{,}000 次），由 \texttt{03\_结果/sim/s2\_null\_size.csv} 直接生成。
@@ -701,6 +713,7 @@ garch & 22；$s=5$ & 0.00217 & 0.1925 & 88.6 & 1.000 & 1.000\\
 \end{tabular}
 \end{table}
 
+\clearpage
 \section{符号表与随机化算法}
 \label{app:notation}
 
@@ -738,6 +751,7 @@ $\delta$ & 窗口层面效应 $\mathbb{E}[\theta_w]/\mathrm{sd}(\theta_w)$\\
 \item 参数自助时，把 $F(t-)$、$F(t)$ 换成 $G/(B+1)$ 与 $(G+E+1)/(B+1)$，其中 $G=\#\{T^\ast>t\}$，$E=\#\{T^\ast=t\}$。
 \end{enumerate}
 
+\clearpage
 \section{60 个因子的完整定义}\label{app:factors}
 表~\ref{tab:factordef} 逐条列出 \texttt{run\_empirical.py}（\texttt{build\_factors()}）实际计算的 60 个因子；每个因子都只由第~\ref{sec:data} 节的月频 OHLCV 面板变换而来，不使用任何其他数据。
 
@@ -803,6 +817,7 @@ $\delta$ & 窗口层面效应 $\mathbb{E}[\theta_w]/\mathrm{sd}(\theta_w)$\\
 \smallskip\noindent\footnotesize $P,O,H,L,V$：月末收盘、开盘、最高、最低、成交量（后复权）；$r$：月收益；$n$：回看月数；``市场指面板内全部股票月收益的等权平均。定义与 	exttt{build\_factors()} 一致；族别与 \texttt{factor\_list.csv} 相同（12 + 12 + 12 + 11 + 13 $=$ 60 个）。
 \end{longtable}
 
+\clearpage
 \section{因子级完整结果}
 \label{app:factorfull}
 表~\ref{tab:factorfull} 给出预注册前 1000 池全部 60 个因子的结果：月频平均秩 $IC$、Newey--West $t$（滞后 6）、全样本同号占比 $\CWC^+_{\rm full}=K^+/179$，以及该符号计数的双侧精确二项 $p$ 值。因子族顺序与附录~\ref{app:factors} 一致。这些全样本检验是描述性的；第~\ref{sec:empirical} 节使用 8 个 22 月分块与双侧 $\CWC^{\mathrm{abs}}$。
@@ -881,6 +896,7 @@ mom\_6\_voladj & 市场关联 & -0.0079 & -0.53 & 0.5084 & 0.8812\\
 vol\_ratio\_6\_24 & 市场关联 & 0.0042 & 0.50 & 0.4693 & 0.4549\\
 \end{longtable}
 
+\clearpage
 \section{复现说明}
 \label{app:repro}
 完整流水线——数据下载、模拟、实证、图件与数字级校验——位于公开仓库 \url{https://github.com/1egend-A/Maths/tree/main/B1\_consistency\_paper}，并打包为 \texttt{06\_复现包/B1\_replication.zip}。目录说明：\texttt{02\_代码/} 为代码（\texttt{config/params.yaml} 冻结全部参数并记录后续修订；\texttt{run\_all.py} 一键重跑全流程，\texttt{--nofetch} 跳过联网下载）；\texttt{03\_结果/} 保存原始月线与本文每个数字背后的结果表；\texttt{04\_图表/} 保存每张图的中英文两套标签与图数据（\texttt{figdata/*.csv}）；\texttt{05\_记录/} 保存预注册、把正文每个数字映射到其来源文件与位置的\emph{数字护照}（\texttt{passport.json}）、文献核验记录与审稿人预演笔记。绘图只读 \texttt{04\_图表/figdata/*.csv}，不重算数据。环境：Python 3.13，numpy 2.6，scipy 1.18，pandas 3.1，matplotlib 3.11（见 \texttt{requirements.txt}）。 \ref{sec:gate} 节的分半门槛分析由 \texttt{02\_代码/empirical/run\_gate\_utility.py} 从两个分块文件复现；符号与随机化材料见附录~\ref{app:notation}，因子级完整结果见附录~\ref{app:factorfull}。

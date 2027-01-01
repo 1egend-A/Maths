@@ -13,6 +13,8 @@
 
 复现：`python 02_代码/run_all.py`（`--nofetch` 跳过联网抓数）。
 
+**给人/给模型看的入口文档**：`文件说明.md`（文件职责、三稿关系、图表↔数据对照、红线、运行方式、未清项与建议审阅问题清单）。
+
 **图号与文件名的对应**（正文图号由 LaTeX 自动编号，文件名沿用早期命名）：
 图 1 = `fig1_threshold_p`，图 2 = `fig2_overlap_ar1`，图 3 = `fig6_heatmap`，图 4 = `fig7_theory`，图 5 = `fig3_corrections`，图 6 = `fig4_mixture`，图 7 = `fig5_empirical_cwc`。
 

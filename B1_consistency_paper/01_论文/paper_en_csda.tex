@@ -9,6 +9,7 @@
 \usepackage{hyperref}
 \usepackage{float}
 \usepackage{longtable}
+\usepackage{lineno}
 \usepackage{xcolor}
 \graphicspath{{../04_图表/figures_en/}}
 \captionsetup{font=small,labelfont=bf,labelsep=quad}
@@ -23,13 +24,13 @@
 \ead{2631334366@qq.com}
 \affiliation[aff1]{organization={South China University of Technology, Statistics}, city={Guangzhou}, country={China}}
 \begin{abstract}
-\noindent Cross-window consistency (CWC)---keeping a signal only if it points in the same direction in a sufficiently large fraction of windows---is a common heuristic against overfitting, yet the ``$\ge 80\%$'' threshold itself has never been calibrated: it does not say how large the false discovery rate is, for a given number of windows $W$ and a given dependence structure. We derive the exact binomial null distribution of CWC and a closed-form null variance for correlated Gaussian windows (Proposition~1), use 20{,}000 Monte Carlo replications to measure size distortion under window overlap, serial persistence, fat tails and volatility clustering, compare three corrections (AR(1) effective number of windows $W_{\rm eff}$, AR(1) parametric bootstrap, circular block bootstrap), and apply the criterion to 60 A-share price--volume factors over 8 non-overlapping 22-month windows (480 factor--window cells). We find: (1) the exact $p$ value of the same threshold $c$ spans four orders of magnitude across $W$: $c=0.80$ gives $p=0.035$ at $W=8$, $p=0.0022$ at $W=22$, and $p=4.5\times10^{-6}$ at $W=52$; (2) with 60-day windows rolled every 5 days ($\rho\approx0.92$), the rejection rate of the 80\% rule rises from a nominal 0.0022 to 0.190 (87.6-fold), and to 0.379 (174-fold) for a 1-day step; window-level AR(1) persistence of $\rho=0.6$ inflates size 22-fold, whereas fat tails and GARCH effects do not (1.1--1.4-fold); (3) with $K=100$, $\pi_1=0.10$ and $\delta=0.25$, the 80\% rule has FDR 0.163 and TPR 0.028 under independent windows, and FDR 0.852 under overlapping windows ($s=5$); $W_{\rm eff}$ and the AR(1) bootstrap restore size to roughly 0.02--0.06 under moderate dependence, but under heavy overlap ($\rho>0.9$) no correction works and no valid threshold exists; (4) in the pre-registered top-1000 A-share sample none of the 480 cells reaches 18/22 (2.08 expected under the two-sided binomial null) and no rule makes a single discovery; widening the pool to 4{,}574 stocks strengthens the signals (41/60 factors with $|t|\ge3$) and yields 5 cells at 18/22 and 22 naive BH discoveries, none of which survives the dependence-robust $p$ values, while the power at $W=22$ is only 0.10--0.16, so the criterion cannot separate signal from noise in either direction. In addition, a comparison with CSCV/PBO shows the two tools are complementary (PBO$=0.497$ under the independent null, 0.405 under the $s=5$ null; in the top-1000 A-share sample PBO$=0$ while the consistency rule passes 0/480), a mid-$p$ variant of the AR(1) bootstrap lifts the TPR at $\delta=0.25$ from 0 to 0.027 at the cost of FDR 0.155, randomizing the bootstrap $p$ gives TPR 0.010 at FDR 0.068 for independent windows, while randomizing $W_{\rm eff}$ fails (FDR 0.075--0.674) We close with a look-up table of thresholds by $(W,\text{dependence})$ and practical recommendations.
-\par\vspace{4pt}\noindent\textbf{Keywords:} cross-window consistency; multiple testing; false discovery rate; rolling windows; block bootstrap; factor zoo
+Cross-window consistency (CWC)---keeping a signal only if it points in the same direction in a sufficiently large fraction of rolling windows---is a common rule against overfitting in factor mining and strategy backtesting, yet the ``$\ge80\%$'' threshold itself has never been calibrated. We derive the exact binomial null distribution of CWC and a closed-form null variance for correlated Gaussian windows (Proposition~1), use 20{,}000 Monte Carlo replications to measure size distortion under window overlap, AR(1) persistence, fat tails and volatility clustering, compare eleven criteria, and apply the criterion to 60 A-share price--volume factors over eight 22-month windows (480 factor--window cells). The same threshold spans four orders of magnitude in exact $p$ across $W$; overlapping windows inflate the nominal 0.0022 level to 0.379 (174-fold at 1-day steps); a randomized AR(1) bootstrap restores calibration under independent and moderate dependence, while under heavy overlap no correction works. In the pre-registered top-1000 A-share pool no cell passes the 80\% rule and no criterion survives multiple testing; on the full 4{,}574-stock cross-section stronger signals appear (41/60 factors with $|t|\ge3$, 22 naive Benjamini--Hochberg discoveries), none of which survives dependence-robust $p$ values. At $W=22$ the power is only 0.10--0.16, so the criterion cannot separate signal from noise in either direction. We close with a look-up table of thresholds and practical reporting rules.
 \end{abstract}
 \begin{keyword}
-cross-window consistency; multiple testing; false discovery rate; rolling windows; block bootstrap; factor zoo
+cross-window consistency \sep multiple testing \sep false discovery rate \sep rolling windows \sep block bootstrap \sep factor zoo
 \end{keyword}
 \end{frontmatter}
+\linenumbers
 
 \section{Introduction}
 \label{sec:intro}
@@ -159,7 +160,7 @@ The mixture compares eleven criteria: $\CWC$ thresholds $c\in\{0.60,0.70,0.75,0.
 Table~\ref{tab:critical} and Figure~\ref{fig:fig1} make the point: for one-sided $\alpha=0.05$, $c^*=0.635$ suffices at $W=52$ but $c^*=0.875$ is needed at $W=8$. Writing ``80\%'' into a research protocol without $W$ lets different studies use thresholds that differ by four orders of magnitude in significance.
 
 \subsection{Size inflation under dependence}
-Table~\ref{tab:size22} reports rejection rates at $W=22$, $c=0.80$ (nominal 0.00217). With non-overlapping windows the empirical size is 0.0023--0.0030, as advertised; with overlap it explodes: 0.0331 at $s=20$ (15.2-fold), 0.0904 at $s=10$ (41.6-fold), 0.1902 at $s=5$ (87.6-fold), and 0.3789 at $s=1$ (174.5-fold). Window-level AR(1) persistence inflates size more moderately (22-fold at $\rho=0.6$). Fat tails ($t_5$) and GARCH barely matter (1.1--1.4-fold independently; 85.6 and 88.6-fold under $s=5$). Figure~\ref{fig:fig6} maps size over $(W,\text{step})$: the larger $W$ and the smaller the step, the worse the inflation (0.072 at $W=52$, $s=5$, i.e.\ $1.6\times10^{4}$ times nominal).
+Table~\ref{tab:size22} reports rejection rates at $W=22$, $c=0.80$ (nominal 0.00217; Figure~\ref{fig:fig2}). With non-overlapping windows the empirical size is 0.0023--0.0030, as advertised; with overlap it explodes: 0.0331 at $s=20$ (15.2-fold), 0.0904 at $s=10$ (41.6-fold), 0.1902 at $s=5$ (87.6-fold), and 0.3789 at $s=1$ (174.5-fold). Window-level AR(1) persistence inflates size more moderately (22-fold at $\rho=0.6$). Fat tails ($t_5$) and GARCH barely matter (1.1--1.4-fold independently; 85.6 and 88.6-fold under $s=5$). Figure~\ref{fig:fig6} maps size over $(W,\text{step})$: the larger $W$ and the smaller the step, the worse the inflation (0.072 at $W=52$, $s=5$, i.e.\ $1.6\times10^{4}$ times nominal).
 
 Proposition~1 reproduces this picture without any simulation. Figure~\ref{fig:fig7} compares \eqref{eq:var} with the standard deviation of $\CWC^+$ over 50{,}000 replications in twelve settings at $W=22$ (both dependence families, $t_5$, GARCH, and the cross terms) and in a sweep over $W\in\{12,22,36,52\}$ at AR(1) $\rho=0.6$ and $s=5$: the analytic value is within 0.5\% of the simulated one everywhere (simulated/analytic ratios 0.996--1.003, against a Monte Carlo standard error of the simulated standard deviation of at most 0.0005), including the elliptical $t_5$ data, for which the sign identity is exact; GARCH deviates by 0.4\%, as the formula presumes an elliptical copula. The magnitude of the inflation also follows from \eqref{eq:var}: at $s=5$ the standard deviation rises 2.71-fold ($\mathrm{VIF}=7.35$, $W^{\star}_{\rm eff}=3.0$), so the 80\% line, which lies 2.99 standard deviations above $1/2$ under independence, lies only 1.10 above it at $s=5$; a normal approximation to \eqref{eq:var} then gives $P(\CWC^+\ge0.818)\approx0.136$ against 0.190 simulated (the lattice $\{0,1/22,\dots\}$ adds mass at $18/22$). The 87.6-fold size inflation of Table~\ref{tab:size22} therefore needs no mechanism beyond the variance of the window signs.
 
@@ -457,7 +458,7 @@ The empirical exercise is not a verdict on factor research; it provides a calibr
 
 A complementary tool is CSCV/PBO: it diagnoses overfitting of the \emph{selection procedure} (whether the IS-best stays near the top OOS) rather than gating individual signals. In our empirical data PBO$=0$ while the consistency rule passes 0/480, precisely because the two answer different questions; under dependence PBO also becomes optimistic (null 0.497$\to$0.405), though far less than the size explosion of the consistency rule.
 
-\paragraph{Rules for practitioners.} From Tables~\ref{tab:critical}, \ref{tab:size22} and \ref{tab:corr}:
+\paragraph{Rules for practitioners.} From Tables~\ref{tab:critical}, \ref{tab:size22}, \ref{tab:corr} and \ref{tab:guide}:
 \begin{enumerate}
 \item always report $W$ together with the exact binomial $p$ (one-sided if the direction is pre-specified, two-sided otherwise);
 \item look up the threshold by $W$ rather than using a fixed 80\%;
@@ -503,6 +504,9 @@ The author declares that he has no known competing financial interests or person
 
 \section*{CRediT authorship contribution statement}
 \textbf{Kaifeng Lin}: conceptualization, methodology, software, formal analysis, data curation, writing -- original draft, writing -- review \& editing, visualization.
+
+\section*{Declaration of generative AI and AI-assisted technologies in the writing process}
+During the preparation of this work the author used an AI writing assistant to draft and revise text and to implement the analysis code. After using this tool, the author reviewed and edited the content as needed and takes full responsibility for the content of the publication.
 
 \section*{Funding}
 This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.

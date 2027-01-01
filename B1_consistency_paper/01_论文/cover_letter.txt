@@ -1,0 +1,30 @@
+Dear Editor,
+
+I am submitting the manuscript "Calibrating the Cross-Window Consistency Criterion:
+Thresholds, Dependence, and False Discoveries in Rolling-Window Signal Validation" for
+consideration as a research paper in Computational Statistics & Data Analysis.
+
+The paper studies a rule that is widely used but never calibrated: keeping a signal only
+when it points in the same direction in at least 80% of the windows. The contributions are:
+
+- the exact binomial null distribution of cross-window consistency and a closed-form null
+  variance for correlated Gaussian windows (Proposition 1), validated against 50,000
+  replications;
+- a systematic simulation calibration (20,000 replications per setting) showing that the
+  same threshold spans four orders of magnitude in p across window counts and that window
+  overlap inflates its type-I error up to 174-fold; a comparison of eleven criteria and a
+  boundary for three corrections and their randomized variants;
+- an empirical study of 60 price-volume factors on the A-share market (top-1000 pool and a
+  4,574-stock robustness sample) with a power analysis (power 0.10-0.16 at eight windows).
+
+All code, data and figure data are publicly available in the replication package
+(https://github.com/1egend-A/Maths/tree/main/B1_consistency_paper); a single script
+(02_代码/run_all.py) reruns the entire analysis. The manuscript is original, has not been
+published and is not under consideration elsewhere. The author declares no competing
+interests. The author used an AI writing assistant in preparing the text and code, as
+declared in the manuscript.
+
+Sincerely,
+Kaifeng Lin (corresponding author)
+South China University of Technology, Statistics
+2631334366@qq.com

@@ -101,3 +101,16 @@
 - math-typesetting 验收清单逐项过：无字符串冒充数学、函数名正体（\mathrm{Bin}/\Phi）、无 arg\max 残留、无裸乘号；唯一不合格项是符号混用——c^\ast（1 处）与 c^*（14 处）、k^\ast（3 处）与 k^*（4 处）并存，统一为 ^*（三稿各 4 处）。
 - text-layout R1 落地：六处"分号串成的编号大段"改为 enumerate/itemize——贡献(3)、局限(4)、给实践者的规则(4，原文用①②③④挤在一段，正是该 skill 踩坑记录里的同款问题)、三条读法(3)、CSCV 结果有三点(3)、依赖来源(itemize)；另拆中文讨论段 (1)(2)(3)。摘要单段与引言三个研究问题属 R5 行内轻枚举/期刊格式例外，保留。
 - 结果：三稿 0 undefined（中 23 / 英 21 / CSDA 33 页），verify 63/63，leftover crammed=0；patch_papers_v7.py 可重跑（幂等）。
+
+### 2027-01-01 下午 · 50 轮「自检→修复」循环（对标 CSDA 最高审稿标准，v8）
+- 真正找到并修掉 7 个问题（其余 43 项检查通过/留档）：
+  1. 摘要 505 词（Elsevier 上限 250）→ 重写为 245 词；中文摘要 1380→544 字。
+  2. 摘要内 `BH` 未展开 → 改为 Benjamini--Hochberg 全称。
+  3. 关键词用分号连写 → elsarticle `\sep`（6 个，上限内）。
+  4. 缺「生成式 AI 使用声明」→ 按 Elsevier 政策加入（CSDA 稿）。
+  5. 无审稿行号 → 加 lineno（引言起编号；首页前言不编号，目检确认）。
+  6. fig:fig2 与 tab:guide 从未被正文 `\ref` 引用 → 在 §5.2 与规则段补引用（三稿）。
+  7. 无投稿信 → 新建 01_论文/cover_letter.txt。
+- 工程注意：`\begin{keyword}` 在 elsarticle 里用 `\sep` 分词；`lineno` 的 `\linenumbers` 要放在 `\end{frontmatter}` 之后。
+- 三稿 0 undefined（中 23 / 英 21 / CSDA 32 页），verify_numbers 63/63，zip 21.3 MB；记录 05_记录/review_cycles.md。
+- 留档未清项：2 处轻微 overfull（<20pt）、ORCID 待作者、全 A 剩余 648 只最小市值未采。

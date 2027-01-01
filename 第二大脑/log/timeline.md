@@ -78,3 +78,4 @@
 - 2027-01-01 · **B1 成果整体上传**：论文工作区（三稿+PDF+代码+结果+双语图集+复现包，43.7 MB）以 `B1_consistency_paper/` 入库；CSDA 稿 Data availability 加入仓库链接
 - 2027-01-01 · **B1 数据可追溯性修缮**：应作者要求把三稿从头到尾过一遍——§6.1 改为四段来源说明（新浪 hs_a 快照、腾讯 fqkline hfq、池规则与月份账目）、新增附录《60 个因子完整定义》长表、§4 补脚本—结果文件映射、复现附录指向公开 GitHub 并解释目录与数字护照、目录名统一为仓库真实名；CSDA 33 页、verify 63/63
 - 2027-01-01 · **B1 排版优化（调用自制 skill）**：按 math-typesetting（符号统一 c^*/k^*、函数名正体验收）与 text-layout（编号条目逐行，六处 enumerate/itemize 化）优化三稿；中 23 / 英 21 / CSDA 33 页 0 undefined，verify 63/63
+- 2027-01-01 下午 · **B1 对标 CSDA 最高审稿标准的 50 轮自检循环**：修复摘要超长（505→245 词）、BH 全称、关键词 \sep、生成式 AI 声明、行号、2 处未引用图表（fig:fig2/tab:guide）、投稿信缺失等 8 项；其余 42 项通过或留档；中 23 / 英 21 / CSDA 32 页 0 undefined，verify 63/63；记录见 05_记录/review_cycles.md

@@ -1,4 +1,4 @@
-> 状态：2026-12-20 · 可直接粘贴的简历条目（中文为主，末尾附英文速写；已回填阿里云 AI 实训）
+> 状态：2027-01-02 · 可直接粘贴的简历条目（中文为主，末尾附英文速写；已回填阿里云 AI 实训；新增工作经历：公共政策研究院助理）
 
 # 简历条目
 
@@ -59,6 +59,15 @@
 - 在真格量化平台完成双均线 + RSI 策略回测（分钟频率、3 年区间、CFCI 基准），将长均线参数由 10 调至 20，年化收益 26.31%、夏普 1.188、最大回撤 19.51%，手续费降 42.5%、交易次数降 38.1%。
 - 对 5 城市 864 天的螺纹钢基差策略做诊断：先修复「现货缺失时基差等于负期货价」的数据硬伤，再优化交易逻辑，累计盈亏 +12.2%、盈利因子 2.97 → 3.89、止损次数降 15.1%。
 
+## 华南理工大学公共政策研究院 · 助理 · 2026–2027 学年第一学期
+
+- 在华南理工大学公共政策研究院任助理，任期满一学期（2026–2027 学年第一学期），负责财务报销、文献整理与研究院相关工作数据处理三类事务。
+- 承担日常财务报销：整理并核对报销票据与单据，按研究院财务流程填报、提交并跟进，保证材料齐全、手续规范。
+- 负责学术文献整理：对论文、著作等文献资料进行分类、核对与归档，支撑研究院的文献查阅与管理。
+- 处理研究院相关工作数据：完成数据的收集、清洗、汇总与核对，为研究院日常工作提供数据支持。
+
+> 数字【待补】（2027-01-02 本人告知岗位与职责，尚未给出数量）：经手报销单据 ___ 笔、整理文献 ___ 篇、处理数据 ___ 条。拿到实数后把上面的概述句替换为带数字的版本。
+
 ---
 
 ## 英文速写（投外企 / 英文简历时改写）
@@ -70,6 +79,7 @@
 - Optimized a microgrid day-ahead purchase plan (LP + rolling two-stage + CVaR), total cost ¥14.57M with storage value and forecast-error cost quantified separately.
 - Iterated 7 strategy versions with 11,883-sample rolling validation, overturning two of my own hypotheses when they failed out-of-window.
 - Authored a 36-page career research report for an Alibaba Cloud AI training program: cleaned 113 job postings across LLM-application and quant-research tracks (three experience bands), separated headhunter-anonymized listings from named employers when reporting salary medians, and analyzed iFlytek's FY2025 annual report (301 pages) alongside CAICT AI industry data.
+- Served a full semester as an assistant at the Institute of Public Policy, South China University of Technology (fall 2026 semester): handled financial reimbursement paperwork, organized academic literature, and processed institute-related data.
 
 > 英文条目只是素材，正式使用时按岗位改写，别直译。
 

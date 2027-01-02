@@ -19,7 +19,8 @@ when it points in the same direction in at least 80% of the windows. The contrib
   overlap inflates its type-I error up to 174-fold; a comparison of eleven criteria and a
   boundary for three corrections and their randomized variants;
 - an empirical study of 60 price-volume factors on the A-share market (top-1000 pool and a
-  4,574-stock robustness sample) with a power analysis (power 0.10-0.16 at eight windows)
+  4,574-stock robustness sample) with a power analysis (power 0.105 at eight windows and 0.156 at 22 windows for a
+  window-level effect of 0.25)
   and a split-sample gate evaluation: passing a calibrated gate predicts out-of-sample IC
   only through the screening |IC| and adds nothing once it is controlled for. The paper
   closes with a look-up table and a reporting protocol.

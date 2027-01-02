@@ -98,8 +98,28 @@ def perm_test(y, mask, rng, n=NPERM):
     return obs, (cnt + 1) / (n + 1)
 
 
-def summarise(x, panel):
+def perm_test_family(y, mask, fam, rng, n=NPERM):
+    """v11: family-stratified permutation -- permute pass/fail labels within
+    each factor family (keeps each family's pass count fixed), relaxing the
+    exchangeability assumption across correlated families (review P1-4)."""
+    y = np.asarray(y, float)
+    m = np.asarray(mask, bool)
+    fam = np.asarray(fam)
+    obs = y[m].mean() - y[~m].mean()
+    cnt = 0
+    for _ in range(n):
+        pm = m.copy()
+        for f in np.unique(fam):
+            ix = np.where(fam == f)[0]
+            pm[ix] = rng.permutation(m[ix])
+        if abs(y[pm].mean() - y[~pm].mean()) >= abs(obs):
+            cnt += 1
+    return (cnt + 1) / (n + 1)
+
+
+def summarise(x, panel, fam=None):
     rng = np.random.default_rng(SEED)
+    rng_fam = np.random.default_rng(SEED + 1)  # v11: separate stream, keeps old numbers identical
     rows = []
     crit_map = [("exact_binom", "screen_min_pbinom"), ("weff", "screen_min_pweff"),
                 ("block", "screen_min_pblock"), ("t_test", "screen_min_pt")]
@@ -109,6 +129,10 @@ def summarise(x, panel):
         oos_pass = float(x.loc[m, "dir_val_ic"].mean()) if k else np.nan
         oos_fail = float(x.loc[~m, "dir_val_ic"].mean()) if k < len(x) else np.nan
         diff, pval = perm_test(x["dir_val_ic"].values, m.values, rng)
+        if fam is not None:
+            pval_fam = perm_test_family(x["dir_val_ic"].values, m.values, fam, rng_fam)
+        else:
+            pval_fam = np.nan
         # incremental regression: dir_val ~ 1 + |screen_ic| + gate
         X = np.column_stack([np.ones(len(x)), x["screen_abs_ic"].values, m.astype(float)])
         b, se = hc1_ols(x["dir_val_ic"].values, X)
@@ -116,6 +140,7 @@ def summarise(x, panel):
         rows.append(dict(panel=panel, criterion=name, k_pass=k,
                          oos_pass=round(oos_pass, 4), oos_fail=round(oos_fail, 4),
                          diff=round(diff, 4), perm_p=round(pval, 5),
+                         perm_p_family=(round(pval_fam, 5) if fam is not None else None),
                          gamma_incremental=round(float(b[2]), 4),
                          gamma_se=round(float(se[2]), 4),
                          gamma_t=round(float(b[2] / se[2]), 2)))
@@ -133,7 +158,11 @@ def main():
     xt = split_gate(top_df)
     xm.round(4).to_csv(os.path.join(RES, "gate_split_factor.csv"), index_label="factor")
 
-    rows = summarise(xm, "full_A") + summarise(xt, "top1000")
+    fam_map = pd.read_csv(os.path.join(RES, "factor_summary.csv"),
+                          encoding="utf-8-sig").set_index("factor")["family"]
+    fam_m = xm.index.map(fam_map).values
+    fam_t = xt.index.map(fam_map).values
+    rows = summarise(xm, "full_A", fam_m) + summarise(xt, "top1000", fam_t)
     sm = pd.DataFrame(rows)
     sm.to_csv(os.path.join(RES, "gate_split_summary.csv"), index=False)
 

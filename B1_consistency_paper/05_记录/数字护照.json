@@ -2621,5 +2621,237 @@
   "source": "03_结果/empirical/gate_utility.json",
   "locator": "spearman_screen_CWC_vs_OOS.rho",
   "cited_in": "§6.6"
+ },
+ {
+  "id": "v11_arboot_rand_0",
+  "label": "随机化AR(1)自助单检验size（iid）",
+  "value": 0.035,
+  "source": "03_结果/sim/s2b_corrections.csv",
+  "locator": "size05_arboot_rand[row=0]",
+  "cited_in": "表3/§5.3/摘要"
+ },
+ {
+  "id": "v11_arboot_rand_1",
+  "label": "随机化AR(1)自助单检验size（overlap s=20）",
+  "value": 0.039,
+  "source": "03_结果/sim/s2b_corrections.csv",
+  "locator": "size05_arboot_rand[row=1]",
+  "cited_in": "表3/§5.3/摘要"
+ },
+ {
+  "id": "v11_arboot_rand_2",
+  "label": "随机化AR(1)自助单检验size（overlap s=5）",
+  "value": 0.1,
+  "source": "03_结果/sim/s2b_corrections.csv",
+  "locator": "size05_arboot_rand[row=2]",
+  "cited_in": "表3/§5.3/摘要"
+ },
+ {
+  "id": "v11_arboot_rand_3",
+  "label": "随机化AR(1)自助单检验size（overlap s=1）",
+  "value": 0.204,
+  "source": "03_结果/sim/s2b_corrections.csv",
+  "locator": "size05_arboot_rand[row=3]",
+  "cited_in": "表3/§5.3/摘要"
+ },
+ {
+  "id": "v11_arboot_rand_4",
+  "label": "随机化AR(1)自助单检验size（ar1 rho=0.4）",
+  "value": 0.056,
+  "source": "03_结果/sim/s2b_corrections.csv",
+  "locator": "size05_arboot_rand[row=4]",
+  "cited_in": "表3/§5.3/摘要"
+ },
+ {
+  "id": "v11_arboot_rand_5",
+  "label": "随机化AR(1)自助单检验size（ar1 rho=0.6）",
+  "value": 0.077,
+  "source": "03_结果/sim/s2b_corrections.csv",
+  "locator": "size05_arboot_rand[row=5]",
+  "cited_in": "表3/§5.3/摘要"
+ },
+ {
+  "id": "v11_by_fdr_iid",
+  "label": "BY精确二项FDR（独立，δ=0.25）",
+  "value": 0.007,
+  "source": "03_结果/sim/s3_mixture.csv",
+  "locator": "rule=binom_by,delta=0.25,family=iid",
+  "cited_in": "表4/§5.4"
+ },
+ {
+  "id": "v11_by_tpr_iid",
+  "label": "BY精确二项TPR（独立，δ=0.25）",
+  "value": 0.0023,
+  "source": "03_结果/sim/s3_mixture.csv",
+  "locator": "rule=binom_by,delta=0.25,family=iid",
+  "cited_in": "表4/§5.4"
+ },
+ {
+  "id": "v11_by_fdr_s20",
+  "label": "BY精确二项FDR（重叠s=20，δ=0.25）",
+  "value": 0.4016,
+  "source": "03_结果/sim/s3_mixture.csv",
+  "locator": "rule=binom_by,delta=0.25,family=overlap,step=20",
+  "cited_in": "表4/§5.4"
+ },
+ {
+  "id": "v11_by_fdr_s5",
+  "label": "BY精确二项FDR（重叠s=5，δ=0.25）",
+  "value": 0.8521,
+  "source": "03_结果/sim/s3_mixture.csv",
+  "locator": "rule=binom_by,delta=0.25,family=overlap,step=5",
+  "cited_in": "表4/§5.4"
+ },
+ {
+  "id": "v11_by_fdr_ar1",
+  "label": "BY精确二项FDR（AR(1) ρ=0.4，δ=0.25）",
+  "value": 0.1657,
+  "source": "03_结果/sim/s3_mixture.csv",
+  "locator": "rule=binom_by,delta=0.25,family=ar1",
+  "cited_in": "表4/§5.4"
+ },
+ {
+  "id": "v11_by_tpr_ar1",
+  "label": "BY精确二项TPR（AR(1) ρ=0.4，δ=0.25）",
+  "value": 0.0189,
+  "source": "03_结果/sim/s3_mixture.csv",
+  "locator": "rule=binom_by,delta=0.25,family=ar1",
+  "cited_in": "表4/§5.4"
+ },
+ {
+  "id": "v11_by_tpr_d40",
+  "label": "BY精确二项TPR（独立，δ=0.40）",
+  "value": 0.0079,
+  "source": "03_结果/sim/s3_mixture.csv",
+  "locator": "rule=binom_by,delta=0.40,family=iid",
+  "cited_in": "§5.4"
+ },
+ {
+  "id": "v11_mcse_fdr",
+  "label": "表4各判据FDR的MCSE最大值（δ=0.25）",
+  "value": 0.0151,
+  "source": "03_结果/sim/s3_mixture.csv",
+  "locator": "max(fdr_mcse) where delta=0.25",
+  "cited_in": "表4注"
+ },
+ {
+  "id": "v11_mcse_tpr",
+  "label": "表4各判据TPR的MCSE最大值（δ=0.25）",
+  "value": 0.0051,
+  "source": "03_结果/sim/s3_mixture.csv",
+  "locator": "max(tpr_mcse) where delta=0.25",
+  "cited_in": "表4注"
+ },
+ {
+  "id": "v11_gate_fam_full_A_exact_binom",
+  "label": "族内置换p（全A，精确二项）",
+  "value": 0.00545,
+  "source": "03_结果/empirical/gate_utility.json",
+  "locator": "split_gate[panel=full_A,criterion=A_exact_binom].perm_p_family",
+  "cited_in": "表11/§6.6"
+ },
+ {
+  "id": "v11_gate_fam_full_A_weff",
+  "label": "族内置换p（全A，W_eff）",
+  "value": 0.0036,
+  "source": "03_结果/empirical/gate_utility.json",
+  "locator": "split_gate[panel=full_A,criterion=A_weff].perm_p_family",
+  "cited_in": "表11/§6.6"
+ },
+ {
+  "id": "v11_gate_fam_full_A_block",
+  "label": "族内置换p（全A，块自助）",
+  "value": 0.00445,
+  "source": "03_结果/empirical/gate_utility.json",
+  "locator": "split_gate[panel=full_A,criterion=A_block].perm_p_family",
+  "cited_in": "表11/§6.6"
+ },
+ {
+  "id": "v11_gate_fam_full_A_t_test",
+  "label": "族内置换p（全A，t检验）",
+  "value": 5e-05,
+  "source": "03_结果/empirical/gate_utility.json",
+  "locator": "split_gate[panel=full_A,criterion=A_t_test].perm_p_family",
+  "cited_in": "表11/§6.6"
+ },
+ {
+  "id": "v11_gate_fam_top1000_exact_binom",
+  "label": "族内置换p（前1000池，精确二项）",
+  "value": 0.56077,
+  "source": "03_结果/empirical/gate_utility.json",
+  "locator": "split_gate[panel=top10001000,criterion=exact_binom].perm_p_family",
+  "cited_in": "表11/§6.6"
+ },
+ {
+  "id": "v11_gate_fam_top1000_weff",
+  "label": "族内置换p（前1000池，W_eff）",
+  "value": 0.12789,
+  "source": "03_结果/empirical/gate_utility.json",
+  "locator": "split_gate[panel=top10001000,criterion=weff].perm_p_family",
+  "cited_in": "表11/§6.6"
+ },
+ {
+  "id": "v11_gate_fam_top1000_block",
+  "label": "族内置换p（前1000池，块自助）",
+  "value": 0.37508,
+  "source": "03_结果/empirical/gate_utility.json",
+  "locator": "split_gate[panel=top10001000,criterion=block].perm_p_family",
+  "cited_in": "表11/§6.6"
+ },
+ {
+  "id": "v11_gate_fam_top1000_t_test",
+  "label": "族内置换p（前1000池，t检验）",
+  "value": 0.00035,
+  "source": "03_结果/empirical/gate_utility.json",
+  "locator": "split_gate[panel=top10001000,criterion=t_test].perm_p_family",
+  "cited_in": "表11/§6.6"
+ },
+ {
+  "id": "v11_falsepass",
+  "label": "筛选期假通过率 1-0.95^4（解析）",
+  "value": 0.185,
+  "source": "解析（精确二项，4个筛选块，α=0.05）",
+  "locator": "1-(0.95)^4",
+  "cited_in": "§6.6"
+ },
+ {
+  "id": "v11_nominal_w52",
+  "label": "80%规则名义p（W=52，双侧）",
+  "value": 9.06e-06,
+  "source": "解析（二项尾概率）",
+  "locator": "2*P(Bin(52,.5)>=42)",
+  "cited_in": "§5.2"
+ },
+ {
+  "id": "v11_ref_0",
+  "label": "新增文献：lehmann2005testing",
+  "value": "Lehmann & Romano, Testing Statistical Hypotheses 3rd ed., Springer 2005, DOI 10.1007/0-387-27605-X（Crossref核验）",
+  "source": "01_论文/refs.bib",
+  "locator": "lehmann2005testing",
+  "cited_in": "§1/§2/§3/§7"
+ },
+ {
+  "id": "v11_ref_1",
+  "label": "新增文献：shi2020factor",
+  "value": "石川/刘洋溢/连祥斌《因子投资：方法与实践》电子工业出版社2020，ISBN 978-7-121-39428-7（书目核验，无DOI）",
+  "source": "01_论文/refs.bib",
+  "locator": "shi2020factor",
+  "cited_in": "§1/§2/§3/§7"
+ },
+ {
+  "id": "v11_ref_2",
+  "label": "新增文献：htsc2018singlefactor",
+  "value": "华泰证券金工《华泰单因子测试之资金流向因子》2018，IC>0占比判据（原文核验，无DOI）",
+  "source": "01_论文/refs.bib",
+  "locator": "htsc2018singlefactor",
+  "cited_in": "§1/§2/§3/§7"
+ },
+ {
+  "id": "v11_ref_3",
+  "label": "新增文献：hc2021six",
+  "value": "华创证券金工《基本面量化研究系列——六维共振》2021，IC>0占比判据（原文核验，无DOI）",
+  "source": "01_论文/refs.bib",
+  "locator": "hc2021six",
+  "cited_in": "§1/§2/§3/§7"
  }
 ]

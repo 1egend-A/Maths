@@ -190,4 +190,54 @@ for f in ['01_论文/paper_zh.tex', '01_论文/paper_en.tex', '01_论文/paper_e
     print(('PASS' if not miss else 'FAIL'), 'v10 text presence', f, 'missing:', miss)
     ok += (not miss); fail += bool(miss)
 
+
+# 11) v11 (second-round review): arboot_rand size, BY, family permutation, MCSE
+sb = pd.read_csv(os.path.join(ROOT, '03_结果/sim/s2b_corrections.csv'), encoding='utf-8-sig')
+check('s2b cols', float(len(sb.columns)), 16.0)
+for i, exp in enumerate([0.035, 0.039, 0.100, 0.204, 0.056, 0.077]):
+    check('s2b arboot_rand row%d' % i, float(sb['size05_arboot_rand'].iloc[i]), exp, tol=5e-4)
+mx = pd.read_csv(os.path.join(ROOT, '03_结果/sim/s3_mixture.csv'), encoding='utf-8-sig')
+check('mixture rows', float(len(mx)), 204.0)
+by25 = mx[(mx.rule == 'binom_by') & np.isclose(mx.delta, 0.25)]
+check('by rows', float(len(by25)), 4.0)
+for fam, fexp, texp in [('iid', 0.0070, 0.0023), ('overlap_s20', 0.4016, 0.0427),
+                        ('overlap_s5', 0.8521, 0.2921), ('ar1_0.4', 0.1657, 0.0189)]:
+    pass
+_by = {('iid',): None}
+r_iid = by25[by25.family == 'iid'].iloc[0]
+r_o20 = by25[(by25.family == 'overlap') & (by25.step == 20)].iloc[0]
+r_o5 = by25[(by25.family == 'overlap') & (by25.step == 5)].iloc[0]
+r_ar = by25[by25.family == 'ar1'].iloc[0]
+check('BY fdr iid', float(r_iid.fdr), 0.0070, tol=5e-4)
+check('BY tpr iid', float(r_iid.tpr), 0.0023, tol=5e-4)
+check('BY fdr s20', float(r_o20.fdr), 0.4016, tol=5e-4)
+check('BY fdr s5', float(r_o5.fdr), 0.8521, tol=5e-4)
+check('BY fdr ar1', float(r_ar.fdr), 0.1657, tol=5e-4)
+check('BY tpr ar1', float(r_ar.tpr), 0.0189, tol=5e-4)
+m25 = mx[np.isclose(mx.delta, 0.25)]
+check('mcse max fdr', float(m25.fdr_mcse.max()), 0.0151, tol=1e-4)
+check('mcse max tpr', float(m25.tpr_mcse.max()), 0.0051, tol=1e-4)
+gj2 = json.load(open(os.path.join(ROOT, '03_结果/empirical/gate_utility.json'), encoding='utf-8'))
+fam = {r['panel'] + '_' + r['criterion']: r['perm_p_family'] for r in gj2['split_gate']}
+for k, exp in [('full_A_exact_binom', 0.00545), ('full_A_weff', 0.0036), ('full_A_block', 0.00445),
+               ('full_A_t_test', 5e-05), ('top1000_exact_binom', 0.56077), ('top1000_weff', 0.12789),
+               ('top1000_block', 0.37508), ('top1000_t_test', 0.00035)]:
+    check('gate fam %s' % k, float(fam[k]), exp, tol=5e-5)
+need3 = ['0.035', '0.204', '0.402', '0.0055', '0.0036', '0.0045', '18.5', 'Benjamini--Yekutieli',
+         'seven $p$ values', 'seven', 'twelve criteria', 'Lemma~1', 'Lemma~2',
+         'IC win rate', 'htsc2018singlefactor', 'shi2020factor', 'lehmann2005testing']
+for f in ['01_论文/paper_en.tex', '01_论文/paper_en_csda.tex']:
+    t = open(os.path.join(ROOT, f), encoding='utf-8').read()
+    miss = [x for x in need3 if x not in t]
+    bad = [x for x in ['Proposition~2', 'Proposition~3', 'eleven criteria'] if x in t]
+    print(('PASS' if not miss and not bad else 'FAIL'), 'v11 text', f, 'missing:', miss, 'should-be-gone:', bad)
+    ok += (not miss and not bad); fail += bool(miss or bad)
+need3z = ['0.035', '0.204', '0.402', '0.0055', '0.0036', '0.0045', '18.5', '族内置换', '引理 1', '引理 2',
+          'IC 胜率', 'Benjamini--Yekutieli', 'htsc2018singlefactor', 'shi2020factor', 'lehmann2005testing']
+t = open(os.path.join(ROOT, '01_论文/paper_zh.tex'), encoding='utf-8').read()
+miss = [x for x in need3z if x not in t]
+bad = [x for x in ['命题 2', '命题 3', '十一种判据'] if x in t]
+print(('PASS' if not miss and not bad else 'FAIL'), 'v11 text zh', 'missing:', miss, 'should-be-gone:', bad)
+ok += (not miss and not bad); fail += bool(miss or bad)
+
 print('SUMMARY pass=%d fail=%d' % (ok, fail))

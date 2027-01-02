@@ -2,7 +2,7 @@
 
 ```
 02_代码/
-├─ config/params.yaml          参数中心（冻结口径、网格、种子）+ addendum_v2/v3 追加记录
+├─ config/params.yaml          参数中心（冻结口径、网格、种子）+ addendum_v2/v3/v4 追加记录
 ├─ sim/
 │  ├─ criteria.py              二项尾概率、CWC、BH、t 检验、W_eff、随机化 W_eff、AR(1) 自助（保守/mid/随机化）、块自助
 │  ├─ run_sim.py               S1 精确二项 + S2 零分布 size（20,000 次 × 23 设定）
@@ -16,7 +16,9 @@
 │  ├─ fetch_data_all.py        全 A 股：断点续抓 + 分块节流（ifzq.gtimg.cn）→ monthly_raw_all.csv.gz
 │  ├─ run_empirical.py         主实证：60 因子、月频 IC、22 月块检验、汇总 JSON
 │  ├─ run_empirical_all.py     稳健性：全 A 股 × W∈{12,22,36} × 前后半段 + top-1000 子集复核
-│  └─ run_gate_utility.py      v10 门槛效用：通过集重叠 + 分半样本外评估 → gate_*.csv/json
+│  ├─ run_gate_utility.py      v10 门槛效用：通过集重叠 + 分半样本外评估（v11 加族内分层置换）→ gate_*.csv/json
+│  ├─ run_sim_s2b_rand.py      v11 补算 s2b 的 size05_arboot_rand（独立流，原列不变）
+│  └─ run_sim_by.py            v11 补算 mixture 的 BY 对照行（复算 binom_bh 12/12 一致）
 ├─ figures/make_figures.py     7 张主图（只读 CSV；中文版 → figures/，B1_FIG_LANG=en → figures_en/）
 ├─ run_all.py                  一键复现（--nofetch 跳过联网抓数）
 └─ requirements.txt

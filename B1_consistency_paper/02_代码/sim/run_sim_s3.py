@@ -93,25 +93,27 @@ def size_corrections():
             p_bl[sl] = C.block_p(th[sl], C.block_size_rule(W), rng, B=199)
         rng_wr = np.random.default_rng(SEED + 700 + i + 50)
         p_wr = C.weff_rand_p(th, rng_wr)
+        rng_ar = np.random.default_rng(SEED + 9700 + i)  # v11: independent stream for randomized AR(1) bootstrap
+        p_arr2 = C.ar1_boot_rand_p(th, rng_ar, B=199)
         rows.append([fam, L if L else '', step if step else '', rho if rho is not None else '',
                      '%.3f' % (p_ex < 0.05).mean(), '%.3f' % (p_w < 0.05).mean(),
                      '%.3f' % (p_ar < 0.05).mean(), '%.3f' % (p_arm < 0.05).mean(), '%.3f' % (p_bl < 0.05).mean(),
                      '%.3f' % (p_ex < 0.01).mean(), '%.3f' % (p_w < 0.01).mean(),
                      '%.3f' % (p_ar < 0.01).mean(), '%.3f' % (p_arm < 0.01).mean(), '%.3f' % (p_bl < 0.01).mean(),
-                     '%.3f' % (p_wr < 0.05).mean()])
+                     '%.3f' % (p_wr < 0.05).mean(), '%.3f' % (p_arr2 < 0.05).mean()])
         print('   %-8s step=%s rho=%s  size@.05 exact=%s weff=%s ar1boot=%s ar1mid=%s block=%s'
               % (fam, step, rho, rows[-1][4], rows[-1][5], rows[-1][6], rows[-1][7], rows[-1][8]), flush=True)
     write_csv('s2b_corrections.csv', ['family', 'L', 'step', 'rho', 'size05_exact', 'size05_weff',
                                       'size05_arboot', 'size05_arboot_mid', 'size05_block', 'size01_exact', 'size01_weff',
-                                      'size01_arboot', 'size01_arboot_mid', 'size01_block', 'size05_weff_rand'], rows)
+                                      'size01_arboot', 'size01_arboot_mid', 'size01_block', 'size05_weff_rand', 'size05_arboot_rand'], rows)
 
 
 def mixture():
-    print('2) mixture (K=100, pi1=0.10, reps=1000)', flush=True)
+    print('2) mixture (K=100, pi1=0.10, reps=1000)', flush=True)  # v11: rules now include binom_by
     settings = [('iid', None, None, None), ('overlap', 60, 20, None), ('overlap', 60, 5, None), ('ar1', None, None, 0.4)]
     deltas = [0.15, 0.25, 0.40]
     K, k1, reps = 100, 10, 1000
-    rules = ['cwc_%.2f' % c for c in C_GRID] + ['binom_bh', 'weff_bh', 'weff_rand_bh', 'arboot_bh', 'arboot_mid_bh',
+    rules = ['cwc_%.2f' % c for c in C_GRID] + ['binom_bh', 'binom_by', 'weff_bh', 'weff_rand_bh', 'arboot_bh', 'arboot_mid_bh',
                                                 'arboot_rand_bh', 'block_bh', 't_raw_05', 't_bh', 't_gt3']
     rows = []
     for si, (fam, L, step, rho) in enumerate(settings):
@@ -125,6 +127,7 @@ def mixture():
                 base['cwc_%.2f' % c] = cw >= c - 1e-9
             p_ex = p_exact(cw)
             base['binom_bh'] = C.bh_vec(p_ex, 0.10)
+            base['binom_by'] = C.by_vec(p_ex, 0.10)  # v11: BY arbitrary-dependence control
             p_w = C.weff_p(th)
             base['weff_bh'] = C.bh_vec(p_w, 0.10)
             p_ar = np.empty((reps, K)); p_bl = np.empty((reps, K)); p_arm = np.empty((reps, K))

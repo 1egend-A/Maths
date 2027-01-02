@@ -92,3 +92,20 @@ addendum_v3:
     status: "post-registration explanatory analysis; not a pre-registered endpoint"
   references_added: ["benjamini2001control", "agresti2001exact", "harvey2021lucky", "liu2019size", "green2017characteristics"]
   appendix_added: "符号表与随机化算法（附录 D）；60 因子因子级完整结果（附录 F）"
+
+# ---------------------------------------------------------------------------
+# 2027-01-02（v11 第二轮复核修复；均为预注册后追加，已写入 Deviations 与 Ledger）
+addendum_v4:
+  arboot_rand_size:
+    code: "02_代码/sim/run_sim_s2b_rand.py（一次性补算）；run_sim_s3.size_corrections 已并入同列"
+    rng: "独立流 SEED+9700+i；theta 复现同 s2b（SEED+700+i）"
+    result: "size05_arboot_rand: iid .035 / s20 .039 / s5 .100 / s1 .204 / ar1(.4) .056 / ar1(.6) .077"
+  by_comparison:
+    code: "02_代码/sim/run_sim_by.py（一次性补算）；run_sim_s3.mixture 已并入 binom_by 规则"
+    check: "复算 binom_bh 12/12 与既有 CSV 逐值一致；BY 确定性无 RNG"
+    result: "δ=0.25 FDR: iid .0070 / s20 .4016 / s5 .8521 / ar1(.4) .1657"
+  gate_family_permutation:
+    code: "02_代码/empirical/run_gate_utility.py（perm_test_family，独立流 SEED+1）"
+    result: "全A fam-p .00545/.0036/.00445/<1e-4；既有 perm_p 逐值不变"
+  references_added: ["lehmann2005testing", "shi2020factor", "htsc2018singlefactor", "hc2021six"]
+  relabel: "命题2→引理1、命题3→引理2（层级自白写入 §3.6 段末）"

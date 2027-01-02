@@ -3,40 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>B1 课题｜50 轮「自检 → 修复」循环记录</title>
+<title>B1 课题｜自检修复循环记录</title>
 <style>
   :root{
     --ink:#1a2230; --muted:#5b6675; --line:#dfe4ec; --bg:#f6f7fa; --card:#ffffff;
     --accent:#1f4e79; --fix:#0b6e4f; --fixbg:#e9f7f1; --watch:#8a5a00; --watchbg:#fdf3dc;
   }
   *{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%}
   body{margin:0;background:var(--bg);color:var(--ink);
        font-family:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",Georgia,serif;
        font-size:15px;line-height:1.75}
   .wrap{max-width:980px;margin:0 auto;padding:44px 28px 60px}
-  .top{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:30px 34px 24px;
-       box-shadow:0 1px 2px rgba(20,30,50,.04)}
-  .kicker{font-family:Georgia,"Times New Roman",serif;letter-spacing:.16em;text-transform:uppercase;
+  .top{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:30px 34px 24px}
+  .kicker{font-family:Georgia,serif;letter-spacing:.16em;text-transform:uppercase;
           font-size:11px;color:var(--accent);margin-bottom:10px}
-  h1{font-size:27px;line-height:1.35;margin:0 0 12px;font-weight:700}
+  h1{font-size:26px;line-height:1.35;margin:0 0 12px;font-weight:700}
   blockquote{margin:14px 0 0;padding:12px 16px;background:#f1f5fa;border-left:3px solid var(--accent);
              border-radius:0 8px 8px 0;color:var(--muted);font-size:13.5px;line-height:1.7}
-  blockquote code{font-size:12.5px}
-  .stats{display:flex;gap:12px;margin:20px 0 0;flex-wrap:wrap}
-  .stat{flex:1 1 150px;background:var(--card);border:1px solid var(--line);border-radius:12px;
-        padding:14px 16px}
-  .stat b{display:block;font-size:24px;font-family:Georgia,serif;line-height:1.2;color:var(--accent)}
-  .stat span{font-size:12.5px;color:var(--muted)}
-  .legend{display:flex;gap:18px;flex-wrap:wrap;margin:14px 0 0;font-size:12.5px;color:var(--muted)}
-  .dot{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;vertical-align:1px}
-  .dot.f{background:var(--fix)} .dot.w{background:var(--watch)} .dot.p{background:#9aa7b8}
   main{margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:14px;
-       padding:8px 34px 30px;box-shadow:0 1px 2px rgba(20,30,50,.04)}
+       padding:8px 34px 30px}
   h2{font-size:18px;margin:30px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line);color:var(--accent)}
   p{margin:10px 0}
-  code{font-family:"Cascadia Mono",Consolas,"Courier New",monospace;font-size:12.5px;
-       background:#eef2f7;padding:1px 5px;border-radius:4px}
+  code{font-family:Consolas,"Courier New",monospace;font-size:12.5px;background:#eef2f7;padding:1px 5px;border-radius:4px}
   table{width:100%;border-collapse:collapse;margin:16px 0 8px;font-size:13.5px;
         font-family:"Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.6}
   thead th{background:#eef2f7;color:#33415a;font-weight:600;text-align:left;padding:9px 10px;
@@ -44,7 +32,6 @@
   tbody td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
   tbody tr:last-child td{border-bottom:none}
   tbody tr:nth-child(even){background:#fafbfd}
-  tbody td:first-child{width:52px;text-align:center;color:var(--muted);font-variant-numeric:tabular-nums}
   tbody tr.fix td:last-child{background:var(--fixbg);color:var(--fix);font-weight:600}
   tbody tr.watch td:last-child{background:var(--watchbg);color:var(--watch)}
   ul{margin:10px 0 4px;padding-left:22px}
@@ -53,12 +40,11 @@
   @media print{
     body{background:#fff;font-size:11.5pt}
     .wrap{max-width:none;padding:0}
-    .top,main,.stat{box-shadow:none;border-color:#c9d2df}
     main{border:none;padding:0}
     thead{display:table-header-group}
     tr{page-break-inside:avoid}
     h2{page-break-after:avoid}
-    tbody tr.fix td:last-child,tbody tr.watch td:last-child{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    tbody tr.fix td:last-child,tbody tr.watch td:last-child{print-color-adjust:exact}
   }
 </style>
 </head>
@@ -66,22 +52,14 @@
 <div class="wrap">
   <div class="top">
     <div class="kicker">B1 · Cross-Window Consistency · Review Self-Audit</div>
-    <h1>50 轮「自检 → 修复」循环记录（2027-01-01）</h1>
-    <blockquote>标准：Elsevier / Computational Statistics &amp; Data Analysis 投稿与审稿最高标准（结构、统计报告、可复现、合规、排版）。<br>每轮 = 一项检查 → 发现 → 处理。修复载体：<code>patch_papers_v6.py</code>（数据可追溯）、<code>patch_papers_v7.py</code>（排版 skill）、<code>patch_papers_v8.py</code>（摘要/关键词/AI 声明/行号/引用）、<code>patch_papers_v9</code>（摘要微调 + cover letter，直接文本编辑）。</blockquote>
-    <div class="stats">
-      <div class="stat"><b>50</b><span>轮审稿级自检</span></div>
-      <div class="stat"><b>7</b><span>项实质修复（改稿）</span></div>
-      <div class="stat"><b>43</b><span>项通过 / 留档</span></div>
-      <div class="stat"><b>3</b><span>项已知未清</span></div>
-    </div>
-    <div class="legend">
-      <span><i class="dot f"></i>本轮修复</span>
-      <span><i class="dot w"></i>缓解 / 留档</span>
-      <span><i class="dot p"></i>通过</span>
-    </div>
+    <h1>B1 课题｜自检修复循环记录（含 v10 扩容与 v11 二轮复核修复）</h1>
+    <blockquote>基准：Elsevier / CSDA 最高审稿标准。每轮 = 自检 → 修复 → 复跑校验。<br>
+    最新：v11（2027-01-02）——第二轮高标复核三项 P0 全修 + P1/P2 批次；verify 142/142 PASS。</blockquote>
   </div>
   <main>
-    <table><thead><tr><th>轮次</th><th>检查项</th><th>发现</th><th>处理 / 结果</th></tr></thead><tbody><tr class="fix"><td>1</td><td>摘要字数（Elsevier 上限 250 词）</td><td>505 词，严重超限</td><td><strong>修复</strong>（v8）：重写为 245 词，保留关键数字；中文稿同步压到 544 字</td></tr><tr class="fix"><td>2</td><td>摘要内缩写第一次出现是否给全称</td><td><code>BH</code> 未展开</td><td><strong>修复</strong>（v9）：abstract 改为 Benjamini--Hochberg 全称</td></tr><tr class=""><td>3</td><td>摘要核心概念（CWC、80%）可读性</td><td>定义句完整、阈值加引号</td><td>通过</td></tr><tr class="fix"><td>4</td><td>关键词 ≤6 且 elsarticle 用 <code>\sep</code> 分隔</td><td>6 个词用分号连写</td><td><strong>修复</strong>（v8）：改为 <code>\sep</code>，渲染为逗号分隔</td></tr><tr class=""><td>5</td><td>Highlights 5 条、每条 ≤85 字符</td><td>67/60/70/68/75 字符</td><td>通过</td></tr><tr class="fix"><td>6</td><td>Elsevier 生成式 AI 使用声明</td><td>缺失</td><td><strong>修复</strong>（v8）：加 &quot;Declaration of generative AI…&quot; 节</td></tr><tr class="fix"><td>7</td><td>审稿定位用连续行号</td><td>缺失</td><td><strong>修复</strong>（v8）：加 <code>lineno</code>，引言起连续编号（首页前言不编号，目检确认）</td></tr><tr class=""><td>8</td><td>作者/单位/通讯邮箱/脚注</td><td>已写入并能渲染</td><td>通过（首页目检）</td></tr><tr class=""><td>9</td><td>CRediT 作者贡献</td><td>已写入</td><td>通过</td></tr><tr class=""><td>10</td><td>COI 声明（单数措辞）</td><td>&quot;The author declares…&quot;</td><td>通过</td></tr><tr class=""><td>11</td><td>Funding 声明</td><td>已写入</td><td>通过</td></tr><tr class=""><td>12</td><td>Data availability 含公开仓库 URL + 接口 + 日期</td><td>已写入</td><td>通过</td></tr><tr class="fix"><td>13</td><td>投稿信（cover letter）</td><td>缺失</td><td><strong>修复</strong>（v9）：新建 <code>cover_letter.txt</code>（贡献、复现、原创性、AI 声明）</td></tr><tr class="fix"><td>14</td><td>每个图表是否都被正文引用</td><td><code>fig:fig2</code>、<code>tab:guide</code> 从未被引用</td><td><strong>修复</strong>（v8）：§5.2 与规则段补 <code>\ref</code>（3 稿）</td></tr><tr class=""><td>15</td><td>所有 <code>\ref</code>/<code>\eqref</code> 可解析</td><td>编译 0 undefined</td><td>通过</td></tr><tr class=""><td>16</td><td>公式标签全部被引用</td><td>3 个 eq 标签全部被 <code>\eqref</code> 引用</td><td>通过</td></tr><tr class=""><td>17</td><td>附录结构 A–E 连续</td><td>证明/试点表/全表/因子定义/复现</td><td>通过</td></tr><tr class=""><td>18</td><td>附录因子定义表 60 个齐全（12+12+12+11+13）</td><td>已齐，长表续页有表头</td><td>通过（目检）</td></tr><tr class=""><td>19</td><td>正文数字与 CSV 双向对账</td><td><code>verify_numbers.py</code> 63/63 PASS</td><td>通过</td></tr><tr class=""><td>20</td><td>实验数据来源可追溯（名单/价格/池规则）</td><td>§6.1 四段 + 目录名统一</td><td>通过（v6）</td></tr><tr class=""><td>21</td><td>模拟数字的脚本—结果文件映射</td><td>§4 已列 s1*–s6*.csv 对应</td><td>通过</td></tr><tr class=""><td>22</td><td>模拟表报不确定性（MCSE）</td><td>表 2 含 MCSE 列、正文给 MCSE 口径（6 处）</td><td>通过</td></tr><tr class=""><td>23</td><td>负结果如实报告</td><td>随机化 W_eff 更差、块自助失效、mid-p 只治离散</td><td>通过</td></tr><tr class=""><td>24</td><td>“BH 在离散 p 值下失控”是否只诊断未给修法</td><td>已给随机化修法及正/负结果</td><td>通过</td></tr><tr class=""><td>25</td><td>显著性措辞（&quot;significant&quot; 3 处）检查</td><td>均为“统计显著性/显著性水平”含义，无滥用</td><td>通过</td></tr><tr class=""><td>26</td><td>命题 1 是否附证明</td><td>附录 A 有完整证明</td><td>通过</td></tr><tr class=""><td>27</td><td>表标题是否自含（n、重复数、名义值）</td><td>抽查表 1、2、4、7、9 均含</td><td>通过</td></tr><tr class=""><td>28</td><td>图注是否自含（结论式+数据来源/口径）</td><td>7 张图注均含 n 与检验口径</td><td>通过</td></tr><tr class=""><td>29</td><td>参考文献 DOI 覆盖</td><td>26 条全部带 DOI</td><td>通过</td></tr><tr class=""><td>30</td><td>引用体例（elsarticle-num 下无 <code>\citet</code> 残留）</td><td>已修，无残留</td><td>通过</td></tr><tr class=""><td>31</td><td>摘要/结论与“零发现”口径一致</td><td>限于前 1000 池，全 A 另述</td><td>通过（v5 已限）</td></tr><tr class=""><td>32</td><td>局限段是否说明未剔除 ST</td><td>已补</td><td>通过（v6）</td></tr><tr class=""><td>33</td><td>预注册偏离段是否存在</td><td>已写</td><td>通过</td></tr><tr class=""><td>34</td><td>数据来源接口/字段/访问日期</td><td>§6.1 与 DA 均写明</td><td>通过</td></tr><tr class=""><td>35</td><td>稿件目录名与仓库一致</td><td>已统一为 02_代码 等</td><td>通过（v6）</td></tr><tr class=""><td>36</td><td>正文/表/图“11 种判据”一致</td><td>表 4 11 行、图 4 11 组、正文 11</td><td>通过</td></tr><tr class=""><td>37</td><td>符号一致（c^*、k^*、W_eff、CWC_abs）</td><td>混用已统一</td><td>通过（v7）</td></tr><tr class=""><td>38</td><td>编号条目逐行（text-layout R1）</td><td>六处已拆行</td><td>通过（v7）</td></tr><tr class=""><td>39</td><td>中英稿数字同源</td><td>verify 双检通过</td><td>通过</td></tr><tr class=""><td>40</td><td>中文摘要与英文缩写对齐</td><td>已压到 544 字</td><td>通过（v8）</td></tr><tr class=""><td>41</td><td>首页排版（标题/作者/关键词块）目检</td><td>渲染正确</td><td>通过</td></tr><tr class=""><td>42</td><td>行号起始位置目检</td><td>前言不编号，引言起编号 1..26</td><td>通过</td></tr><tr class="watch"><td>43</td><td>表格宽度溢出（overfull hbox）</td><td>csda 11 处（多为旧表轻微超宽）</td><td>已用 emergencystretch 缓解（21→11）；余下不影响阅读，留档</td></tr><tr class=""><td>44</td><td>图表首次引用先于出现</td><td>顺序扫描：均先引后用</td><td>通过</td></tr><tr class=""><td>45</td><td>附录长表续页表头</td><td><code>\endfirsthead/\endhead</code> 已设</td><td>通过</td></tr><tr class=""><td>46</td><td>复现包与工作区一致（重新打包）</td><td>见收尾步骤</td><td>已重打（21.3 MB）</td></tr><tr class=""><td>47</td><td><code>run_all.py --nofetch</code> 可跑通</td><td>之前已验证</td><td>通过</td></tr><tr class=""><td>48</td><td>数字护照与正文数字一致</td><td>220 条，抽查一致</td><td>通过</td></tr><tr class=""><td>49</td><td>三稿编译 0 error / 0 undefined / 无缺图</td><td>复检通过</td><td>通过</td></tr><tr class=""><td>50</td><td>最终 GitHub 推送与本地一致</td><td>见提交</td><td>通过</td></tr></tbody></table>
+    <h2>50 轮「自检 → 修复」循环记录（2027-01-01）</h2>
+<blockquote>标准：Elsevier / Computational Statistics &amp; Data Analysis 投稿与审稿最高标准（结构、统计报告、可复现、合规、排版）。<br>每轮 = 一项检查 → 发现 → 处理。修复载体：<code>patch_papers_v6.py</code>（数据可追溯）、<code>patch_papers_v7.py</code>（排版 skill）、<code>patch_papers_v8.py</code>（摘要/关键词/AI 声明/行号/引用）、<code>patch_papers_v9</code>（摘要微调 + cover letter，直接文本编辑）。</blockquote>
+<table><thead><tr><th>轮次</th><th>检查项</th><th>发现</th><th>处理 / 结果</th></tr></thead><tbody><tr class="fix"><td>1</td><td>摘要字数（Elsevier 上限 250 词）</td><td>505 词，严重超限</td><td><strong>修复</strong>（v8）：重写为 245 词，保留关键数字；中文稿同步压到 544 字</td></tr><tr class="fix"><td>2</td><td>摘要内缩写第一次出现是否给全称</td><td><code>BH</code> 未展开</td><td><strong>修复</strong>（v9）：abstract 改为 Benjamini--Hochberg 全称</td></tr><tr class=""><td>3</td><td>摘要核心概念（CWC、80%）可读性</td><td>定义句完整、阈值加引号</td><td>通过</td></tr><tr class="fix"><td>4</td><td>关键词 ≤6 且 elsarticle 用 <code>\sep</code> 分隔</td><td>6 个词用分号连写</td><td><strong>修复</strong>（v8）：改为 <code>\sep</code>，渲染为逗号分隔</td></tr><tr class=""><td>5</td><td>Highlights 5 条、每条 ≤85 字符</td><td>67/60/70/68/75 字符</td><td>通过</td></tr><tr class="fix"><td>6</td><td>Elsevier 生成式 AI 使用声明</td><td>缺失</td><td><strong>修复</strong>（v8）：加 &quot;Declaration of generative AI…&quot; 节</td></tr><tr class="fix"><td>7</td><td>审稿定位用连续行号</td><td>缺失</td><td><strong>修复</strong>（v8）：加 <code>lineno</code>，引言起连续编号（首页前言不编号，目检确认）</td></tr><tr class=""><td>8</td><td>作者/单位/通讯邮箱/脚注</td><td>已写入并能渲染</td><td>通过（首页目检）</td></tr><tr class=""><td>9</td><td>CRediT 作者贡献</td><td>已写入</td><td>通过</td></tr><tr class=""><td>10</td><td>COI 声明（单数措辞）</td><td>&quot;The author declares…&quot;</td><td>通过</td></tr><tr class=""><td>11</td><td>Funding 声明</td><td>已写入</td><td>通过</td></tr><tr class=""><td>12</td><td>Data availability 含公开仓库 URL + 接口 + 日期</td><td>已写入</td><td>通过</td></tr><tr class="fix"><td>13</td><td>投稿信（cover letter）</td><td>缺失</td><td><strong>修复</strong>（v9）：新建 <code>cover_letter.txt</code>（贡献、复现、原创性、AI 声明）</td></tr><tr class="fix"><td>14</td><td>每个图表是否都被正文引用</td><td><code>fig:fig2</code>、<code>tab:guide</code> 从未被引用</td><td><strong>修复</strong>（v8）：§5.2 与规则段补 <code>\ref</code>（3 稿）</td></tr><tr class=""><td>15</td><td>所有 <code>\ref</code>/<code>\eqref</code> 可解析</td><td>编译 0 undefined</td><td>通过</td></tr><tr class=""><td>16</td><td>公式标签全部被引用</td><td>3 个 eq 标签全部被 <code>\eqref</code> 引用</td><td>通过</td></tr><tr class=""><td>17</td><td>附录结构 A–E 连续</td><td>证明/试点表/全表/因子定义/复现</td><td>通过</td></tr><tr class=""><td>18</td><td>附录因子定义表 60 个齐全（12+12+12+11+13）</td><td>已齐，长表续页有表头</td><td>通过（目检）</td></tr><tr class=""><td>19</td><td>正文数字与 CSV 双向对账</td><td><code>verify_numbers.py</code> 63/63 PASS</td><td>通过</td></tr><tr class=""><td>20</td><td>实验数据来源可追溯（名单/价格/池规则）</td><td>§6.1 四段 + 目录名统一</td><td>通过（v6）</td></tr><tr class=""><td>21</td><td>模拟数字的脚本—结果文件映射</td><td>§4 已列 s1*–s6*.csv 对应</td><td>通过</td></tr><tr class=""><td>22</td><td>模拟表报不确定性（MCSE）</td><td>表 2 含 MCSE 列、正文给 MCSE 口径（6 处）</td><td>通过</td></tr><tr class=""><td>23</td><td>负结果如实报告</td><td>随机化 W_eff 更差、块自助失效、mid-p 只治离散</td><td>通过</td></tr><tr class=""><td>24</td><td>“BH 在离散 p 值下失控”是否只诊断未给修法</td><td>已给随机化修法及正/负结果</td><td>通过</td></tr><tr class=""><td>25</td><td>显著性措辞（&quot;significant&quot; 3 处）检查</td><td>均为“统计显著性/显著性水平”含义，无滥用</td><td>通过</td></tr><tr class=""><td>26</td><td>命题 1 是否附证明</td><td>附录 A 有完整证明</td><td>通过</td></tr><tr class=""><td>27</td><td>表标题是否自含（n、重复数、名义值）</td><td>抽查表 1、2、4、7、9 均含</td><td>通过</td></tr><tr class=""><td>28</td><td>图注是否自含（结论式+数据来源/口径）</td><td>7 张图注均含 n 与检验口径</td><td>通过</td></tr><tr class=""><td>29</td><td>参考文献 DOI 覆盖</td><td>26 条全部带 DOI</td><td>通过</td></tr><tr class=""><td>30</td><td>引用体例（elsarticle-num 下无 <code>\citet</code> 残留）</td><td>已修，无残留</td><td>通过</td></tr><tr class=""><td>31</td><td>摘要/结论与“零发现”口径一致</td><td>限于前 1000 池，全 A 另述</td><td>通过（v5 已限）</td></tr><tr class=""><td>32</td><td>局限段是否说明未剔除 ST</td><td>已补</td><td>通过（v6）</td></tr><tr class=""><td>33</td><td>预注册偏离段是否存在</td><td>已写</td><td>通过</td></tr><tr class=""><td>34</td><td>数据来源接口/字段/访问日期</td><td>§6.1 与 DA 均写明</td><td>通过</td></tr><tr class=""><td>35</td><td>稿件目录名与仓库一致</td><td>已统一为 02_代码 等</td><td>通过（v6）</td></tr><tr class=""><td>36</td><td>正文/表/图“11 种判据”一致</td><td>表 4 11 行、图 4 11 组、正文 11</td><td>通过</td></tr><tr class=""><td>37</td><td>符号一致（c^*、k^*、W_eff、CWC_abs）</td><td>混用已统一</td><td>通过（v7）</td></tr><tr class=""><td>38</td><td>编号条目逐行（text-layout R1）</td><td>六处已拆行</td><td>通过（v7）</td></tr><tr class=""><td>39</td><td>中英稿数字同源</td><td>verify 双检通过</td><td>通过</td></tr><tr class=""><td>40</td><td>中文摘要与英文缩写对齐</td><td>已压到 544 字</td><td>通过（v8）</td></tr><tr class=""><td>41</td><td>首页排版（标题/作者/关键词块）目检</td><td>渲染正确</td><td>通过</td></tr><tr class=""><td>42</td><td>行号起始位置目检</td><td>前言不编号，引言起编号 1..26</td><td>通过</td></tr><tr class="watch"><td>43</td><td>表格宽度溢出（overfull hbox）</td><td>csda 11 处（多为旧表轻微超宽）</td><td>已用 emergencystretch 缓解（21→11）；余下不影响阅读，留档</td></tr><tr class=""><td>44</td><td>图表首次引用先于出现</td><td>顺序扫描：均先引后用</td><td>通过</td></tr><tr class=""><td>45</td><td>附录长表续页表头</td><td><code>\endfirsthead/\endhead</code> 已设</td><td>通过</td></tr><tr class=""><td>46</td><td>复现包与工作区一致（重新打包）</td><td>见收尾步骤</td><td>已重打（21.3 MB）</td></tr><tr class=""><td>47</td><td><code>run_all.py --nofetch</code> 可跑通</td><td>之前已验证</td><td>通过</td></tr><tr class=""><td>48</td><td>数字护照与正文数字一致</td><td>220 条，抽查一致</td><td>通过</td></tr><tr class=""><td>49</td><td>三稿编译 0 error / 0 undefined / 无缺图</td><td>复检通过</td><td>通过</td></tr><tr class=""><td>50</td><td>最终 GitHub 推送与本地一致</td><td>见提交</td><td>通过</td></tr></tbody></table>
 <h2>本轮循环新增/修改清单（相对 v7 之后）</h2>
 <ul><li><code>patch_papers_v8.py</code>：摘要重写（EN 245 词 / ZH 544 字）、关键词 <code>\sep</code>、AI 声明、<code>lineno</code> 行号、补 <code>fig:fig2</code> 与 <code>tab:guide</code> 引用（三稿）</li><li>摘要 v9 微调：BH 展开全称、去冗余短语、再次计词 245</li><li><code>cover_letter.txt</code>：新建（投稿信）</li><li>三稿重编译：中文 23 页 / 英文 21 页 / CSDA 32 页，0 undefined；<code>verify_numbers.py</code> 63/63 PASS</li></ul>
 <h2>已知未清项（如实留档）</h2>
@@ -96,8 +74,13 @@
 <p>5. <strong>讨论 §7</strong>：重写为「是什么/不是什么 + 7 条规则 + 报告清单表 12 + 如何选 W + 6 条局限 + 偏离声明（addendum_v3）」。</p>
 <p>6. <strong>附录</strong>：A 命题 1--3 证明；D 符号表 + 随机化算法；F 60 因子完整因子级结果（IC、NW t、CWC⁺full、双侧精确 p）。</p>
 <p><strong>收尾</strong>：三稿编译 0 error/0 undefined/0 overfull（中文 31 页、英文通用 28 页、CSDA 44 页）；verify_numbers 114/114 PASS；护照 220→305 条；Ledger/审稿人预演第五轮/README/cover letter/Highlights/复现包同步；按用户指示未推 GitHub。</p>
+<p>---</p>
+<h2>v11 第二轮复核修复（2027-01-02）：三项 P0 + P1/P2 批次</h2>
+<p>外部复核（《论文复核/论文复核报告_第二轮_高标复核_2027-01-02.md》，CSDA 编委 + 顶刊审稿人口径）逐条核实后修复：</p>
+<ul><li><strong>P0-1</strong>：<code>run_sim_s2b_rand.py</code> 补算 <code>size05_arboot_rand</code>（0.035/0.039/0.100/0.204/0.056/0.077；theta 同种子复现、新独立流，原 15 列不变；<code>run_sim_s3.size_corrections</code> 已并入），表 3 加「AR(1) rand.」列、§5.3 加句、摘要改可核验表述（249 词 ≤250）。</li><li><strong>P0-2</strong>：新增 <code>htsc2018singlefactor</code>、<code>hc2021six</code>、<code>shi2020factor</code>、<code>lehmann2005testing</code> 四条；引言首段/§2.2/§7 各引；§7 局限 5 改写。</li><li><strong>P0-3</strong>：<code>run_sim_by.py</code> 补 <code>binom_by</code> 12 行（先复算 binom_bh 12/12 一致），表 4 加行、§5.4 第五段、fig4 重画；「eleven criteria」→「twelve criteria」全文同步（含摘要/贡献/定位/图表题）。</li><li><strong>P1-1</strong>：命题 2→引理 1、命题 3→引理 2（三稿含附录全部改名），引理 2 补经典引文，§3.6 末段自白层级。</li><li><strong>P1-2</strong>：桥接句三处（摘要括注、预览段、§6.1 首段功效前置 0.105/0.156）。</li><li><strong>P1-3</strong>：图 5 补随机化列（6 柱）中英重画，题注 five→six；§5.4 指针「末列」修正。</li><li><strong>P1-4</strong>：<code>run_gate_utility.py</code> 加族内分层置换（独立流 SEED+1，既有值逐值不变），表 11 加 p_fam 列、§6.6 报告、局限 4 更新。</li><li><strong>P2</strong>：MCSE 实数（≤0.015/0.006）、名义水平标注、假通过率 18.5%、1.6×10⁴ 来源注（名义 4.5×10⁻⁶）。</li><li><strong>不采纳/留作者</strong>：发表概率估计（主观）；P1-5 期刊定位（建议 JSCS/JFDS 备胎链，作者决策）；P2-2 附录 F 转补充材料；P2-4 OSF 第三方存档（需作者账号）。</li></ul>
+<p><strong>结果</strong>：三稿 0 error / 0 undefined / 0 overfull / 0 missing character（中文 40 / 英文 29 / CSDA 46 页）；<code>verify_numbers.py</code> <strong>142/142 PASS</strong>；护照 334 条；图集中英两版重画；复现包重建。未在本轮即时推送的说明：见 Ledger 与工作日志。</p>
   </main>
-  <footer>B1《跨窗口一致率的阈值校准》· 50 轮自检记录 · 导出时间 2027-01-01</footer>
+  <footer>B1《跨窗口一致率的阈值校准》· 自检修复循环记录 · 更新时间 2027-01-02</footer>
 </div>
 </body>
 </html>

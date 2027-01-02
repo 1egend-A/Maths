@@ -183,17 +183,17 @@ def fig3():
     labels = [tr('独立'), tr('重叠 s=20'), tr('重叠 s=5'), tr('重叠 s=1'), 'AR(1) ρ=.4', 'AR(1) ρ=.6']
     methods = [('size05_exact', tr('二项精确'), GREY), ('size05_weff', tr('W_eff 修正'), ORANGE),
                ('size05_arboot', tr('AR(1) 自助（保守）'), BLUE), ('size05_arboot_mid', tr('AR(1) 自助 mid-p'), SKY),
-               ('size05_block', tr('循环块自助'), GREEN)]
+               ('size05_arboot_rand', tr('AR(1) 自助（随机化）'), PURPLE), ('size05_block', tr('循环块自助'), GREEN)]
     fig, ax = plt.subplots(figsize=(6.9, 3.3))
-    x = np.arange(len(d)); w = 0.165
+    x = np.arange(len(d)); w = 0.135
     for i, (col, lab, colr) in enumerate(methods):
-        ax.bar(x + (i - 2.0) * w, d[col].values, width=w, color=colr, label=lab, edgecolor='white', linewidth=0.4)
+        ax.bar(x + (i - 2.5) * w, d[col].values, width=w, color=colr, label=lab, edgecolor='white', linewidth=0.4)
     ax.axhline(0.05, color='#333333', ls='--', lw=1.0)
     ax.text(-0.46, 0.06, tr('名义 0.05'), fontsize=7.5, ha='left')
     ax.set_xticks(x); ax.set_xticklabels(labels)
     ax.set_ylabel(tr('实测拒绝率（α = 0.05）')); ax.set_ylim(0, 0.46)
     pass  # title provided by LaTeX caption
-    ax.legend(frameon=False, ncol=3, loc='upper center', bbox_to_anchor=(0.5, -0.18), fontsize=7.4)
+    ax.legend(frameon=False, ncol=3, loc='upper center', bbox_to_anchor=(0.5, -0.18), fontsize=7.0)
     save(fig, 'fig3_corrections')
 
 
@@ -202,8 +202,8 @@ def fig4():
     d = pd.read_csv(os.path.join(RES, 'sim', 's3_mixture.csv'))
     d = d[np.isclose(d.delta, 0.25)].copy()
     d.to_csv(os.path.join(FD, 'fig4_mixture_delta025.csv'), index=False)
-    rules = ['cwc_0.80', 'cwc_0.85', 'binom_bh', 'weff_bh', 'weff_rand_bh', 'arboot_bh', 'arboot_mid_bh', 'arboot_rand_bh', 'block_bh', 't_bh', 't_gt3']
-    names = [tr('一致率\n≥80%'), tr('一致率\n≥85%'), tr('二项p\nBH'), tr('W_eff\nBH'), 'W_eff\nrand', 'AR(1)\nBH', 'AR(1)\nmid-p BH', 'AR(1)\nrand', tr('块自助\nBH'), tr('t 检验\nBH'), 't>3']
+    rules = ['cwc_0.80', 'cwc_0.85', 'binom_bh', 'binom_by', 'weff_bh', 'weff_rand_bh', 'arboot_bh', 'arboot_mid_bh', 'arboot_rand_bh', 'block_bh', 't_bh', 't_gt3']
+    names = [tr('一致率\n≥80%'), tr('一致率\n≥85%'), tr('二项p\nBH'), 'p\nBY', tr('W_eff\nBH'), 'W_eff\nrand', 'AR(1)\nBH', 'AR(1)\nmid-p BH', 'AR(1)\nrand', tr('块自助\nBH'), tr('t 检验\nBH'), 't>3']
     sets = [('iid', None, None, None, tr('独立窗口'), BLUE), ('overlap', 60, 20, None, tr('重叠 s=20'), ORANGE),
             ('overlap', 60, 5, None, tr('重叠 s=5'), RED), ('ar1', None, None, 0.4, 'AR(1) ρ=.4', PURPLE)]
     fig, axes = plt.subplots(2, 1, figsize=(6.9, 5.0), sharex=True, gridspec_kw={'height_ratios': [1, 1]})

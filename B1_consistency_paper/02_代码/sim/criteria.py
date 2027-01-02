@@ -188,3 +188,19 @@ def ar1_boot_rand_p(theta, rng, B=199, mode='pos'):
 def block_size_rule(W):
     """默认块长：ceil(W^(1/3))，下限 2。"""
     return max(2, int(math.ceil(W ** (1.0 / 3.0))))
+
+
+def by_vec(p, q):
+    """Benjamini-Yekutieli：BH 阈值乘 1/c(m)，c(m)=sum_{i=1}^m 1/i；任意依赖下控制 FDR。
+    p: (reps, K) -> bool (reps, K)。确定性，无 RNG。"""
+    p = np.asarray(p, float)
+    m = p.shape[1]
+    c = float(np.sum(1.0 / np.arange(1, m + 1)))
+    order = np.argsort(p, axis=1)
+    ps = np.take_along_axis(p, order, axis=1)
+    thr = q * np.arange(1, m + 1) / (m * c)
+    ok = ps <= thr
+    kmax = np.where(ok.any(axis=1), m - np.argmax(ok[:, ::-1], axis=1), 0)
+    rank = np.empty_like(order)
+    np.put_along_axis(rank, order, np.arange(1, m + 1)[None, :].repeat(p.shape[0], 0), axis=1)
+    return rank <= kmax[:, None]

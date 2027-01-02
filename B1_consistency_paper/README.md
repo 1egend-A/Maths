@@ -4,11 +4,11 @@
 
 | 目录 | 内容 |
 |---|---|
-| `01_论文/` | `paper_en_csda.tex/pdf`（**投稿版，CSDA / Elsevier elsarticle，44 页**，英文图集）、`paper_zh.tex/pdf`（中文主稿，38 页；一级模块另起一页）、`paper_en.tex/pdf`（英文通用版，28 页）、`refs.bib`（31 条，全部带 DOI）、`highlights.txt`（Elsevier Highlights，5 条 ≤85 字符）、`B1_实验方案.html`（v1.0 预注册草案）、`patch_papers_v{2..10}.py`（各轮改稿脚本，可复现文本改动） |
+| `01_论文/` | `paper_en_csda.tex/pdf`（**投稿版，CSDA / Elsevier elsarticle，44 页**，英文图集）、`paper_zh.tex/pdf`（中文主稿，38 页；一级模块另起一页）、`paper_en.tex/pdf`（英文通用版，28 页）、`refs.bib`（31 条，全部带 DOI）、`highlights.txt`（Elsevier Highlights，5 条 ≤85 字符）、`B1_实验方案.html`（v1.0 预注册草案）、`patch_papers_v{2..11}.py`（各轮改稿脚本，可复现文本改动） |
 | `02_代码/` | `config/params.yaml`（口径冻结 + `addendum_v2/v3` 追加记录）、`sim/`（`criteria.py`、`run_sim.py`、`run_sim_s3.py`、`theory.py`、`power_plan.py`、`run_cscv.py`、`pilot_v1.py`）、`empirical/`（`fetch_data.py`、`fetch_data_all.py`、`run_empirical.py`、`run_empirical_all.py`、`run_gate_utility.py`）、`figures/make_figures.py`（中英双语一套代码）、`run_all.py`、`requirements.txt`、`README.md` |
 | `03_结果/` | `sim/`：s1/s2（含 20,000 次零分布）、s2b、s3（216 行，含随机化判据）、s4（CSCV/PBO）、s5（命题 1 校验）、s6（功效规划）、pilot；`empirical/`：top-1000 主实证（`factor_*`）与全 A 稳健性（`factor_block_all_W*`、`empirical_all_summary.json`）、门槛效用（`gate_*.csv`、`gate_utility.json`）、月线（`monthly_raw*.csv.gz`）、股票池（`universe*.csv`） |
 | `04_图表/` | `figures/`（中文标签，PDF+PNG 300 dpi）、`figures_en/`（英文标签，同一脚本 `B1_FIG_LANG=en` 生成）、`figdata/`（每张图的数据 CSV） |
-| `05_记录/` | `preregistration.md`（+ 追加分析附记）、`数字护照.json`（305 条）、`审稿人预演.md`、`参考文献_核验表.md`（31 条）、`Ledger.md`、`verify_numbers.py`（114 项校验）、`review_cycles.md`、`sources.md`（在根目录） |
+| `05_记录/` | `preregistration.md`（+ 追加分析附记）、`数字护照.json`（334 条）、`审稿人预演.md`、`参考文献_核验表.md`（35 条）、`Ledger.md`、`verify_numbers.py`（142 项校验）、`review_cycles.md`、`sources.md`（在根目录） |
 | `sources.md` | 外部资源与数据源登记（含第二轮新增：ifzq.gtimg.cn、OpenAlex、Sheppard 1899 DOI） |
 
 复现：`python 02_代码/run_all.py`（`--nofetch` 跳过联网抓数）。
@@ -31,4 +31,8 @@
 
 ## 相对上一版（v9 → v10 扩容，2027-01-01）
 
-针对「相对顶刊偏短」的判断，按内容维度（非注水）完成六项扩写：① 引言（噪声信号假警报钩子 0.545/0.083、5 条贡献、结果预览、结构）；② 相关工作三小节 + 5 条新文献（BY 2001、Agresti 2001、Harvey–Liu 2021、Liu–Stambaugh–Yuan 2019、Green–Hand–Zhang 2017）；③ 命题 2（重叠下 AR(1) $W_{\rm eff}$ 偏差，$\kappa=0.472/0.409/0.383/0.367$）与命题 3（随机化 $p$ 精确性）+ 附录 A 证明；④ 实证 §6.6 门槛效用（通过集重叠 Jaccard + 分半样本外：控制筛选期 $|IC|$ 后门槛无增量，$\gamma=-0.0078$，$t=-2.24$ 至 $-0.69$）；⑤ 讨论 §7 报告清单表 + 选 $W$ 指南；⑥ 附录 D 符号/随机化算法 + 附录 F 60 因子因子级全表。三稿 0 error / 0 undefined / 0 overfull（中文 38（一级模块分页后）/ 英文 28 / CSDA 44 页）；verify 114/114 PASS；护照 305 条。未推 GitHub。
+针对「相对顶刊偏短」的判断，按内容维度（非注水）完成六项扩写：① 引言（噪声信号假警报钩子 0.545/0.083、5 条贡献、结果预览、结构）；② 相关工作三小节 + 5 条新文献（BY 2001、Agresti 2001、Harvey–Liu 2021、Liu–Stambaugh–Yuan 2019、Green–Hand–Zhang 2017）；③ 命题 2（重叠下 AR(1) $W_{\rm eff}$ 偏差，$\kappa=0.472/0.409/0.383/0.367$）与命题 3（随机化 $p$ 精确性）+ 附录 A 证明；④ 实证 §6.6 门槛效用（通过集重叠 Jaccard + 分半样本外：控制筛选期 $|IC|$ 后门槛无增量，$\gamma=-0.0078$，$t=-2.24$ 至 $-0.69$）；⑤ 讨论 §7 报告清单表 + 选 $W$ 指南；⑥ 附录 D 符号/随机化算法 + 附录 F 60 因子因子级全表。三稿 0 error / 0 undefined / 0 overfull（中文 38（一级模块分页后）/ 英文 28 / CSDA 44 页）；verify 142/142 PASS；护照 334 条。未推 GitHub。
+
+## 相对上一版（v10 → v11，2027-01-02，第二轮高标复核修复）
+
+外部复核三项 P0 全修：① 摘要随机化 AR(1) 自助声明补证据（`s2b_corrections.csv` 新列 `size05_arboot_rand`：0.035/0.039/0.100/0.204/0.056/0.077；表 3 加列、§5.3 加句、摘要改可核验表述）；② 80% 规则补实践出处（华泰 2018 / 华创 2021 研报、石川等 2020 教材，引言/§2.2/§7 各引）；③ 表 4 加 BY 对照（`binom_by`：独立 FDR 0.007/TPR 0.002，重叠 0.402/0.852——程序层面修正预设 p 值有效）。P1：命题 2/3 降格引理 1/2 + Lehmann–Romano 引文与自白；日频/月频桥接句三处；图 5 补随机化列重画；门槛加族内分层置换（全 A fam-p 0.0055/0.0036/0.0045/<0.0001，结论不变）。P2：MCSE 实数、名义水平标注、假通过率 18.5%、§5.2 名义 p 注。三稿 0/0/0（中 40 / 英 29 / CSDA 46 页）；verify 142/142；护照 334 条。新脚本：`run_sim_s2b_rand.py`、`run_sim_by.py`；`patch_papers_v11.py`。
